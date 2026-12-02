@@ -2477,21 +2477,24 @@ function nextShop(){CH.idx++;if(CH.idx>=CH.n)return done3D();loadShopQ()}
 
 /* ---- 🤝 HELP FRIENDS ---- */
 function startShare(st,gen){CH={type:'share',st,gen,n:4,idx:0,first:0,coins:0};loadShareQ()}
-/* In the market the money is not picked up by walking over it. Buttons do it: ✋ Pegar picks up the note or coin next to the player,
-   ⬇ Soltar puts the last one down again, 🤝 Entregar hands what is in the hand to the client whose circle the player is in, and
-   ↩ Pegar de volta takes back what a client was given. So a wrong amount is put right on the spot, without starting all over. */
-const SHARE_TIP='Perto do dinheiro, toque em ✋ Pegar. No círculo do cliente, toque em 🤝 Entregar. Errou? Toque em ↩ Pegar de volta. No fim, pise no PRONTO ✓.';
-const heldTxt=()=>CH.held.length?CH.held.map(o=>'R$ '+o.v).join(' + '):'nada';
-function shareMission(){setMission(`<span class="vt">🤝 AJUDAR</span>${CH.idx+1}/${CH.n} · ${CH.q.text}<small>${SHARE_TIP}</small><small class="live">✋ Na mão: ${heldTxt()}</small>`)}
+/* In both sharing games (the market's clients and the farm's baskets) nothing is picked up by walking over it. Buttons do it:
+   ✋ Pegar picks up the thing next to the player, ⬇ Soltar puts the last one down again, 🤝 Entregar (🧺 Colocar no cesto) hands
+   what is in the hand to the client or basket the player is at, and ↩ Pegar de volta (Tirar do cesto) takes back what it was given.
+   So a wrong amount is put right on the spot, without starting all over. */
+const SHARE_TXT={money:{tip:'Perto do dinheiro, toque em ✋ Pegar. No círculo do cliente, toque em 🤝 Entregar. Errou? Toque em ↩ Pegar de volta. No fim, pise no PRONTO ✓.',give:'🤝 Entregar',back:'↩ Pegar de volta',vt:'🤝 AJUDAR'},
+  basket:{tip:'Perto de uma coisa, toque em ✋ Pegar. No cesto, toque em 🧺 Colocar. Errou? Toque em ↩ Tirar do cesto. No fim, pise no PRONTO ✓.',give:'🧺 Colocar no cesto',back:'↩ Tirar do cesto',vt:'🧺 CESTOS'}};
+const shareTxt=()=>SHARE_TXT[CH.q.baskets?'basket':'money'];
+const heldTxt=()=>!CH.held.length?'nada':CH.q.baskets?`${CH.held.length} ${CH.q.items[0].e}`:CH.held.map(o=>'R$ '+o.v).join(' + ');
+function shareMission(){const t=shareTxt();setMission(`<span class="vt">${t.vt}</span>${CH.idx+1}/${CH.n} · ${CH.q.text}<small>${t.tip}</small><small class="live">✋ Na mão: ${heldTxt()}</small>`)}
 function nearMoney(){let b=null,bd=1.5;for(const o of CH.items){if(o.state!=='ground')continue;const d=Math.hypot(P.x-o.x,P.z-o.z);if(d<bd){bd=d;b=o}}return b}
 function pickMoney(o){if(o.state!=='ground'||CH.held.length>=12)return;o.state='held';o.sp.scale.set(1,1,1);CH.held.push(o);sfx.pop();shareMission()}
 function dropMoney(){const o=CH.held.pop();if(!o)return;o.x=P.x+Math.sin(rotY)*1.1;o.z=P.z+Math.cos(rotY)*1.1;o.state='ground';o.sp.visible=true;o.sp.scale.set(o.s,o.s,1);o.sp.position.set(o.x,1,o.z);sfx.tap();shareMission()}
 function giveMoney(fr){if(!CH.held.length)return;CH.held.forEach(o=>{o.state='friend';fr.items.push(o)});CH.held=[];placeFriend(fr);sfx.coin();shareMission()}
 function takeBack(fr){if(!fr.items.length)return;while(fr.items.length&&CH.held.length<12){const o=fr.items.pop();o.state='held';o.sp.scale.set(1,1,1);CH.held.push(o)}placeFriend(fr);sfx.pop();shareMission()}
-function shareButtons(){const fr=CH.friends.find(f=>isNear(f,1.9)),o=nearMoney(),acts=[];
-  if(fr&&CH.held.length)acts.push(['🤝 Entregar',()=>giveMoney(fr)]);
-  else if(o&&CH.held.length<12)acts.push([`✋ Pegar R$ ${o.v}`,()=>pickMoney(o)]);
-  if(fr&&fr.items.length)acts.push(['↩ Pegar de volta',()=>takeBack(fr)]);
+function shareButtons(){const fr=CH.friends.find(f=>isNear(f,1.9)),o=nearMoney(),acts=[],t=shareTxt();
+  if(fr&&CH.held.length)acts.push([t.give,()=>giveMoney(fr)]);
+  else if(o&&CH.held.length<12)acts.push([CH.q.baskets?'✋ Pegar':`✋ Pegar R$ ${o.v}`,()=>pickMoney(o)]);
+  if(fr&&fr.items.length)acts.push([t.back,()=>takeBack(fr)]);
   if(CH.held.length)acts.push(['⬇ Soltar',dropMoney]);
   if(acts[0])showSure(acts[0][0],acts[0][1]);else if(sureFn||!sureB.hidden){sureFn=null;sureB.hidden=true}
   if(acts[1])showSure2(acts[1][0],acts[1][1]);else hideSure2()}
@@ -2507,16 +2510,14 @@ function loadShareQ(){clearArena();const st=CH.st,G=beginArena(st),q=CH.gen(stat
   CH.area=[-.5,4.5,-9,9];CH.items=spawnPickups(q.items,CH.area);
   padSprite(G,'PRONTO ✓',-7.4,2.6,'#22B35E');padSprite(G,'DEVOLVER ↺',-7.4,-3.4,'#E8413A');CH.pads={pronto:L2W(st,-7.4,2.6),dev:L2W(st,-7.4,-3.4)};
   const w=L2W(st,-4.8,0),f2=L2W(st,8,0);teleport(w.x,w.z,f2.x,f2.z);
-  CH.manual=!q.baskets;
-  const tip=q.baskets?'Encoste para pegar e leve até cada cesto. Depois pise no PRONTO ✓.':SHARE_TIP;
-  if(CH.manual)shareMission();else setMission(`<span class="vt">🧺 CESTOS</span>${CH.idx+1}/${CH.n} · ${q.text}<small>${tip}</small>`);sayQ(q.text,CH.idx===0?tip:'')}
+  CH.manual=true;shareMission();sayQ(q.text,CH.idx===0?shareTxt().tip:'')}
 function placeFriend(fr){fr.items.forEach((o,k)=>{const a=k*2.4,r=k===0?0:.75;o.sp.position.set(fr.x+Math.cos(a)*r,(fr.basket?1.45:.9)+Math.floor(k/7)*.55,fr.z+Math.sin(a)*r);o.sp.scale.set(1.1,1.1,1)})}
 function updateShare(dt){updatePickups(CH.items,CH.held,dt,12,CH.manual);CH.friends.forEach(fr=>{if(fr.ch)fr.ch.armR.rotation.x=CH.locked?-Math.abs(Math.sin(T*8))*2:0});
   if(CH.locked){if(CH.manual&&(sureFn||sure2Fn))hideSure();return}
   if(CH.manual)shareButtons();
   else CH.friends.forEach(fr=>{if(CH.held.length&&isNear(fr,1.8)){CH.held.forEach(o=>{o.state='friend';fr.items.push(o)});CH.held=[];placeFriend(fr);sfx.coin()}});
   edge('dev',isNear(CH.pads.dev,1.4),()=>{CH.friends.forEach(fr=>{fr.items.forEach(o=>dropToGround(o,CH.area));fr.items=[]});if(CH.manual){CH.held.forEach(o=>dropToGround(o,CH.area));CH.held=[];shareMission()}sfx.tap();toast('Tudo voltou para o chão.',1500)});
-  edge('pronto',isNear(CH.pads.pronto,1.4),()=>{if(CH.held.length){toast(CH.manual?'Entregue ou solte o que está na sua mão primeiro!':'Entregue o que está na sua cabeça primeiro!',1800);return}
+  edge('pronto',isNear(CH.pads.pronto,1.4),()=>{if(CH.held.length){toast(CH.q.baskets?'Coloque no cesto ou solte o que está na sua mão primeiro!':'Entregue ou solte o que está na sua mão primeiro!',1800);return}
     const arrs=CH.friends.map(fr=>fr.items.map(o=>o.v));if(!arrs.some(a=>a.length)){toast('Entregue alguma coisa antes do PRONTO.',2200);return}if(CH.q.check(arrs))return okRound(null,CH.q.explain,null,nextShare);
     CH.tries++;if(CH.tries>=2){revealShare();return failRound(`Olhe como fica certo. ${CH.q.explain}`,null,nextShare)}hintBad(`${CH.q.count(arrs)} ${CH.q.hint}`)})}
 function revealShare(){CH.items.forEach(o=>{if(o.state!=='ground')dropToGround(o,CH.area)});CH.held=[];CH.friends.forEach(fr=>fr.items=[]);if(CH.manual)hideSure();

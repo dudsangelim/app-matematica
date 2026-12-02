@@ -410,6 +410,20 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
     await page.evaluate(() => document.querySelector('#m-quit').click());
   });
 
+  await test('farm baskets: fruit is picked up, put in a basket and taken out again with buttons', async () => {
+    await enter(page, 'n10');
+    const r = await page.evaluate(() => {
+      const D = __ilhaDebug, st = D.STM.n10, run = n => { for (let i = 0; i < n; i++) D.step(1 / 60); }; D.closeSheet(); if (D.CH) document.querySelector('#m-quit').click(); D.startMode(st, st.modes[1]);
+      const C = D.CH, b1 = document.querySelector('#b-sure'), b2 = document.querySelector('#b-sure2'), walk = p => { D.P.set(p.x, 0, p.z); run(5); }, o = C.items[0], f = C.friends[0];
+      const tap = re => { const b = [b1, b2].find(b => !b.hidden && re.test(b.textContent)); if (b) { b.click(); run(2); } return !!b; };
+      walk(o); const walkedOver = C.held.length, offer = tap(/Pegar/), held = C.held.length, drop = tap(/Soltar/), dropped = C.held.length; walk(o); tap(/Pegar/);
+      walk(f); const put = tap(/Colocar no cesto/), inBasket = f.items.length, back = tap(/Tirar do cesto/), out = [C.held.length, f.items.length];
+      return { baskets: !!C.q.baskets, walkedOver, offer, held, drop, dropped, put, inBasket, back, out, live: document.querySelector('#m-text').textContent.includes('Na mão: 1') };
+    });
+    eq(r, { baskets: true, walkedOver: 0, offer: true, held: 1, drop: true, dropped: 0, put: true, inBasket: 1, back: true, out: [1, 0], live: true }, 'buttons of the farm baskets');
+    await page.evaluate(() => document.querySelector('#m-quit').click());
+  });
+
   await test('quitanda: a tap on a crate picks it, the exact amount can be bought, and money on the counter can be taken back', async () => {
     await enter(page, 'dinheiro');
     const r = await page.evaluate(() => {
