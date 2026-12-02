@@ -110,6 +110,32 @@ body.still #b-jump,body.still #b-cele,body.still #where,body.still #joy{display:
 #board.tall{left:50%;transform:translateX(-50%);width:min(94vw,560px,max(220px,calc((100vh - 420px)*2.5)))}
 #board.count{right:calc(12px + env(safe-area-inset-right,0px));width:clamp(120px,17vw,200px)}
 body.still #toast:not(.up){bottom:calc(116px + env(safe-area-inset-bottom,0px))}
+#shopP{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(calc(100% - 20px),780px);box-sizing:border-box;background:#FFF9EC;border:4px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:6px 10px;display:flex;flex-direction:column;gap:4px}
+#shopP .row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:46px}
+#shopP .lbl{font-weight:700;font-size:17px;white-space:nowrap}
+#shopP .have{font-weight:700;font-size:22px;padding:2px 10px;border-radius:10px;background:var(--gold);border:3px solid var(--ink)}
+#shopP .ws{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#shopP .mut{color:var(--muted);font-weight:600}
+#shopP .mn{border:0;background:none;padding:2px;margin:0;touch-action:manipulation;border-radius:8px;line-height:0}
+#shopP .mn canvas{display:block;height:46px;width:auto}
+@media(min-width:600px) and (min-height:600px){#shopP .mn canvas{height:56px}#shopP .mn.c canvas{height:46px}}
+#shopP .mn.c canvas{height:40px}
+#shopP .mn.w,#shopP .mn.d{cursor:pointer;box-shadow:0 3px 0 rgba(27,34,50,.35)}
+#shopP .mn.w:active,#shopP .mn.d:active{transform:translateY(2px)}
+#shopP .chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:18px}
+#shopP .chip .ce{font-size:24px;line-height:1}
+#shopP .tot{font-weight:700;font-size:20px}
+#shopP .go{margin-left:auto;padding:9px 18px;border-radius:14px;background:var(--go);color:#fff;border:4px solid var(--ink);font:inherit;font-weight:700;font-size:20px;box-shadow:0 4px 0 var(--ink)}
+#shopP .go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+#shopP .opts{justify-content:center;gap:12px}
+#shopP .pk{height:60px;font-size:30px;min-width:110px}
+#shopP .wals{flex-wrap:nowrap;gap:8px}
+#shopP .wal{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:3px;align-items:center;justify-content:center;padding:6px;border:4px solid var(--ink);border-radius:14px;background:#FFE1EC;box-shadow:0 4px 0 var(--ink)}
+#shopP .wal .mn canvas{height:34px}#shopP .wal .mn.c canvas{height:30px}
+#shopP .wal.no{background:#C9CED6;opacity:.6}#shopP .wal.ok{background:#BFF0CF;box-shadow:0 4px 0 var(--ink),0 0 0 4px var(--gold)}
+body.shop .rot,body.shop #b-cele,body.shop #where,body.shop #joy,body.shop #b-jump{display:none}
+body.shop #toast:not(.up){bottom:calc(var(--shoph,170px) + 22px + env(safe-area-inset-bottom,0px))}
+@media(max-height:430px){#shopP .row{min-height:38px}#shopP .mn canvas{height:36px}#shopP .mn.c canvas{height:32px}#shopP .pk{height:48px;font-size:24px}#shopP .go{padding:6px 14px;font-size:18px}#shopP .lbl{font-size:15px}}
 #picks{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;gap:14px}
 .pk{min-width:96px;height:80px;padding:0 14px;border-radius:22px;border:4px solid var(--ink);color:#fff;font:inherit;font-weight:700;font-size:42px;line-height:1;box-shadow:0 6px 0 var(--ink);touch-action:manipulation}
 .pk0{background:#E8413A}.pk1{background:#2E8BF0}.pk2{background:#8B4CF0}.pk3{background:#FF8A1F}.pk4{background:#12A5A0}
@@ -121,6 +147,8 @@ body.still #toast:not(.up){bottom:calc(116px + env(safe-area-inset-bottom,0px))}
 @media(max-width:380px){#picks{gap:10px}.pk{min-width:86px}}
 body.fp #toast{pointer-events:none;font-size:17px;padding:8px 14px}
 #b-jump:active,#b-fire:active,#b-act:active,#b-sure:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+#b-sure2{padding:11px 16px;border-radius:16px;background:#fff;border:4px solid var(--ink);font-weight:700;font-size:18px;box-shadow:0 5px 0 var(--ink)}
+#b-sure2:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
 #b-sure{padding:13px 18px;border-radius:16px;background:var(--gold);border:4px solid var(--ink);font-weight:700;font-size:20px;box-shadow:0 5px 0 var(--ink)}
 #b-act{padding:13px 18px;border-radius:16px;background:var(--go);color:#fff;border:4px solid var(--ink);font-weight:700;font-size:20px;box-shadow:0 5px 0 var(--ink);animation:pulse 1.2s infinite;max-width:60vw}
 @keyframes pulse{50%{transform:scale(1.06)}}
@@ -299,6 +327,7 @@ select{font-size:17px;padding:8px;border:3px solid var(--ink);border-radius:10px
 <div id="mission" hidden><span id="m-text" aria-live="polite"></span><button class="mb q" id="m-min" aria-label="Encolher as instruções" aria-expanded="true">▴</button><button class="mb q" id="m-spk" aria-label="Ouvir">🗣️</button><button class="mb" id="m-quit" aria-label="Sair do desafio">✕</button></div>
 <div id="where">Cidade dos Números</div>
 <div id="picks" hidden></div>
+<div id="shopP" hidden></div>
 <div id="board" hidden></div>
 <div id="pow" hidden><b></b></div>
 <div class="zrow">
@@ -308,6 +337,7 @@ select{font-size:17px;padding:8px;border:3px solid var(--ink);border-radius:10px
 <div class="hud-br">
   <button id="b-act" hidden></button>
   <button id="b-sure" hidden></button>
+  <button id="b-sure2" hidden></button>
   <button id="b-fire" hidden aria-label="Atirar">🎯</button>
   <button class="rot" id="b-cele" aria-label="Escolher a comemoração">🎉</button>
   <div class="hud-row">
@@ -741,13 +771,63 @@ function fitText(g,text,maxW,size,weight){let s=size;do{g.font=`${weight||700} $
 function emo(g,e,x,y,s){g.font=`${Math.round(s)}px ${EF}`;g.textAlign='center';g.textBaseline='middle';g.fillText(e,x,y)}
 function bigText(g,t,x,y,maxW,size,col){g.fillStyle=col||INK;fitText(g,String(t),maxW,size);g.textAlign='center';g.textBaseline='middle';g.fillText(String(t),x,y)}
 function card(g,bg){g.fillStyle=bg||'#fff';rr(g,10,10,236,236,34);g.fill();g.lineWidth=10;g.strokeStyle=INK;g.stroke()}
-const NOTE_COL={2:'#9CC3DD',5:'#C9A6E0',10:'#F08A7E',20:'#F7CE5B',50:'#E5A36B',100:'#8CB8E8'};
-const NOTE_ANIM={2:'🐢',5:'🦢',10:'🦜',20:'🐒',50:'🐆',100:'🐟'};
+/* The money is drawn like the real (Segunda Família): each note has its own colour and its own animal on the back, the side children
+   know (2 tartaruga, 5 garça, 10 arara, 20 mico-leão-dourado, 50 onça, 100 garoupa, 200 lobo-guará), the big number in the corner,
+   the clear window of the watermark on the left, the fine wavy lines of the print and BANCO CENTRAL DO BRASIL along the top.
+   The coin of 1 real is silver in the middle and gold around, with the milled edge. */
+const NOTE_COL={2:['#3F6E96','#9FC1DD','#DDEAF4'],5:['#6B3F94','#C4A6E0','#EEE3F7'],10:['#A8352E','#EE9A8C','#FBE0D9'],20:['#B86A0E','#F4C464','#FDF0CF'],50:['#7A4A22','#D9A56E','#F5E4CF'],100:['#1F5591','#8DB8E6','#DDEBF8'],200:['#5A5048','#B9ADA0','#EEE8E0']};
+const NOTE_ANIM={2:'🐢',5:'garca',10:'arara',20:'mico',50:'🐆',100:'🐟',200:'🐺'};
+/* the white heron of the note of 5 (there is no emoji for it) */
+function drawEgret(g,x,y,s){g.save();g.lineCap='round';g.lineJoin='round';g.strokeStyle='#2A2A2A';g.lineWidth=2.4*s;
+  g.beginPath();g.moveTo(x-2*s,y+14*s);g.lineTo(x-5*s,y+30*s);g.moveTo(x+4*s,y+14*s);g.lineTo(x+6*s,y+30*s);g.stroke();
+  g.fillStyle='#FFFFFF';g.lineWidth=2*s;g.beginPath();g.ellipse(x,y+6*s,15*s,9*s,-.35,0,7);g.fill();g.stroke();
+  g.beginPath();g.moveTo(x+8*s,y);g.bezierCurveTo(x+20*s,y-6*s,x+4*s,y-14*s,x+12*s,y-24*s);g.lineWidth=5*s;g.strokeStyle='#2A2A2A';g.stroke();g.lineWidth=3*s;g.strokeStyle='#FFFFFF';g.stroke();
+  g.fillStyle='#FFFFFF';g.strokeStyle='#2A2A2A';g.lineWidth=2*s;g.beginPath();g.arc(x+13*s,y-26*s,4.6*s,0,7);g.fill();g.stroke();
+  g.fillStyle='#F2C230';g.beginPath();g.moveTo(x+16*s,y-28*s);g.lineTo(x+31*s,y-25*s);g.lineTo(x+16*s,y-23.5*s);g.closePath();g.fill();
+  g.fillStyle='#2A2A2A';g.beginPath();g.arc(x+14*s,y-27*s,1.1*s,0,7);g.fill();g.restore()}
+/* the red macaw of the note of 10 and the golden lion tamarin of the note of 20 (the emojis are a green parrot and a brown monkey) */
+function drawArara(g,x,y,s){g.save();g.lineJoin='round';g.lineCap='round';const P=(c,f)=>{g.fillStyle=c;g.beginPath();f();g.fill();g.lineWidth=1.6*s;g.strokeStyle='#3A1410';g.stroke()};
+  P('#D7261E',()=>{g.moveTo(x-2*s,y+10*s);g.lineTo(x-10*s,y+32*s);g.lineTo(x+1*s,y+30*s);g.lineTo(x+5*s,y+10*s);g.closePath()});
+  P('#2A63C9',()=>{g.moveTo(x-1*s,y+14*s);g.lineTo(x-4*s,y+31*s);g.lineTo(x+2*s,y+29*s);g.closePath()});
+  P('#E3342B',()=>g.ellipse(x,y+2*s,11*s,15*s,.25,0,7));
+  P('#F2C230',()=>g.ellipse(x+3*s,y+4*s,7*s,10*s,.35,0,7));P('#2A63C9',()=>g.ellipse(x+5*s,y+9*s,5*s,8*s,.35,0,7));
+  P('#E3342B',()=>g.arc(x-3*s,y-15*s,9*s,0,7));P('#FFFFFF',()=>g.ellipse(x-1*s,y-15*s,4.5*s,5.5*s,0,0,7));
+  g.fillStyle='#111';g.beginPath();g.arc(x-.5*s,y-15.5*s,1.5*s,0,7);g.fill();
+  P('#EDE6DA',()=>{g.moveTo(x+3*s,y-19*s);g.quadraticCurveTo(x+14*s,y-19*s,x+10*s,y-8*s);g.quadraticCurveTo(x+8*s,y-12*s,x+3*s,y-11*s);g.closePath()});
+  P('#222',()=>{g.moveTo(x+3*s,y-11*s);g.quadraticCurveTo(x+7*s,y-10*s,x+7*s,y-7*s);g.lineTo(x+2*s,y-8*s);g.closePath()});g.restore()}
+function drawMico(g,x,y,s){g.save();g.lineWidth=1.6*s;g.strokeStyle='#6B3608';
+  g.fillStyle='#E8861A';g.beginPath();g.ellipse(x+2*s,y+16*s,10*s,12*s,0,0,7);g.fill();g.stroke();
+  g.beginPath();g.moveTo(x+10*s,y+22*s);g.quadraticCurveTo(x+26*s,y+24*s,x+22*s,y+6*s);g.lineWidth=4*s;g.strokeStyle='#E8861A';g.stroke();g.lineWidth=1.6*s;g.strokeStyle='#6B3608';
+  for(let k=0;k<14;k++){const a=k/14*Math.PI*2;g.fillStyle=k&1?'#F2A93B':'#E8861A';g.beginPath();g.arc(x+Math.cos(a)*13*s,y-6*s+Math.sin(a)*13*s,6*s,0,7);g.fill()}
+  g.fillStyle='#F4B347';g.beginPath();g.arc(x,y-6*s,13*s,0,7);g.fill();
+  g.fillStyle='#5A3A2A';g.beginPath();g.ellipse(x,y-4*s,7*s,9*s,0,0,7);g.fill();g.stroke();
+  g.fillStyle='#fff';[-3,3].forEach(o=>{g.beginPath();g.arc(x+o*s,y-7*s,2.2*s,0,7);g.fill()});g.fillStyle='#111';[-3,3].forEach(o=>{g.beginPath();g.arc(x+o*s,y-7*s,1.2*s,0,7);g.fill()});
+  g.fillStyle='#2A1A12';g.beginPath();g.ellipse(x,y-1*s,2.4*s,1.4*s,0,0,7);g.fill();g.restore()}
+function noteAnimal(g,v,x,y,s){const a=NOTE_ANIM[v];if(a==='garca')drawEgret(g,x,y,s*.95);else if(a==='arara')drawArara(g,x,y,s*.95);else if(a==='mico')drawMico(g,x,y,s*.95);else emo(g,a,x,y,52*s)}
 function drawMoney(g,v,cx,cy,s){
-  if(v===1){g.fillStyle='#C9CED6';g.beginPath();g.arc(cx,cy,70*s,0,7);g.fill();g.fillStyle='#F2C94C';g.beginPath();g.arc(cx,cy,48*s,0,7);g.fill();
-    g.lineWidth=6*s;g.strokeStyle='#6B5A2E';g.beginPath();g.arc(cx,cy,70*s,0,7);g.stroke();bigText(g,'1',cx,cy-8*s,60*s,58*s);g.font=`700 ${15*s}px Fredoka, sans-serif`;g.fillText('REAL',cx,cy+30*s);return}
-  const w=230*s,h=124*s,x=cx-w/2,y=cy-h/2;g.fillStyle=NOTE_COL[v];rr(g,x,y,w,h,12*s);g.fill();g.lineWidth=6*s;g.strokeStyle=INK;g.stroke();
-  emo(g,NOTE_ANIM[v],x+58*s,cy,66*s);bigText(g,v,x+160*s,cy-10*s,110*s,68*s);g.font=`700 ${18*s}px Fredoka, sans-serif`;g.fillText('REAIS',x+160*s,cy+38*s)}
+  if(v===1){const R=70*s,r=46*s;g.save();
+    const gr=g.createRadialGradient(cx-R*.3,cy-R*.3,R*.1,cx,cy,R);gr.addColorStop(0,'#FBE08A');gr.addColorStop(1,'#C98F22');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,R,0,7);g.fill();
+    g.strokeStyle='rgba(110,70,10,.55)';g.lineWidth=Math.max(1,1.6*s);for(let k=0;k<60;k++){const a=k/60*Math.PI*2;g.beginPath();g.moveTo(cx+Math.cos(a)*(R-1*s),cy+Math.sin(a)*(R-1*s));g.lineTo(cx+Math.cos(a)*(R-6*s),cy+Math.sin(a)*(R-6*s));g.stroke()}
+    const gs=g.createRadialGradient(cx-r*.35,cy-r*.35,r*.1,cx,cy,r);gs.addColorStop(0,'#FFFFFF');gs.addColorStop(1,'#A9B1BC');g.fillStyle=gs;g.beginPath();g.arc(cx,cy,r,0,7);g.fill();
+    g.lineWidth=3*s;g.strokeStyle='#8A6A1E';g.stroke();g.lineWidth=6*s;g.strokeStyle=INK;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
+    bigText(g,'1',cx,cy-7*s,56*s,58*s,'#3A3F48');g.font=`700 ${14*s}px Fredoka, sans-serif`;g.fillStyle='#3A3F48';g.fillText('REAL',cx,cy+27*s);
+    if(s>.6){g.font=`700 ${9*s}px Fredoka, sans-serif`;g.fillStyle='#6B4C0E';const t='BRASIL',n=t.length;for(let i=0;i<n;i++){const a=-Math.PI/2+(i-(n-1)/2)*.2;g.save();g.translate(cx+Math.cos(a)*(R-15*s),cy+Math.sin(a)*(R-15*s));g.rotate(a+Math.PI/2);g.fillText(t[i],0,0);g.restore()}}
+    g.restore();return}
+  const [dk,md,lt]=NOTE_COL[v]||NOTE_COL[2],w=230*s,h=124*s,x=cx-w/2,y=cy-h/2;g.save();rr(g,x,y,w,h,9*s);g.clip();
+  const bg=g.createLinearGradient(x,y,x+w,y+h);bg.addColorStop(0,lt);bg.addColorStop(.42,md);bg.addColorStop(1,dk);g.fillStyle=bg;g.fillRect(x,y,w,h);
+  /* the fine wavy lines of the print */
+  g.strokeStyle='rgba(255,255,255,.28)';g.lineWidth=Math.max(.8,1.1*s);for(let k=0;k<9;k++){const y0=y+h*(k+.5)/9;g.beginPath();for(let i=0;i<=46;i++){const xx=x+w*i/46,yy=y0+Math.sin(i*.55+k*1.3)*4*s;i?g.lineTo(xx,yy):g.moveTo(xx,yy)}g.stroke()}
+  g.strokeStyle=dk;g.globalAlpha=.25;for(let k=0;k<5;k++){g.beginPath();g.arc(x+w*.6,cy+6*s,(20+k*9)*s,0,7);g.stroke()}g.globalAlpha=1;
+  /* the clear window of the watermark, with the animal faint inside it */
+  g.fillStyle='rgba(255,255,255,.82)';g.beginPath();g.ellipse(x+w*.17,cy+4*s,w*.12,h*.33,0,0,7);g.fill();g.globalAlpha=.28;noteAnimal(g,v,x+w*.17,cy+6*s,s*.62);g.globalAlpha=1;
+  /* the animal of the note, in its round frame */
+  g.fillStyle=lt;g.beginPath();g.arc(x+w*.55,cy+8*s,33*s,0,7);g.fill();g.lineWidth=3*s;g.strokeStyle=dk;g.stroke();noteAnimal(g,v,x+w*.55,cy+10*s,s);
+  /* the band of the top with the name of the bank, the big number and REAIS on the right, the small number in the corner */
+  g.fillStyle=dk;g.fillRect(x,y,w,17*s);if(s>.55){g.fillStyle='#FFFFFF';g.font=`700 ${10.5*s}px Fredoka, sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('BANCO CENTRAL DO BRASIL',x+w*.5,y+9*s)}
+  g.lineJoin='round';const big=String(v);fitText(g,big,62*s,v>=100?40*s:50*s);g.textAlign='center';g.textBaseline='middle';g.lineWidth=7*s;g.strokeStyle='#FFFFFF';g.strokeText(big,x+w*.86,cy-6*s);g.fillStyle=dk;g.fillText(big,x+w*.86,cy-6*s);
+  g.font=`700 ${14*s}px Fredoka, sans-serif`;g.lineWidth=4*s;g.strokeText('REAIS',x+w*.86,cy+26*s);g.fillText('REAIS',x+w*.86,cy+26*s);
+  g.font=`700 ${16*s}px Fredoka, sans-serif`;g.fillStyle='#FFFFFF';g.fillText(big,x+w*.17,y+h-13*s);
+  g.restore();g.lineWidth=5*s;g.strokeStyle=INK;rr(g,x,y,w,h,9*s);g.stroke()}
 function drawFig(g,kind,cx,cy,s,col){g.fillStyle=col;g.strokeStyle=INK;g.lineWidth=7;g.beginPath();
   if(kind==='círculo')g.arc(cx,cy,s*.42,0,7);else if(kind==='quadrado')g.rect(cx-s*.38,cy-s*.38,s*.76,s*.76);
   else if(kind==='triângulo'){g.moveTo(cx,cy-s*.42);g.lineTo(cx+s*.46,cy+s*.36);g.lineTo(cx-s*.46,cy+s*.36);g.closePath()}else g.rect(cx-s*.47,cy-s*.25,s*.94,s*.5);
@@ -769,8 +849,6 @@ const pEmo=e=>g=>emo(g,e,128,140,200);
 const pEmoGrid=(e,n)=>g=>{if(!n)return;const cols=n<=1?1:n<=4?2:n<=9?3:4,rows=Math.ceil(n/cols),s=Math.min(236/cols,236/rows);
   for(let i=0;i<n;i++){const r=Math.floor(i/cols),c=i%cols;emo(g,e,128+(c-(cols-1)/2)*s,132+(r-(rows-1)/2)*s,s*.84)}};
 const pMoney=v=>g=>drawMoney(g,v,128,128,v===1?1.4:1.02);
-const pMoneyGroup=list=>g=>{card(g,'#FFE1EC');const n=list.length,cols=n<=2?1:2,rows=Math.ceil(n/cols);list.forEach((v,i)=>{const r=Math.floor(i/cols),c=i%cols;drawMoney(g,v,128+(c-(cols-1)/2)*110,128+(r-(rows-1)/2)*62,.44)})};
-const pGoods=(e,p)=>g=>{card(g);emo(g,e,128,100,120);g.fillStyle='#FFC83D';rr(g,48,170,160,62,16);g.fill();g.lineWidth=5;g.strokeStyle=INK;g.stroke();bigText(g,'R$ '+p,128,203,140,46)};
 const pTime=(e,l)=>g=>{card(g);emo(g,e,128,100,96);bigText(g,CAPS(l),128,205,216,34)};
 const pRod=g=>{for(let j=0;j<10;j++){g.fillStyle='#2E8BF0';g.fillRect(100,14+j*23,56,20);g.lineWidth=3;g.strokeStyle=INK;g.strokeRect(100,14+j*23,56,20)}};
 const pCube=g=>{g.fillStyle='#E8413A';g.fillRect(88,88,80,80);g.lineWidth=6;g.strokeStyle=INK;g.strokeRect(88,88,80,80)};
@@ -785,14 +863,12 @@ function boardBg(g){g.fillStyle='#FFFFFF';rr(g,8,8,1008,560,40);g.fill();g.lineW
 const bBig=(t,sub)=>g=>{bigText(g,t,512,sub?240:290,940,220);if(sub)bigText(g,sub,512,460,940,60,'#5B6475')};
 const bEmo=(e,n)=>g=>{if(!n){g.fillStyle='#E4EAF2';g.beginPath();g.ellipse(512,300,300,110,0,0,7);g.fill();g.lineWidth=10;g.strokeStyle='#9AA6B2';g.stroke();bigText(g,'prato',512,300,300,50,'#9AA6B2');return}
   const cols=Math.min(5,n),rows=Math.ceil(n/cols),s=Math.min(170,500/rows,900/cols);for(let i=0;i<n;i++){const r=Math.floor(i/cols),c=i%cols;emo(g,e,512+(c-(cols-1)/2)*s,292+(r-(rows-1)/2)*s,s*.82)}};
-const bMoney=list=>g=>{const n=list.length,sc=n>4?.72:.86,sp=sc*250;list.forEach((v,i)=>drawMoney(g,v,512+(i-(n-1)/2)*sp,290,sc))};
 const bRods=(t,u)=>g=>{const cw=46,ch=40,gap=16,uw=u?3*(cw+4):0,tw=t*(cw+gap)+uw;let x=512-tw/2;const y0=520;g.lineWidth=3;g.strokeStyle=INK;
   for(let k=0;k<t;k++){for(let j=0;j<10;j++){g.fillStyle='#2E8BF0';g.fillRect(x,y0-(j+1)*ch,cw,ch-4);g.strokeRect(x,y0-(j+1)*ch,cw,ch-4)}x+=cw+gap}
   for(let j=0;j<u;j++){const c=j%3,r=Math.floor(j/3);g.fillStyle='#E8413A';g.fillRect(x+c*(cw+4),y0-(r+1)*ch,cw,ch-4);g.strokeRect(x+c*(cw+4),y0-(r+1)*ch,cw,ch-4)}};
 const bChart=rows=>g=>{const R=rows.length,C=rows[0].length,cw=150,ch=120;rows.forEach((row,r)=>row.forEach((v,c)=>{const x=512+(c-(C-1)/2)*cw-cw/2+6,y=288+(r-(R-1)/2)*ch-ch/2+6;
   g.fillStyle=v==='?'?'#FFC83D':'#F4F7FB';g.fillRect(x,y,cw-12,ch-12);g.lineWidth=4;g.strokeStyle=INK;g.strokeRect(x,y,cw-12,ch-12);bigText(g,v,x+(cw-12)/2,y+(ch-12)/2+4,cw-30,70)}))};
 const bSeq=(seq,m)=>g=>{const n=seq.length,w=180;seq.forEach((v,i)=>{const x=512+(i-(n-1)/2)*w;g.fillStyle=i===m?'#FFC83D':'#F4F7FB';rr(g,x-80,210,160,150,24);g.fill();g.lineWidth=6;g.strokeStyle=INK;g.stroke();bigText(g,i===m?'?':v,x,290,140,90)})};
-const bTroco=(H,e,p)=>g=>{drawMoney(g,H,270,290,1.1);bigText(g,'➜',512,290,120,120);emo(g,e,760,240,170);g.fillStyle='#FFC83D';rr(g,660,370,200,90,20);g.fill();g.lineWidth=6;g.strokeStyle=INK;g.stroke();bigText(g,'R$ '+p,760,418,180,60)};
 const bClips=k=>g=>{const u=90,x0=512-k*u/2;g.fillStyle='#FFC83D';g.fillRect(x0,170,k*u-60,70);g.lineWidth=6;g.strokeStyle=INK;g.strokeRect(x0,170,k*u-60,70);
   g.fillStyle='#F1C894';g.beginPath();g.moveTo(x0+k*u-60,170);g.lineTo(x0+k*u,205);g.lineTo(x0+k*u-60,240);g.closePath();g.fill();g.stroke();
   for(let i=0;i<k;i++){emo(g,'📎',x0+u*i+u/2,340,76);g.strokeStyle='#9AB3CF';g.lineWidth=4;g.setLineDash([10,8]);g.beginPath();g.moveTo(x0+u*(i+1),290);g.lineTo(x0+u*(i+1),390);g.stroke();g.setLineDash([])}};
@@ -913,28 +989,51 @@ function genN10(L){
   const q=numJump(n,[],0,10,3,v=>NOMES[v]);
   return Object.assign(q,{text:say('jump','o',`nome do número <b>${n}</b>`),board:bBig(n),hint:'Leia cada palavra com calma.'});
 }
-const GOODS=[['🍦','um sorvete'],['🧃','um suco'],['🍫','um chocolate'],['🍌','uma banana'],['✏️','um lápis'],['⚽','uma bola'],['🧸','um ursinho'],['📒','um caderno']];
+/* 🍎 Quitanda (the Caixa do Mercado game): the player stands in front of a market stall, sees the crates with their prices and the
+   money in the wallet, and taps. Kinds of question:
+   pick (compre): choose on the shelf what can be bought with the money in the wallet. Costing exactly what you have is allowed.
+   pay (pague, leve): the basket already has the shopping; tap the notes and coins of the wallet to put them on the counter
+     (tap again to take one back) until it is the exact price.
+   num (qt, troco): how much money is in the wallet, or the change; the answer is one of three buttons.
+   cmp (vale): three wallets; tap the one with more (or less) money.
+   The skill names are the ones of the old game, so the report goes on the same. */
+const FEIRA=[['🍎','a maçã'],['🍌','a banana'],['🍊','a laranja'],['🍉','a melancia'],['🍇','a uva'],['🥕','a cenoura'],['🍍','o abacaxi'],['🥭','a manga'],['🍅','o tomate'],['🥥','o coco'],['🌽','o milho'],['🍐','a pera'],['🥑','o abacate'],['🍓','o morango']];
 function compose(T,dens){for(let k=0;k<25;k++){const out=[];let r=T;while(r>0){const d=pick(dens.filter(x=>x<=r));out.push(d);r-=d}if(out.length<=5)return out}
   const out=[];let r=T;dens.slice().sort((a,b)=>b-a).forEach(d=>{while(r>=d){out.push(d);r-=d}});return out}
+const moneyList=l=>l.slice().sort((a,b)=>b-a).join(' + ');
 function genMoney(L){
   const dens=L===1?[1,2,5]:L===2?[1,2,5,10]:[1,2,5,10,20,50];
-  const t=pickSkill('dinheiro',L===1?['qt','pague','vale','leve']:L===2?['qt','leve','troco','compre']:['qt','leve','troco','pague']);
-  const lo=L===1?3:L===2?8:15,hi=L===1?10:L===2?30:95;
-  if(t==='qt'){const T=rnd(lo,hi),items=shuffle(compose(T,dens)),q=numJump(T,[T+1,T-1,T+5,T-5,T+10],1,200,3,v=>'R$ '+v);
-    return Object.assign(q,{text:say('jump','o',`valor de todo o dinheiro da placa`),board:bMoney(items),hint:'Comece pelas notas maiores e vá somando.',explain:`${items.slice().sort((a,b)=>b-a).join(' + ')} = ${T} reais`})}
-  if(t==='pague'){const T=rnd(lo,Math.min(hi,40)),sol=compose(T,dens),all=shuffle([...sol.map(v=>({v,s:1})),{v:pick(dens),s:0},{v:pick(dens),s:0}]);
-    return {verb:'paint',multi:true,layout:'grid',text:`PINTE o dinheiro certinho para pagar <b>R$ ${T}</b>`,opts:all.map(o=>({pic:pMoney(o.v),picS:2.6})),
-      check:s=>sum(s.map(i=>all[i].v))===T,sol:all.map((o,i)=>o.s?i:-1).filter(i=>i>=0),count:s=>`Você pintou R$ ${sum(s.map(i=>all[i].v))}.`,hint:`Precisa dar exatamente R$ ${T}.`}}
-  if(t==='leve'){const T=rnd(lo,Math.min(hi,L===3?60:hi)),sol=compose(T,dens),items=shuffle([...sol,pick(dens),pick(dens),pick(dens)]).map(v=>({pic:pMoney(v),v,s:2.2}));
-    const solIdx=[],used=items.map(()=>false);sol.forEach(v=>{const i=items.findIndex((x,j)=>!used[j]&&x.v===v);used[i]=true;solIdx.push(i)});
-    return {verb:'carry',box:'caixa',text:`LEVE dinheiro para o caixa 🧾 até dar <b>R$ ${T}</b>`,items,check:v=>sum(v)===T,solIdx,count:v=>`No caixa tem R$ ${sum(v)}.`,hint:`Some o que está no caixa. Precisa dar R$ ${T}. Para tirar, pise no ➖.`}}
-  if(t==='vale'){const vs=sample(range(3,10),3),ask=pick(['MAIS','MENOS']);
-    return {verb:'circle',text:say('circle','o',`cofrinho com <b>${ask}</b> dinheiro`),opts:vs.map(T=>({pic:pMoneyGroup(shuffle(compose(T,[1,2,5]))),picS:2.8,cr:.9})),ans:vs.indexOf(ask==='MAIS'?Math.max(...vs):Math.min(...vs)),hint:'Some o dinheiro de cada cofrinho e compare.',explain:`Os cofrinhos têm ${vs.map(v=>'R$ '+v).join(', ')}.`}}
-  if(t==='troco'){const H=L===2?pick([5,10]):pick([10,20,50]),pr=rnd(1,H-1),gd=pick(GOODS),ans=H-pr,q=numJump(ans,[ans+1,ans-1,pr],0,100,3,v=>'R$ '+v);
-    return Object.assign(q,{text:`Você comprou ${gd[1]} de R$ ${pr} e pagou com uma nota de R$ ${H}. PULE EM CIMA do <b>troco</b>`,board:bTroco(H,gd[0],pr),hint:`Tire ${pr} de ${H}. Pode contar para trás!`,explain:`${H} − ${pr} = ${ans} reais de troco`})}
-  const B=rnd(4,9),gs=sample(GOODS,4),prices=shuffle([rnd(1,B),rnd(1,B),rnd(B+1,B+6),rnd(B+1,B+6)]),sol=prices.map((p,i)=>p<=B?i:-1).filter(i=>i>=0);
-  return {verb:'paint',multi:true,layout:'grid',text:`Você tem <b>R$ ${B}</b>. PINTE tudo o que dá para comprar (uma coisa de cada vez)`,opts:gs.map((g2,i)=>({pic:pGoods(g2[0],prices[i])})),check:s=>setEq(s,sol),sol,hint:`Só dá para comprar o que custa R$ ${B} ou menos.`};
-}
+  const t=pickSkill('dinheiro',L===1?['qt','pague','vale','compre']:L===2?['qt','leve','troco','compre']:['qt','leve','troco','pague']);
+  const goods=sample(FEIRA,6).map(([e,n])=>({e,n})),pmax=L===1?9:L===2?15:30,price=()=>rnd(1,pmax);goods.forEach(g=>g.p=price());
+  if(t==='qt'){const T=rnd(L===1?3:L===2?8:15,L===1?10:L===2?30:95),wallet=shuffle(compose(T,dens)),opts=optNums(T,[T+1,T-1,T+5,T-5,T+10],1,200,3);
+    return {kind:'num',show:'wallet',wallet,goods,text:'Quanto dinheiro tem na sua carteira?',opts,ans:T,fmt:v=>'R$ '+v,ask:moneyList(wallet),hint:'Comece pelas notas maiores e vá somando.',explain:`${moneyList(wallet)} = ${T} reais`}}
+  if(t==='troco'){const H=L===2?pick([5,10]):pick([10,20,50]),pr=rnd(1,H-1),k=rnd(0,5),ans=H-pr;goods[k].p=pr;
+    return {kind:'num',show:'troco',H,item:k,goods,text:`Você comprou ${goods[k].n} de <b>R$ ${pr}</b> e pagou com uma nota de <b>R$ ${H}</b>. Quanto é o <b>troco</b>?`,
+      opts:optNums(ans,[ans+1,ans-1,pr],0,100,3),ans,fmt:v=>'R$ '+v,ask:`${H} − ${pr}`,hint:`Tire ${pr} de ${H}. Pode contar para trás!`,explain:`${H} − ${pr} = ${ans} reais de troco`}}
+  if(t==='vale'){const vs=sample(range(3,10),3),ask=pick(['MAIS','MENOS']),ans=vs.indexOf(ask==='MAIS'?Math.max(...vs):Math.min(...vs));
+    return {kind:'cmp',goods,groups:vs.map(T=>shuffle(compose(T,[1,2,5]))),ans,text:`Qual carteira tem <b>${ask}</b> dinheiro? Toque nela`,hint:'Some o dinheiro de cada carteira e compare.',explain:`As carteiras têm ${vs.map(v=>'R$ '+v).join(', ')}.`}}
+  if(t==='pague'||t==='leve'){const two=t==='leve',lo=L===1?3:L===3?12:6,hi=L===1?10:L===3?(two?60:40):25,T=rnd(Math.max(lo,two?2:1),hi);
+    const ks=sample(range(0,5),two?2:1);if(two){const a=rnd(1,T-1);goods[ks[0]].p=a;goods[ks[1]].p=T-a}else goods[ks[0]].p=T;
+    const sol=compose(T,dens),extra=range(1,L===1?2:3).map(()=>pick(dens)),wallet=shuffle([...sol,...extra]),used=wallet.map(()=>false),solIdx=sol.map(v=>{const i=wallet.findIndex((x,j)=>!used[j]&&x===v);used[i]=true;return i});
+    const what=two?`${goods[ks[0]].n} de R$ ${goods[ks[0]].p} e ${goods[ks[1]].n} de R$ ${goods[ks[1]].p}`:`${goods[ks[0]].n}`;
+    return {kind:'pay',goods,basket:ks,wallet,T,sol:solIdx,check:s=>sum(s.map(i=>wallet[i]))===T,
+      text:two?`Na sua cesta tem ${what}. Toque no dinheiro da carteira para <b>pagar tudo</b> certinho`:`Você vai levar ${what}, que custa <b>R$ ${T}</b>. Toque no dinheiro da carteira para pagar certinho`,
+      count:s=>`No balcão tem R$ ${sum(s.map(i=>wallet[i]))}.`,hint:two?`Primeiro some a cesta: ${goods[ks[0]].p} + ${goods[ks[1]].p}. Depois pague esse valor. Para tirar uma nota do balcão, toque nela.`:`Precisa dar exatamente R$ ${T}. Para tirar uma nota do balcão, toque nela.`,
+      explain:two?`${goods[ks[0]].p} + ${goods[ks[1]].p} = ${T}. Pagou ${moneyList(sol)} = ${T} reais.`:`${moneyList(sol)} = ${T} reais`}}
+  /* compre: at level 1 one thing (any that costs what you have or less); at level 2 two things, either without going over what you
+     have or spending all of it */
+  if(L===1){const B=rnd(3,8),ok=rnd(2,3),ps=shuffle([...(Math.random()<.6?[B]:[]),...range(1,6).map(()=>rnd(1,B))].slice(0,ok).concat(range(1,6-ok).map(()=>rnd(B+1,B+5))));
+    goods.forEach((g,i)=>g.p=ps[i]);const sol=[goods.findIndex(g=>g.p<=B)];
+    return {kind:'pick',need:1,have:B,goods,sol,check:s=>s.length===1&&goods[s[0]].p<=B,text:`Você tem <b>R$ ${B}</b>. Escolha <b>UMA</b> coisa que dá para comprar`,
+      count:s=>s.length===1?`${goods[s[0]].n[0].toUpperCase()+goods[s[0]].n.slice(1)} custa R$ ${goods[s[0]].p} e você tem R$ ${B}.`:`Escolha só uma coisa.`,
+      hint:`Dá para comprar o que custa R$ ${B} ou menos.`,explain:`Com R$ ${B} dá para comprar o que custa até R$ ${B}: ${goods.filter(g=>g.p<=B).map(g=>g.n.split(' ')[1]+' (R$ '+g.p+')').join(', ')}.`}}
+  const all=Math.random()<.5,B=rnd(6,12),a=rnd(1,B-2),b=all?B-a:rnd(1,B-a),ks=sample(range(0,5),2);goods[ks[0]].p=a;goods[ks[1]].p=b;
+  goods.forEach((g,i)=>{if(!ks.includes(i))g.p=rnd(Math.max(1,Math.ceil(B/2)),B+3)});
+  const tot=s=>sum(s.map(i=>goods[i].p));
+  return {kind:'pick',need:2,have:B,goods,sol:ks,check:s=>s.length===2&&(all?tot(s)===B:tot(s)<=B),
+    text:all?`Você tem <b>R$ ${B}</b>. Escolha <b>DUAS</b> coisas que juntas custam <b>R$ ${B}</b>, para gastar tudo`:`Você tem <b>R$ ${B}</b>. Escolha <b>DUAS</b> coisas que dá para comprar juntas`,
+    count:s=>s.length===2?`As duas juntas custam ${goods[s[0]].p} + ${goods[s[1]].p} = R$ ${tot(s)}.`:`Escolha duas coisas.`,
+    hint:all?`Some os preços das duas. Precisa dar R$ ${B}.`:`Some os preços das duas. Precisa dar R$ ${B} ou menos.`,explain:`${goods[ks[0]].n} e ${goods[ks[1]].n}: ${a} + ${b} = ${a+b}${all||a+b===B?' (gastou tudo)':`, cabe em R$ ${B}`}.`}}
 /* the tower has two games: Monte o Número (only 'monte', with bars of 10 and little cubes) and Quadro do 100 (the rest, every answer picked
    from three; it also has the sums with tens of the old floor of lava) */
 function genN100(L,game){
@@ -1081,7 +1180,7 @@ const STATIONS=[
   {id:'formas',name:'Parque das Formas',sub:'Figuras geométricas',color:'#8B4CF0',world:'Parque',sky:'#E5D9FF',ground:['#C7B4F5','#B9A4EE'],prop:'shape',npc:{name:'Lia',skin:'#FFD9B3',shirt:'#8B4CF0',pants:'#20242E',hat:'mago'},
     intro:'Oi! Eu sou a Lia. Aqui tudo tem forma: cubos, esferas, cones, triângulos...',modes:[{k:'shapes',i:'🔷',n:'Caça às Formas',d:'Corra e encoste na forma certa.'},{k:'shoot',gen:genShootShapes,i:'🎯',n:'Tiro às Formas',d:'Estoure só os balões com a forma pedida.'}]},
   {id:'dinheiro',name:'Mercadinho',sub:'Nosso dinheiro',color:'#E9459F',world:'Rua do Mercado',sky:'#FFE7C2',ground:['#D9D2C5','#CBC3B4'],prop:'stall',npc:{name:'Seu Zé',skin:'#C98E5F',shirt:'#FFFFFF',pants:'#7A4B2A',hat:'bone'},
-    intro:'Bem-vindo ao Mercadinho! Aqui a gente aprende a usar o real.',modes:[{k:'act',gen:genMoney,i:'💵',n:'Caixa do Mercado',d:'Pague certinho, leve ao caixa e ache o troco.'},{k:'share',gen:genShareMoney,i:'🧑‍🤝‍🧑',n:'Atenda os Clientes',d:'Entregue o dinheiro que cada cliente pediu.'}]},
+    intro:'Bem-vindo ao Mercadinho! Aqui a gente aprende a usar o real.',modes:[{k:'shop',gen:genMoney,i:'🍎',n:'Caixa do Mercado',d:'Na quitanda: escolha na estante, veja quanto tem na carteira e pague certinho.'},{k:'share',gen:genShareMoney,i:'🧑‍🤝‍🧑',n:'Atenda os Clientes',d:'Entregue o dinheiro que cada cliente pediu.'}]},
   {id:'n100',name:'Torre do 100',sub:'Números até 39 e até 100',color:'#2E8BF0',world:'Cidade Alta',sky:'#A9C8FF',ground:['#9FB8E8','#8EA9DD'],prop:'tower',npc:{name:'Duda',skin:'#E9B07F',shirt:'#2E8BF0',pants:'#5B6475',hat:'capacete'},
     intro:'Eu sou a Duda! Aqui moram os números grandes, até 100.',modes:[{k:'act',gen:L=>genN100(L,'monte'),i:'🧱',n:'Monte o Número',d:'Leve barras de 10 e cubinhos para a caixa.'},{k:'act',gen:L=>genN100(L,'quadro'),i:'🔟',n:'Quadro do 100',d:'Dezenas, vizinhos, de 10 em 10 e contas até 100.'},{k:'floor',gen:genFloorOrder,i:'🌋',n:'Chão de Lava',d:'Fique no número certo antes do tempo acabar! Até 100.'}]},
   {id:'medidas',name:'Oficina das Medidas',sub:'Grandezas e medidas',color:'#A0522D',world:'Oficina',sky:'#F2E4CF',ground:['#C9A27A','#BB936B'],prop:'bench',npc:{name:'Nina',skin:'#8D5A3B',shirt:'#A0522D',pants:'#1F4FA0',hat:'nenhum'},
@@ -1090,7 +1189,7 @@ const STATIONS=[
 const STM=Object.fromEntries(STATIONS.map(s=>[s.id,s]));
 STATIONS.forEach(s=>{s.npc.hair=({Rafa:'#1E1A1A',Juca:'#E8C15A',Bia:'#1E1A1A',Theo:'#5A3A22',Lia:'#C1502A','Seu Zé':'#B3BCC7',Duda:'#5A3A22',Nina:'#2A1C14'})[s.npc.name]});
 const withArt=name=>`${({'Bia':'a','Lia':'a','Duda':'a','Nina':'a','Ana':'a'})[name]||'o'} ${name}`;
-window.__ilha={genBus,genLine,genGol,genSimon,genVocab,genN10,genMoney,genN100,genMeasure,genArith,genShapeQ,genShootShapes,genFloorOrder,genShareN10,genShareMoney,genBuild,toCircle,toCarry};
+window.__ilha={drawMoney,genBus,genLine,genGol,genSimon,genVocab,genN10,genMoney,genN100,genMeasure,genArith,genShapeQ,genShootShapes,genFloorOrder,genShareN10,genShareMoney,genBuild,toCircle,toCarry};
 if(typeof THREE==='undefined'){document.body.insertAdjacentHTML('beforeend','<div id="err">Não consegui carregar o mundo 3D. Verifique a internet e abra a página de novo.</div>');return}
 
 /* ================= THREE BASICS ================= */
@@ -1643,10 +1742,11 @@ function fixZoom(k){const m=fixCamOf();m.zm=clamp(m.zm*k,.8,3.2);fixPan(0,0)}
 function fixPan(dx,dy){const m=fixCamOf(),f=CH.fixCam,u=2*(f.d||15)*Math.tan(camera.fov*Math.PI/360)/(innerHeight||1),room=Math.max(.12,1-.7/m.zm),c=Math.cos(m.ang)||1;
   m.ox=clamp(m.ox-dx*u/c,-f.len*.5*room,f.len*.5*room);m.oy=clamp(m.oy+dy*u,-(f.hgt||7)*.5*room,(f.hgt||7)*.5*room)}
 touch.addEventListener('pointerdown',e=>{if(paused||(e.pointerType==='mouse'&&e.button!==0))return;try{touch.setPointerCapture(e.pointerId)}catch(_){}
+  if(CH&&CH.shop){shopPt={id:e.pointerId,x:e.clientX,y:e.clientY};return}
   if(CH&&CH.fixCam&&(CH.still||e.clientX>=innerWidth*.45)){fixPts[e.pointerId]={x:e.clientX,y:e.clientY};return}
   if(e.clientX<innerWidth*.45&&joyId===null){joyId=e.pointerId;joyType=e.pointerType;joyO={x:e.clientX,y:e.clientY};joy.style.left=e.clientX+'px';joy.style.top=e.clientY+'px'}
   else if(camId===null){camId=e.pointerId;camType=e.pointerType;camLast={x:e.clientX,y:e.clientY}}});
-const endP=e=>{if(e.pointerId===joyId)releaseJoy();if(e.pointerId===camId)camId=null;delete fixPts[e.pointerId]};
+const endP=e=>{if(shopPt&&e.pointerId===shopPt.id){if(e.type==='pointerup'&&Math.hypot(e.clientX-shopPt.x,e.clientY-shopPt.y)<16)shopTap(e.clientX,e.clientY);shopPt=null}if(e.pointerId===joyId)releaseJoy();if(e.pointerId===camId)camId=null;delete fixPts[e.pointerId]};
 touch.addEventListener('pointermove',e=>{
   if(e.pointerType==='mouse'&&e.buttons===0)return endP(e);
   const fp=fixPts[e.pointerId];if(fp){if(CH&&CH.fixCam){const o=Object.keys(fixPts).filter(k=>k!=e.pointerId).map(k=>fixPts[k])[0];
@@ -1668,7 +1768,7 @@ $('#b-fire').addEventListener('pointerdown',e=>{e.preventDefault();fire()});
 [['#b-rl',1],['#b-rr',-1]].forEach(([id,d])=>{const b=$(id);
   b.addEventListener('pointerdown',e=>{e.preventDefault();camRot=d;b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(_){}});
   const up=()=>{camRot=0;b.classList.remove('on')};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up)});
-addEventListener('keydown',e=>{if(/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();keys[k]=true;if(e.key===' '){if(CH&&CH.fp)fire();else if(!(CH&&CH.hop&&e.repeat))input.jump=true;e.preventDefault()}if(k==='e'&&!paused){if(sureFn)sure();else if(near)act()}if(k==='f')fire();if(k==='c')celebrate();if(k==='m'&&!paused&&!mis.hidden)toggleMission()});
+addEventListener('keydown',e=>{if(/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();keys[k]=true;if(e.key===' '){if(CH&&CH.fp)fire();else if(!(CH&&CH.hop&&e.repeat))input.jump=true;e.preventDefault()}if(k==='e'&&!paused){if(sureFn)sure();else if(near)act()}if(k==='x'&&!paused&&sure2Fn)sure2B.onclick();if(k==='f')fire();if(k==='c')celebrate();if(k==='m'&&!paused&&!mis.hidden)toggleMission()});
 /* a key let go while Ctrl, Alt or Cmd is down may never report it: releasing a modifier clears every held key */
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(/^(meta|control|alt|os)$/.test(k)){for(const x in keys)keys[x]=false}else keys[k]=false});
 
@@ -1725,6 +1825,7 @@ function updateCam(dt){
   if(CH&&CH.fp){const a=CH.a0+CH.ax,e=CH.ay+CH.kick*.12,c=Math.cos(e),y=P.y+SCOPE.eye;camera.position.set(P.x,y,P.z);camera.lookAt(P.x+Math.sin(a)*c*10,y+Math.sin(e)*10,P.z+Math.cos(a)*c*10);return}
   const fix=!!(CH&&CH.fixCam&&camMode==='follow');if(fix!==fixOn){fixOn=fix;document.body.classList.toggle('fix',fix)}
   const still=!!(CH&&CH.still);if(still!==stillOn){stillOn=still;document.body.classList.toggle('still',still)}
+  if(CH&&CH.shop){shopCam(dt);return}
   /* a view that stands in front of the scene of the game, far enough to show all of it whatever the shape of the screen (on a tall
      screen it has to stand far back, so it also rises, to look over the palm trees in between); the player can then handle it */
   if(!boardEl.hidden){const tp=Math.round(mis.hidden?8:mis.getBoundingClientRect().bottom+6);if(tp!==boardTop){boardTop=tp;boardEl.style.top=tp+'px'}}
@@ -1776,7 +1877,7 @@ function talk(st,viaMission){if(resting(st)&&!viaMission)return restSheet(st);co
   $('#d-no').onclick=()=>{sfx.tap();closeSheet()};$('#d-spk').onclick=()=>speak(intro,null,true,st.npc.name);speak(intro,null,false,st.npc.name)}
 function startMode(st,m){flushFin();endAnim(true);/* a celebration still playing would hold the player (and the first hops) at the start of the new game */const lvl=stat(st.id).level;
   if(m.k==='act')startAct(st,m.gen);else if(m.k==='obby')startObby(st);else if(m.k==='order')startOrder(st);else if(m.k==='shapes')startShapes(st);
-  else if(m.k==='shoot')startShoot(st,m.gen);else if(m.k==='floor')startFloor(st,m.gen);else if(m.k==='share')startShare(st,m.gen);else if(m.k==='build')startBuild(st,m.gen);else if(m.k==='simon')startSimon(st);else if(m.k==='kart')startKart(st,m.gen);else if(m.k==='bus')startBus(st);else if(m.k==='line')startLine(st);else if(m.k==='gol')startGol(st);
+  else if(m.k==='shoot')startShoot(st,m.gen);else if(m.k==='floor')startFloor(st,m.gen);else if(m.k==='share')startShare(st,m.gen);else if(m.k==='build')startBuild(st,m.gen);else if(m.k==='simon')startSimon(st);else if(m.k==='kart')startKart(st,m.gen);else if(m.k==='bus')startBus(st);else if(m.k==='line')startLine(st);else if(m.k==='gol')startGol(st);else if(m.k==='shop')startShop(st,m.gen);
   if(CH){CH.mode=m;CH.level=lvl}}
 function friendTalk(f){if(f.cool>0){openSheet(`<div class="quiz"><p><b>${f.name}:</b> ${FRIEND_BYE} 😄</p><button class="btn go" id="q-x">Tchau!</button></div>`);$('#q-x').onclick=()=>closeSheet();speak(FRIEND_BYE,null,false,f.name);return}
   const L=Math.max(stat('contas').level,stat('n10').level),q=genArith(L),thing=pick([['figurinhas','a','figurinha'],['balas','a','bala'],['carrinhos','o','carrinho'],['bolinhas de gude','a','bolinha de gude'],['adesivos','o','adesivo']]),nm=n=>n===1?thing[2]:thing[0];
@@ -2023,7 +2124,12 @@ function done3D(lost){const c=CH;clearArena();CH=null;mis.hidden=true;checkpoint
   pendFin={fn,t:setTimeout(fn,(lost?1900:ANIM&&ANIM.type==='cele'?ANIM.dur*1000+200:2700)*TS)}}
 const sureB=$('#b-sure');let sureFn=null;
 function showSure(label,fn){sureFn=fn;if(sureB.hidden||sureB.textContent!==label){sureB.textContent=label;sureB.hidden=false}}
-function hideSure(){sureFn=null;if(!sureB.hidden)sureB.hidden=true}
+function hideSure(){sureFn=null;if(!sureB.hidden)sureB.hidden=true;hideSure2()}
+/* a second button beside the first, for games that offer two things at once (in the market: pick up a note and put one down) */
+const sure2B=$('#b-sure2');let sure2Fn=null;
+function showSure2(label,fn){sure2Fn=fn;if(sure2B.hidden||sure2B.textContent!==label){sure2B.textContent=label;sure2B.hidden=false}}
+function hideSure2(){sure2Fn=null;if(!sure2B.hidden)sure2B.hidden=true}
+sure2B.onclick=()=>{if(!sure2Fn||paused)return;sfx.tap();const f=sure2Fn;hideSure2();f()};
 function sure(){if(!sureFn||paused)return;sfx.tap();const f=sureFn;hideSure();f()}
 sureB.onclick=sure;
 /* answers to tap: a row of big buttons at the foot of the screen, for the games where the player does not walk to the answer */
@@ -2057,8 +2163,8 @@ function padSprite(G,text,A,B,col){G.add(mesh(new THREE.CylinderGeometry(1.3,1.3
    so that walking up to the basket never grabs a stray one and drops it in. */
 function spawnPickups(defs,area,keep){const st=CHX.st,out=[],spots=[];defs.forEach(d=>{let A,B,g=0;do{A=area[0]+Math.random()*(area[1]-area[0]);B=area[2]+Math.random()*(area[3]-area[2]);g++}while(g<400&&((keep&&Math.hypot(A-keep[0],B-keep[1])<keep[2])||spots.some(s=>Math.hypot(s[0]-A,s[1]-B)<(g<200?2.1:1.6))));spots.push([A,B]);
   const s=d.s||1.8,sp=sprite(texOf(d.pic||pEmo(d.e)),s,s),p=L2W(st,A,B);sp.position.set(p.x,1,p.z);scene.add(sp);CHX.sprites.push(sp);out.push({sp,v:d.v,x:p.x,z:p.z,state:'ground',ph:Math.random()*6,s})});return out}
-function updatePickups(items,held,dt,max){items.forEach(o=>{if(o.state==='ground'){o.ph+=dt;o.sp.position.y=1+Math.sin(o.ph*2)*.15}});held.forEach((o,k)=>o.sp.position.set(P.x,P.y+3.1+k*.7,P.z));
-  if(CH.locked)return;for(const o of items){if(o.state==='ground'&&held.length<(max||12)&&Math.hypot(P.x-o.x,P.z-o.z)<1.15&&P.y<2.5){o.state='held';o.sp.scale.set(1,1,1);held.push(o);sfx.pop()}}}
+function updatePickups(items,held,dt,max,manual){items.forEach(o=>{if(o.state==='ground'){o.ph+=dt;o.sp.position.y=1+Math.sin(o.ph*2)*.15}});held.forEach((o,k)=>o.sp.position.set(P.x,P.y+3.1+k*.7,P.z));
+  if(CH.locked||manual)return;for(const o of items){if(o.state==='ground'&&held.length<(max||12)&&Math.hypot(P.x-o.x,P.z-o.z)<1.15&&P.y<2.5){o.state='held';o.sp.scale.set(1,1,1);held.push(o);sfx.pop()}}}
 function dropToGround(o,a){const p=L2W(CH.st,a[0]+Math.random()*(a[1]-a[0]),a[2]+Math.random()*(a[3]-a[2]));o.x=p.x;o.z=p.z;o.state='ground';o.sp.visible=true;o.sp.scale.set(o.s,o.s,1);o.sp.position.set(o.x,1,o.z)}
 function okRound(gain,msg,ms,next){CH.locked=true;const first=CH.tries===0;record(CH.st.id,first,CH.skill);if(first)CH.first++;const g=gain==null?coinFor(first):gain;CH.coins+=g;addCoins(g);sfx.ok();confetti(first?18:8);playAnim('cheer');
   const cheer=hostCheer(),t=ms||(msg?4200:2600);toast(`<b>${cheer}</b>${coinTxt(g)}${msg?'<br>'+msg:''}`,t);speak(cheer+(msg?' '+plain(msg):''));later(next,t+200)}
@@ -2207,7 +2313,7 @@ const SCOPE={fov:40,eye:2.5,sy:.57,maxX:1.2,minY:-.1,maxY:.8};
 /* the glass of the scope always shows the same angle: on a tall screen, where the glass is small next to the height, the view is widened to keep it so */
 function scopeFov(){const r=Math.min(.37*innerHeight,.38*innerWidth);camera.fov=Math.min(78,2*Math.atan(Math.tan(SCOPE.fov*Math.PI/360)*.37*innerHeight/r)*180/Math.PI);camera.updateProjectionMatrix()}
 function enterScope(){document.body.classList.add('fp');$('#b-fire').hidden=false;$('#scope').hidden=false;scopeFov()}
-function leaveScope(){document.body.classList.remove('fp');$('#b-fire').hidden=true;const sc=$('#scope');sc.hidden=true;sc.classList.remove('on','miss');if(camera.fov!==60){camera.fov=60;camera.updateProjectionMatrix()}if(PL)PL.g.visible=true;if(PET)PET.visible=true}
+function leaveScope(){hideShopP();document.body.classList.remove('fp');$('#b-fire').hidden=true;const sc=$('#scope');sc.hidden=true;sc.classList.remove('on','miss');if(camera.fov!==60){camera.fov=60;camera.updateProjectionMatrix()}if(PL)PL.g.visible=true;if(PET)PET.visible=true}
 /* called every frame in place of walking: the stick and the keys turn the aim, slower while a balloon is under the cross so it is easy to stop on it */
 function scopeAim(dt,jx,jy){const rot=camRot||(keys['q']?1:keys['r']?-1:0),k=$('#scope').classList.contains('on')?.45:1;
   CH.ax=clamp(CH.ax+(rot-jx)*1.15*k*dt,-SCOPE.maxX,SCOPE.maxX);CH.ay=clamp(CH.ay-jy*.85*k*dt,SCOPE.minY,SCOPE.maxY);
@@ -2280,8 +2386,118 @@ function loseHeart(msg,cont,back){CH.hearts--;if(!cont){CH.locked=true;record(CH
   toast(msg,4200,true);if(cont){CH.phase=back||'play';floorMission()}else later(nextFloor,4400)}
 function nextFloor(){CH.idx++;if(CH.idx>=CH.n)return done3D();loadFloorQ(false)}
 
+/* ---- 🍎 QUITANDA (Caixa do Mercado) ----
+   Seen through the player's eyes: a stall with six crates on two steps, each with its price tag, and Seu Zé beside it. The player
+   does not walk: a tap on a crate puts it in the basket (a second tap takes it out), and the panel at the foot of the screen shows
+   the wallet, the basket and the counter. In paying questions a tap on a note of the wallet puts it on the counter and a tap on the
+   counter gives it back, so nothing has to be started over. The view stands back just enough to show the whole stall between the
+   instructions at the top and the panel at the foot, whatever the shape of the screen. */
+const SHOP={A0:6,A1:7.4,top0:.8,top1:3.3,cA:6,cy:3.1,hw:4.2,hh:2.9};
+const shopP=$('#shopP');let shopPt=null;
+const pPile=e=>g=>{[[70,170],[186,170],[128,168],[98,104],[158,104],[128,52]].forEach(([x,y],i)=>emo(g,e,x,y,i<3?100:92))};
+const pTag=(p,on)=>g=>{g.fillStyle=on?'#22B35E':'#FFC83D';rr(g,10,22,236,96,26);g.fill();g.lineWidth=9;g.strokeStyle=INK;g.stroke();bigText(g,'R$ '+p,128,72,210,66,on?'#fff':INK)};
+function moneyCanvas(v){return v===1?cv(150,150,g=>drawMoney(g,1,75,75,1)):cv(240,132,g=>drawMoney(g,v,120,66,1))}
+function startShop(st,gen){CH={type:'shop',shop:true,still:true,st,gen,n:5,idx:0,first:0,coins:0};document.body.classList.add('shop');loadShopQ()}
+function loadShopQ(){clearArena();const st=CH.st,G=beginArena(st),q=CH.gen(stat(st.id).level),lvl=stat(st.id).level;
+  Object.assign(CH,{q,lvl,skill:lastSkill,tries:0,locked:false,sel:[],desk:[],crates:[],hit:[],look:null});
+  if(PL)PL.g.visible=false;if(PET)PET.visible=false;const p0=L2W(st,-2,0);P.set(p0.x,0,p0.z);
+  /* the floor, the back wall with the sign, the striped awning on its two posts */
+  G.add(mesh(BOX(12,.05,13),'#D8C3A0',5,.02,0,false),mesh(BOX(.3,8.2,10),'#F4E2BE',8.75,4.1,0),mesh(BOX(1.7,.8,8.6),'#8A552D',SHOP.A0,.4,0),mesh(BOX(1.7,3.3,8.6),'#6E4222',SHOP.A1,1.65,0));
+  for(let k=-5;k<5;k++){const s=mesh(BOX(1.9,.1,1),k&1?'#FFFFFF':'#E8413A',7.4,8.1,k+.5,false);s.rotation.z=.32;G.add(s)}
+  [-4.9,4.9].forEach(B=>G.add(mesh(BOX(.22,8,.22),'#7A4A26',6.6,4,B)));
+  const sign=sprite(texOf(g=>{g.fillStyle='#2DB34A';rr(g,8,8,496,112,28);g.fill();g.lineWidth=8;g.strokeStyle=INK;g.stroke();bigText(g,'QUITANDA DO SEU ZÉ',256,66,460,58,'#fff')},512,128),5.6,1.4);sign.position.set(8.55,6.9,0);G.add(sign);
+  /* Seu Zé beside his stall, waving */
+  const ze=makeChar(Object.assign({},st.npc));ze.g.position.set(6.9,0,5.4);ze.g.rotation.y=-Math.PI/2;G.add(ze.g);CH.ze=ze;
+  /* the six crates: three on the low step in front, three on the high one behind */
+  q.goods.forEach((gd,k)=>{const r=k<3?0:1,A=r?SHOP.A1:SHOP.A0,y=(r?SHOP.top1:SHOP.top0)+.35,B=(k%3-1)*2.6;
+    const box=mesh(BOX(1.5,.7,2.3),'#C98A4B',A,y,B);G.add(box,mesh(BOX(.05,.1,2.3),'#94602E',A-.76,y+.14,B,false),mesh(BOX(.05,.1,2.3),'#94602E',A-.76,y-.14,B,false));
+    const sp=addPic(G,pPile(gd.e),A,y+1.05,B,1.85),tags=[texOf(pTag(gd.p,false)),texOf(pTag(gd.p,true))],tag=new THREE.Sprite(new THREE.SpriteMaterial({map:tags[0]}));
+    tag.scale.set(1.45,.82,1);tag.position.set(A-.95,y-.02,B);tag.renderOrder=3;G.add(tag);
+    const mk=new THREE.Sprite(new THREE.SpriteMaterial({map:markTex(true),depthTest:false}));mk.scale.set(.95,.95,1);mk.position.set(A-.4,y+1.6,B-.75);mk.renderOrder=5;mk.visible=false;G.add(mk);
+    const c={k,gd,box,sp,tag,tags,mk,A,y,B,sel:false,bob:0};[box,sp,tag].forEach(o=>{o.userData.crate=k;CH.hit.push(o)});CH.crates.push(c)});
+  /* what is already decided is marked: the shopping in the basket, the thing bought before the change */
+  (q.basket||[]).forEach(k=>shopMark(k,true));if(q.kind==='num'&&q.show==='troco')shopMark(q.item,true);
+  renderShopP();
+  const tip={pick:'Toque nas caixas para pôr na cesta (toque de novo para tirar) e depois em ✓ Comprar.',pay:'Toque no dinheiro da carteira para pôr no balcão (toque de novo para devolver) e depois em ✓ Pagar.',num:'Toque na resposta certa.',cmp:'Toque na carteira certa.'}[q.kind];
+  setMission(`<span class="vt">🍎 QUITANDA</span>${CH.idx+1}/${CH.n} · ${q.text}<small>${tip}</small>`);sayQ(q.text,CH.idx===0?tip:'')}
+function shopMark(k,on){const c=CH.crates[k];if(!c)return;c.sel=on;c.tag.material.map=c.tags[on?1:0];c.mk.visible=on;if(on)c.bob=.4}
+/* the panel at the foot: what the question needs to see and touch */
+function renderShopP(){const C=CH,q=C.q,mon=(v,cls,on)=>`<button class="mn${v===1?' c':''}${cls?' '+cls:''}" data-v="${v}"${on?'':' disabled'}></button>`,rows=[];
+  const chip=k=>{const g=q.goods[k];return `<button class="chip" data-k="${k}"${q.kind==='pick'&&!C.locked?'':' disabled'}><span class="ce">${g.e}</span>R$ ${g.p}</button>`};
+  if(q.kind==='pick'){rows.push(`<div class="row"><span class="lbl">👛 Você tem</span><span class="have">R$ ${q.have}</span><span class="ws">${compose(q.have,[5,2,1]).map(v=>mon(v)).join('')}</span></div>`);
+    rows.push(`<div class="row"><span class="lbl">🧺 Cesta:</span>${C.sel.map(chip).join('')||'<span class="mut">toque numa caixa</span>'}<button class="go" id="sh-ok">✓ Comprar</button></div>`)}
+  else if(q.kind==='pay'){rows.push(`<div class="row"><span class="lbl">🧺 Cesta:</span>${q.basket.map(chip).join('')}</div>`);
+    rows.push(`<div class="row"><span class="lbl">👛 Carteira:</span><span class="ws">${q.wallet.map((v,i)=>C.desk.includes(i)?'':mon(v,'w',!C.locked).replace('class="mn','data-i="'+i+'" class="mn')).join('')}</span></div>`);
+    const tot=sum(C.desk.map(i=>q.wallet[i]));
+    rows.push(`<div class="row"><span class="lbl">🧾 Balcão:</span><span class="ws">${C.desk.map(i=>mon(q.wallet[i],'d',!C.locked).replace('class="mn','data-i="'+i+'" class="mn')).join('')||'<span class="mut">vazio</span>'}</span>${C.lvl===1||C.tries?`<span class="tot">= R$ ${tot}</span>`:''}<button class="go" id="sh-ok">✓ Pagar</button></div>`)}
+  else if(q.kind==='num'){if(q.show==='wallet')rows.push(`<div class="row"><span class="lbl">👛 Carteira:</span><span class="ws">${q.wallet.map(v=>mon(v)).join('')}</span></div>`);
+    else rows.push(`<div class="row"><span class="lbl">Comprou</span>${chip(q.item)}<span class="lbl">pagou com</span><span class="ws">${mon(q.H)}</span></div>`);
+    rows.push(`<div class="row opts">${q.opts.map((v,i)=>`<button class="pk pk${i}" data-o="${i}">${q.fmt(v)}</button>`).join('')}</div>`)}
+  else rows.push(`<div class="row wals">${q.groups.map((g,i)=>`<button class="wal" data-g="${i}">${g.map(v=>mon(v)).join('')}</button>`).join('')}</div>`);
+  shopP.innerHTML=rows.join('');shopP.hidden=false;
+  shopP.querySelectorAll('.mn').forEach(b=>b.appendChild(moneyCanvas(+b.dataset.v)));
+  shopP.querySelectorAll('.mn.w').forEach(b=>b.onclick=()=>shopMoney(+b.dataset.i,true));
+  shopP.querySelectorAll('.mn.d').forEach(b=>b.onclick=()=>shopMoney(+b.dataset.i,false));
+  shopP.querySelectorAll('.chip').forEach(b=>b.onclick=()=>shopPick(+b.dataset.k));
+  shopP.querySelectorAll('.pk').forEach(b=>b.onclick=()=>shopAnswer(+b.dataset.o,b));
+  shopP.querySelectorAll('.wal').forEach(b=>b.onclick=()=>shopAnswer(+b.dataset.g,b));
+  const ok=$('#sh-ok');if(ok)ok.onclick=shopCheck;
+  document.body.style.setProperty('--shoph',shopP.offsetHeight+'px')}
+function hideShopP(){if(!shopP.hidden){shopP.hidden=true;shopP.innerHTML=''}document.body.classList.remove('shop')}
+/* a tap on the stall: the crate under the finger goes into the basket, or comes out of it */
+const shopRay=new THREE.Raycaster(),shopV2=new THREE.Vector2();
+function shopTap(x,y){if(!CH||!CH.shop||CH.locked||paused)return;shopV2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);camera.updateMatrixWorld();shopRay.setFromCamera(shopV2,camera);shopRay.camera=camera;
+  const h=shopRay.intersectObjects(CH.hit,false)[0];if(h)shopPick(h.object.userData.crate)}
+function shopPick(k){const C=CH,q=C.q;if(!C||C.locked||q.kind!=='pick')return;
+  if(C.sel.includes(k)){C.sel=C.sel.filter(i=>i!==k);shopMark(k,false);sfx.tap()}
+  else{if(C.sel.length>=q.need){if(q.need===1){shopMark(C.sel[0],false);C.sel=[]}else{toast(`Você já escolheu ${q.need}. Toque numa delas para tirar.`,2200);return}}
+    C.sel.push(k);shopMark(k,true);sfx.pop()}
+  renderShopP()}
+function shopMoney(i,toDesk){const C=CH;if(!C||C.locked)return;if(toDesk){if(!C.desk.includes(i))C.desk.push(i);sfx.coin()}else{C.desk=C.desk.filter(j=>j!==i);sfx.tap()}renderShopP()}
+function shopCheck(){const C=CH,q=C.q;if(!C||C.locked)return;const s=q.kind==='pick'?C.sel:C.desk;
+  if(!s.length){toast(q.kind==='pick'?'Escolha na estante antes de comprar.':'Ponha dinheiro no balcão antes de pagar.',2200);return}
+  if(q.check(s)){renderShopP();return okRound(null,q.explain,null,nextShop)}
+  C.tries++;if(q.kind==='pick')noteErr(C.skill,q.text.replace(/<[^>]+>/g,'').slice(0,40),q.have,sum(s.map(i=>q.goods[i].p)));
+  if(C.tries>=2){shopReveal();return failRound(`Olhe como fica certo. ${q.explain}`,null,nextShop)}
+  renderShopP();hintBad(`${q.count(s)} ${q.hint}`)}
+function shopReveal(){const C=CH,q=C.q;C.locked=true;if(q.kind==='pick'){C.sel.forEach(k=>shopMark(k,false));C.sel=q.sol.slice();C.sel.forEach(k=>shopMark(k,true))}else C.desk=q.sol.slice();renderShopP()}
+function shopAnswer(i,b){const C=CH,q=C.q;if(!C||!C.shop||C.locked)return;const ok=q.kind==='num'?q.opts[i]===q.ans:i===q.ans;
+  if(ok){b.classList.add('ok');shopP.querySelectorAll('.pk,.wal').forEach(x=>x.disabled=true);return okRound(null,q.explain,null,nextShop)}
+  C.tries++;b.disabled=true;b.classList.add('no');if(q.kind==='num')noteErr(C.skill,q.ask,q.ans,q.opts[i]);
+  if(C.tries>=2){shopP.querySelectorAll('.pk,.wal').forEach(x=>{x.disabled=true;if(q.kind==='num'?q.opts[+x.dataset.o]===q.ans:+x.dataset.g===q.ans)x.classList.add('ok')});return failRound(`A resposta certa está marcada. ${q.explain}`,null,nextShop)}
+  hintBad(q.hint)}
+function updateShop(dt){const C=CH;C.crates.forEach(c=>{if(c.bob>0){c.bob=Math.max(0,c.bob-dt);c.sp.position.y=c.y+1.05+Math.sin(c.bob/.4*Math.PI)*.45}});
+  if(C.ze){C.ze.armR.rotation.x=-2.4+Math.sin(T*5)*.35;C.ze.armR.rotation.z=.25}}
+/* the eye of the player: back from the stall far enough for its width, and for its height in the band left free between the panel of
+   the instructions and the panel at the foot; the middle of the stall goes to the middle of that band */
+function shopCam(dt){const C=CH,st=C.st,H=innerHeight||1,tn=Math.tan(camera.fov*Math.PI/360),top=mis.hidden?0:mis.getBoundingClientRect().bottom+6,bot=shopP.hidden?H:shopP.getBoundingClientRect().top-6,
+    fr=Math.max(.25,(bot-top)/H),d=Math.max(7,SHOP.hw/(tn*camera.aspect),SHOP.hh/(tn*fr)),yc=1-(top+bot)/H,ty=Math.max(1.2,SHOP.cy-yc*d*tn),e=L2W(st,SHOP.cA-d,0),l=L2W(st,SHOP.cA,0);
+  tmpC.set(e.x,ty,e.z);if(!C.look){camera.position.copy(tmpC);C.look=1}else camera.position.lerp(tmpC,1-Math.pow(.001,dt));camera.lookAt(l.x+(camera.position.x-e.x),camera.position.y,l.z+(camera.position.z-e.z))}
+function nextShop(){CH.idx++;if(CH.idx>=CH.n)return done3D();loadShopQ()}
+
 /* ---- 🤝 HELP FRIENDS ---- */
 function startShare(st,gen){CH={type:'share',st,gen,n:4,idx:0,first:0,coins:0};loadShareQ()}
+/* In both sharing games (the market's clients and the farm's baskets) nothing is picked up by walking over it. Buttons do it:
+   ✋ Pegar picks up the thing next to the player, ⬇ Soltar puts the last one down again, 🤝 Entregar (🧺 Colocar no cesto) hands
+   what is in the hand to the client or basket the player is at, and ↩ Pegar de volta (Tirar do cesto) takes back what it was given.
+   So a wrong amount is put right on the spot, without starting all over. */
+const SHARE_TXT={money:{tip:'Perto do dinheiro, toque em ✋ Pegar. No círculo do cliente, toque em 🤝 Entregar. Errou? Toque em ↩ Pegar de volta. No fim, pise no PRONTO ✓.',give:'🤝 Entregar',back:'↩ Pegar de volta',vt:'🤝 AJUDAR'},
+  basket:{tip:'Perto de uma coisa, toque em ✋ Pegar. No cesto, toque em 🧺 Colocar. Errou? Toque em ↩ Tirar do cesto. No fim, pise no PRONTO ✓.',give:'🧺 Colocar no cesto',back:'↩ Tirar do cesto',vt:'🧺 CESTOS'}};
+const shareTxt=()=>SHARE_TXT[CH.q.baskets?'basket':'money'];
+const heldTxt=()=>!CH.held.length?'nada':CH.q.baskets?`${CH.held.length} ${CH.q.items[0].e}`:CH.held.map(o=>'R$ '+o.v).join(' + ');
+function shareMission(){const t=shareTxt();setMission(`<span class="vt">${t.vt}</span>${CH.idx+1}/${CH.n} · ${CH.q.text}<small>${t.tip}</small><small class="live">✋ Na mão: ${heldTxt()}</small>`)}
+function nearMoney(){let b=null,bd=1.5;for(const o of CH.items){if(o.state!=='ground')continue;const d=Math.hypot(P.x-o.x,P.z-o.z);if(d<bd){bd=d;b=o}}return b}
+function pickMoney(o){if(o.state!=='ground'||CH.held.length>=12)return;o.state='held';o.sp.scale.set(1,1,1);CH.held.push(o);sfx.pop();shareMission()}
+function dropMoney(){const o=CH.held.pop();if(!o)return;o.x=P.x+Math.sin(rotY)*1.1;o.z=P.z+Math.cos(rotY)*1.1;o.state='ground';o.sp.visible=true;o.sp.scale.set(o.s,o.s,1);o.sp.position.set(o.x,1,o.z);sfx.tap();shareMission()}
+function giveMoney(fr){if(!CH.held.length)return;CH.held.forEach(o=>{o.state='friend';fr.items.push(o)});CH.held=[];placeFriend(fr);sfx.coin();shareMission()}
+function takeBack(fr){if(!fr.items.length)return;while(fr.items.length&&CH.held.length<12){const o=fr.items.pop();o.state='held';o.sp.scale.set(1,1,1);CH.held.push(o)}placeFriend(fr);sfx.pop();shareMission()}
+function shareButtons(){const fr=CH.friends.find(f=>isNear(f,1.9)),o=nearMoney(),acts=[],t=shareTxt();
+  if(fr&&CH.held.length)acts.push([t.give,()=>giveMoney(fr)]);
+  else if(o&&CH.held.length<12)acts.push([CH.q.baskets?'✋ Pegar':`✋ Pegar R$ ${o.v}`,()=>pickMoney(o)]);
+  if(fr&&fr.items.length)acts.push([t.back,()=>takeBack(fr)]);
+  if(CH.held.length)acts.push(['⬇ Soltar',dropMoney]);
+  if(acts[0])showSure(acts[0][0],acts[0][1]);else if(sureFn||!sureB.hidden){sureFn=null;sureB.hidden=true}
+  if(acts[1])showSure2(acts[1][0],acts[1][1]);else hideSure2()}
 function loadShareQ(){clearArena();const st=CH.st,G=beginArena(st),q=CH.gen(stat(st.id).level);Object.assign(CH,{q,skill:lastSkill,tries:0,locked:false,held:[],pads:{}});
   const f=q.friends.length,sp=f===2?7:f===3?5.6:4.6;
   /* people to help (each with a speech bubble), or, in the farm, baskets (each with a sign) */
@@ -2294,16 +2510,17 @@ function loadShareQ(){clearArena();const st=CH.st,G=beginArena(st),q=CH.gen(stat
   CH.area=[-.5,4.5,-9,9];CH.items=spawnPickups(q.items,CH.area);
   padSprite(G,'PRONTO ✓',-7.4,2.6,'#22B35E');padSprite(G,'DEVOLVER ↺',-7.4,-3.4,'#E8413A');CH.pads={pronto:L2W(st,-7.4,2.6),dev:L2W(st,-7.4,-3.4)};
   const w=L2W(st,-4.8,0),f2=L2W(st,8,0);teleport(w.x,w.z,f2.x,f2.z);
-  const tip=q.baskets?'Encoste para pegar e leve até cada cesto. Depois pise no PRONTO ✓.':'Encoste para pegar, leve até o círculo de cada amigo. Depois pise no PRONTO ✓.';
-  setMission(`<span class="vt">${q.baskets?'🧺 CESTOS':'🤝 AJUDAR'}</span>${CH.idx+1}/${CH.n} · ${q.text}<small>${tip}</small>`);sayQ(q.text,CH.idx===0?tip:'')}
+  CH.manual=true;shareMission();sayQ(q.text,CH.idx===0?shareTxt().tip:'')}
 function placeFriend(fr){fr.items.forEach((o,k)=>{const a=k*2.4,r=k===0?0:.75;o.sp.position.set(fr.x+Math.cos(a)*r,(fr.basket?1.45:.9)+Math.floor(k/7)*.55,fr.z+Math.sin(a)*r);o.sp.scale.set(1.1,1.1,1)})}
-function updateShare(dt){updatePickups(CH.items,CH.held,dt,12);CH.friends.forEach(fr=>{if(fr.ch)fr.ch.armR.rotation.x=CH.locked?-Math.abs(Math.sin(T*8))*2:0});if(CH.locked)return;
-  CH.friends.forEach(fr=>{if(CH.held.length&&isNear(fr,1.8)){CH.held.forEach(o=>{o.state='friend';fr.items.push(o)});CH.held=[];placeFriend(fr);sfx.coin()}});
-  edge('dev',isNear(CH.pads.dev,1.4),()=>{CH.friends.forEach(fr=>{fr.items.forEach(o=>dropToGround(o,CH.area));fr.items=[]});sfx.tap();toast('Tudo voltou para o chão.',1500)});
-  edge('pronto',isNear(CH.pads.pronto,1.4),()=>{if(CH.held.length){toast('Entregue o que está na sua cabeça primeiro!',1800);return}
+function updateShare(dt){updatePickups(CH.items,CH.held,dt,12,CH.manual);CH.friends.forEach(fr=>{if(fr.ch)fr.ch.armR.rotation.x=CH.locked?-Math.abs(Math.sin(T*8))*2:0});
+  if(CH.locked){if(CH.manual&&(sureFn||sure2Fn))hideSure();return}
+  if(CH.manual)shareButtons();
+  else CH.friends.forEach(fr=>{if(CH.held.length&&isNear(fr,1.8)){CH.held.forEach(o=>{o.state='friend';fr.items.push(o)});CH.held=[];placeFriend(fr);sfx.coin()}});
+  edge('dev',isNear(CH.pads.dev,1.4),()=>{CH.friends.forEach(fr=>{fr.items.forEach(o=>dropToGround(o,CH.area));fr.items=[]});if(CH.manual){CH.held.forEach(o=>dropToGround(o,CH.area));CH.held=[];shareMission()}sfx.tap();toast('Tudo voltou para o chão.',1500)});
+  edge('pronto',isNear(CH.pads.pronto,1.4),()=>{if(CH.held.length){toast(CH.q.baskets?'Coloque no cesto ou solte o que está na sua mão primeiro!':'Entregue ou solte o que está na sua mão primeiro!',1800);return}
     const arrs=CH.friends.map(fr=>fr.items.map(o=>o.v));if(!arrs.some(a=>a.length)){toast('Entregue alguma coisa antes do PRONTO.',2200);return}if(CH.q.check(arrs))return okRound(null,CH.q.explain,null,nextShare);
     CH.tries++;if(CH.tries>=2){revealShare();return failRound(`Olhe como fica certo. ${CH.q.explain}`,null,nextShare)}hintBad(`${CH.q.count(arrs)} ${CH.q.hint}`)})}
-function revealShare(){CH.items.forEach(o=>{if(o.state!=='ground')dropToGround(o,CH.area)});CH.held=[];CH.friends.forEach(fr=>fr.items=[]);
+function revealShare(){CH.items.forEach(o=>{if(o.state!=='ground')dropToGround(o,CH.area)});CH.held=[];CH.friends.forEach(fr=>fr.items=[]);if(CH.manual)hideSure();
   CH.q.sol.forEach((ix,i)=>{const fr=CH.friends[i];ix.forEach(j=>{const o=CH.items[j];if(o){o.state='friend';fr.items.push(o)}});placeFriend(fr)})}
 function nextShare(){CH.idx++;if(CH.idx>=CH.n)return done3D();loadShareQ()}
 
@@ -2883,7 +3100,7 @@ function kartGate(lane){const C=CH,q=C.qs[C.idx],g=C.gates[C.idx],ok=lane===q.an
   C.idx++;if(C.idx<C.n){kartMission();if(ok)speak(plain(C.qs[C.idx].text));else later(()=>speak(plain(C.qs[C.idx].text)),2600)}else setMission(`<span class="vt">🏎️ KART</span>Agora é só cruzar a CHEGADA! 🏁<small>${kartPos()}Acelere!</small>`)}
 function update3D(dt){if(!CH||paused)return;const t=CH.type;
   if(t==='obby')updateObby();else if(t==='order')updateOrder(dt);else if(t==='shapes')updateShapes();else if(t==='act')updateAct(dt);
-  else if(t==='shoot')updateShoot(dt);else if(t==='floor')updateFloor(dt);else if(t==='share')updateShare(dt);else if(t==='build')updateBuild(dt);else if(t==='simon')updateSimon(dt);else if(t==='bus')updateBus(dt);else if(t==='line')updateLine();else if(t==='gol')updateGol(dt)}
+  else if(t==='shoot')updateShoot(dt);else if(t==='floor')updateFloor(dt);else if(t==='share')updateShare(dt);else if(t==='build')updateBuild(dt);else if(t==='simon')updateSimon(dt);else if(t==='bus')updateBus(dt);else if(t==='line')updateLine();else if(t==='gol')updateGol(dt);else if(t==='shop')updateShop(dt)}
 
 /* ================= WORLD ANIMATION ================= */
 let frameN=0;
@@ -3151,7 +3368,7 @@ function tick(now){requestAnimationFrame(tick);const raw=(now-last)/1000,dt=Math
   if(!paused&&!document.hidden)dayT+=dt;
   updatePlayer(dt);updatePet(dt);updateWorld(dt);update3D(dt);updatePortals(dt);updateFx(dt);updateCam(dt);updateNear();breakCheck(dt);renderer.render(scene,camera)}
 function boot(){if(S.lite)setQuality(0);resize();buildPlayer();hud();STATIONS.forEach(updateSign);updateHall();camera.position.set(P.x,P.y+5,P.z+10);requestAnimationFrame(tick);if(!S.tut)openTut();else if(S.news)openNews()}
-window.__ilhaDebug={drawKit,ALB,ALB_PAGES,albPull,albHave,albDupes,openAlbum,cupNote,cupRival,CUP_STAGES,golShoot,golMeter,openDuel,duelAnswer,duelAdultQ,get DU(){return DU},openNews,normalize,CAT,buyQ,speak,friendTalk,FRIEND_ASK,mission,newMission,missionNote,restNote,resting,openMission,talk,parents,openReport,reportData,reportText,skillState,DAY,noteErr,flushTime,set dayT(v){dayT=v},pickVoice,openVoices,voiceScript,voPlan,voKey,voClip,clauses,cleanSpeech,stopSpeech,introText,genSimon,get saying(){return !!sayNode},get sayingWho(){return sayNode?sayNode.who+': '+sayNode.k:''},get VO(){return VO},set VO(v){VO=v},get ptVoice(){return ptVoice},openSiu,playSiu,get siu(){return siuData},get siuBuf(){return !!siuBuf},camera,SCOPE,CELES,HAIR_SHAPES,VOICES,voiceFor,celeSnd,playAnim,celebrate,openCeles,get PL(){return PL},get amb(){return !!ambSea},get camMode(){return camMode},SM,simonLoad:q=>loadSimonQ(q),buildPlayer,set forceVerb(v){forceVerb=v},set rotY(v){rotY=v},get rotY(){return rotY},set timeScale(v){TS=v},get onGround(){return onGround},scene,input,get QUAL(){return QUAL},setQuality,set autoQual(v){autoQual=v},renderer,PLATS,SHAPES,lastSkill:()=>lastSkill,record,starsFor,finishChallenge,flushFin,breakCheck,get keys(){return keys},get camRot(){return camRot},get pendFin(){return pendFin},get PF(){return PF},get CH(){return CH},get standing(){return standing},get yaw(){return yaw},set yaw(v){yaw=v},get WORLD(){return WORLD},P,L2W,STM,FRIENDS,HALL,PORTALS,
+window.__ilhaDebug={shopTap,shopPick,shopMoney,shopCheck,drawKit,ALB,ALB_PAGES,albPull,albHave,albDupes,openAlbum,cupNote,cupRival,CUP_STAGES,golShoot,golMeter,openDuel,duelAnswer,duelAdultQ,get DU(){return DU},openNews,normalize,CAT,buyQ,speak,friendTalk,FRIEND_ASK,mission,newMission,missionNote,restNote,resting,openMission,talk,parents,openReport,reportData,reportText,skillState,DAY,noteErr,flushTime,set dayT(v){dayT=v},pickVoice,openVoices,voiceScript,voPlan,voKey,voClip,clauses,cleanSpeech,stopSpeech,introText,genSimon,get saying(){return !!sayNode},get sayingWho(){return sayNode?sayNode.who+': '+sayNode.k:''},get VO(){return VO},set VO(v){VO=v},get ptVoice(){return ptVoice},openSiu,playSiu,get siu(){return siuData},get siuBuf(){return !!siuBuf},camera,SCOPE,CELES,HAIR_SHAPES,VOICES,voiceFor,celeSnd,playAnim,celebrate,openCeles,get PL(){return PL},get amb(){return !!ambSea},get camMode(){return camMode},SM,simonLoad:q=>loadSimonQ(q),buildPlayer,set forceVerb(v){forceVerb=v},set rotY(v){rotY=v},get rotY(){return rotY},set timeScale(v){TS=v},get onGround(){return onGround},scene,input,get QUAL(){return QUAL},setQuality,set autoQual(v){autoQual=v},renderer,PLATS,SHAPES,lastSkill:()=>lastSkill,record,starsFor,finishChallenge,flushFin,breakCheck,get keys(){return keys},get camRot(){return camRot},get pendFin(){return pendFin},get PF(){return PF},get CH(){return CH},get standing(){return standing},get yaw(){return yaw},set yaw(v){yaw=v},get WORLD(){return WORLD},P,L2W,STM,FRIENDS,HALL,PORTALS,
   aim:()=>CH&&CH.type==='shoot'?aimBalloon():null,set pitch(v){pitch=v},step:dt=>{updatePlayer(dt);update3D(dt);updatePortals(dt);updateCam(dt);updateNear()},startMode,enterWorld,leaveWorld,fire,closeSheet,playAnim,get ANIM(){return ANIM},audio:()=>({state:actx&&actx.state,step:mStep,bpm:song.bpm,parts:PARTS.length}),jump:()=>{input.jump=true},checkTrophies,S:()=>S};
 const fontsReady=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('700 40px Fredoka'),document.fonts.load('400 20px Andika')]):Promise.resolve();
 Promise.race([fontsReady,new Promise(r=>setTimeout(r,1800))]).then(()=>{OBBY.boards.forEach((b,k)=>drawBoard(k,'? + ?',false));boot()}).catch(boot);
