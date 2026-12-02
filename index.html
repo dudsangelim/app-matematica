@@ -355,7 +355,8 @@ const CELES=[{k:'siu',n:'Siuuu!',who:'Cristiano Ronaldo',e:'🚀',d:3.2,f:'wow'}
 const celeOf=k=>CELES.find(c=>c.k===k)||null;
 const DEF={name:'',coins:0,stars:0,sound:true,music:true,voice:true,caps:false,breakMin:0,tut:false,look:{skin:'s2',hair:'castanho',shirt:'azul',pants:'jeans',hat:'nenhum',pet:'nenhum'},lite:false,misMin:false,edit:true,musStyle:'rock',celes:-1,cele:'',misOn:true,restOn:false,mis:{n:0,list:[]},rest:{},album:{},swaps:0,cup:{stage:0,titles:0},duel:{w:0,l:0,d:0},news:false,errs:[],days:{},owned:[],st:{},trophies:{},champ:false,sk:{},wk:{}};
 const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
-function normalize(raw){const s=Object.assign(JSON.parse(JSON.stringify(DEF)),isObj(raw)?raw:{}),oldTiers=isObj(raw)&&!(raw.v>=2),oldModes=isObj(raw)&&!(raw.v>=3),oldRest=isObj(raw)&&!(raw.v>=4);s.v=4;s.look=Object.assign({},DEF.look,isObj(s.look)?s.look:{});
+const SAVE_V=5;
+function normalize(raw){const s=Object.assign(JSON.parse(JSON.stringify(DEF)),isObj(raw)?raw:{}),oldTiers=isObj(raw)&&!(raw.v>=2),oldModes=isObj(raw)&&!(raw.v>=3),oldRest=isObj(raw)&&!(raw.v>=4),oldPlaces=isObj(raw)&&!(raw.v>=SAVE_V);s.v=SAVE_V;s.look=Object.assign({},DEF.look,isObj(s.look)?s.look:{});
   ['st','trophies','sk','wk'].forEach(k=>{if(!isObj(s[k]))s[k]={}});if(!Array.isArray(s.owned))s.owned=[];s.name=String(s.name||'').slice(0,14);s.coins=Math.max(0,Math.round(+s.coins)||0);s.stars=Math.max(0,Math.round(+s.stars)||0);s.breakMin=[0,15,20,30,45].includes(+s.breakMin)?+s.breakMin:0;
   const num=(o,ks)=>ks.forEach(k=>o[k]=Math.max(0,+o[k]||0));
   Object.keys(s.st).forEach(k=>{const t=s.st[k];if(!isObj(t))return delete s.st[k];num(t,['rounds','first','total','stars']);t.level=Math.min(3,Math.max(1,Math.round(+t.level)||1))});
@@ -374,6 +375,9 @@ function normalize(raw){const s=Object.assign(JSON.parse(JSON.stringify(DEF)),is
   s.mis.list=(Array.isArray(s.mis.list)?s.mis.list:[]).filter(isObj).slice(0,3).map(i=>({id:String(i.id||''),mi:Number.isInteger(i.mi)?i.mi:-1,done:!!i.done}));
   /* before the portals were sorted out, the sums portal listed obby, balloons, kart, bus, number line, goal: a mission of the balloons becomes one of the obby */
   if(oldModes)s.mis.list.forEach(i=>{if(i.id==='contas'&&i.mi>=0){const m=[0,0,1,2,3,4][i.mi];i.mi=m===undefined?-1:m}});
+  /* version 5: goal and kart went from the island of sums (obby, kart, bus, number line, goal) to the arena (race, goal, kart), and the
+     lava floor from the arena (race, lava) to the tower (build, board, lava) */
+  if(oldPlaces)s.mis.list.forEach(i=>{const to=({contas:[['contas',0],['ordem',2],['contas',1],['contas',2],['ordem',1]],ordem:[['ordem',0],['n100',2]]})[i.id];if(to&&i.mi>=0){const t=to[i.mi];if(t){i.id=t[0];i.mi=t[1]}else i.mi=-1}});
   if(!isObj(s.rest))s.rest={};Object.keys(s.rest).forEach(k=>{const r=s.rest[k];if(!isObj(r)||!Array.isArray(r.need))delete s.rest[k];else r.need=r.need.filter(x=>typeof x==='string')});
   s.errs=(Array.isArray(s.errs)?s.errs:[]).filter(isObj).slice(-40).map(e=>({s:String(e.s||''),q:String(e.q||'').slice(0,40),r:+e.r||0,g:+e.g||0,d:+e.d||0}));
   if(!isObj(s.days))s.days={};Object.keys(s.days).forEach(k=>{const d=s.days[k];if(!/^\d{4}-\d\d-\d\d$/.test(k)||!isObj(d))return delete s.days[k];['t','q','f','r','m'].forEach(x=>d[x]=Math.max(0,+d[x]||0));if(!isObj(d.st))d.st={}});return s}
@@ -1059,22 +1063,27 @@ function genBuild(L){
   if(lastSkill==='medidas.esc3'){const a=rnd(2,5),b=a+rnd(2,4);return {text:'Construa uma escada <b>MAIS ALTA</b> que a da Nina e <b>MAIS BAIXA</b> que a do Theo',refs:[{name:'Nina',steps:a},{name:'Theo',steps:b}],check:x=>x>a&&x<b,sol:a+1,supply:b+2,hint:`A da Nina tem ${a} e a do Theo tem ${b}. Pode ser um número entre eles.`,explain:`Qualquer número entre ${a} e ${b} servia.`}}
   const x=rnd(1,5),y=rnd(1,9-x);return {text:`Construa uma escada com <b>${x} + ${y}</b> degraus`,refs:[],check:v=>v===x+y,sol:x+y,supply:x+y+3,hint:`Faça a conta: ${x} + ${y}.`,explain:`${x} + ${y} = ${x+y}`}}
 
-/* ================= STATIONS / WORLDS ================= */
+/* ================= STATIONS / WORLDS =================
+   Three portals have three games and the others two. The games of sums are in two portals: the ones that show what adding and taking
+   away are (obby, bus, number line) on the island of sums, and the two that train them as a sport (goal, kart) in the arena, next to
+   the race of the cubes. The lava floor, which goes up to 100, is in the tower of the 100. A game takes the level of the portal it
+   is in; the kinds of question keep their own names (contas.juntar, ordem.depois...) wherever the game is played, so the report by
+   skill does not change. */
 const STATIONS=[
   {id:'contas',name:'Ilha das Contas',sub:'Adição e subtração',color:'#E8413A',world:'Ilhas do Mar',sky:'#FFD9A8',ground:['#F2D99B','#E5C77F'],prop:'palm',npc:{name:'Rafa',skin:'#C98E5F',shirt:'#E8413A',pants:'#1F3F8A',hat:'bone'},
-    intro:'Eu sou o Rafa! Aqui no mar a gente faz contas de mais e de menos. Escolha o jogo:',modes:[{k:'obby',i:'⬆',n:'Obby das Contas',d:'Pule na plataforma com a resposta. Errou? Cai na água!'},{k:'kart',i:'🏎️',n:'Kart das Contas',o:5,d:'Acelere, freie para pensar e passe pelo portão com o resultado.'},{k:'bus',o:1,i:'🚌',n:'Ônibus dos Números',d:'Veja quem sobe e quem desce e descubra quantos ficaram.'},{k:'line',o:2,i:'🦘',n:'Pulos na Reta',d:'Somar é pular para a frente. Tirar é pular para trás.'},{k:'gol',o:.5,i:'⚽',n:'Gol de Placa',d:'Veja os gols no placar, faça a conta e chute no número certo.'}]},
-  {id:'ordem',name:'Corrida dos Números',sub:'A ordem dos números',color:'#FF8A1F',world:'Estádio',sky:'#9FDBFF',ground:['#4CB84A','#43A743'],prop:'stand',npc:{name:'Juca',skin:'#FFD9B3',shirt:'#FF8A1F',pants:'#20242E',hat:'nenhum'},
-    intro:'Oi, eu sou o Juca! Bem-vindo ao estádio dos números. Bora correr?',modes:[{k:'order',i:'🏃',n:'Corrida dos Cubos',d:'Pegue os cubos na ordem certa.'},{k:'floor',gen:genFloorOrder,i:'🌋',n:'Chão de Lava',d:'Fique no número certo antes do tempo acabar! Até 100.'}]},
+    intro:'Eu sou o Rafa! Aqui no mar a gente faz contas de mais e de menos. Escolha o jogo:',modes:[{k:'obby',i:'⬆',n:'Obby das Contas',d:'Pule na plataforma com a resposta. Errou? Cai na água!'},{k:'bus',o:1,i:'🚌',n:'Ônibus dos Números',d:'Veja quem sobe e quem desce e descubra quantos ficaram.'},{k:'line',o:2,i:'🦘',n:'Pulos na Reta',d:'Somar é pular para a frente. Tirar é pular para trás.'}]},
+  {id:'ordem',name:'Arena dos Números',sub:'Esportes: ordem e contas',color:'#FF8A1F',world:'Estádio',sky:'#9FDBFF',ground:['#4CB84A','#43A743'],prop:'stand',npc:{name:'Juca',skin:'#FFD9B3',shirt:'#FF8A1F',pants:'#20242E',hat:'nenhum'},
+    intro:'Oi, eu sou o Juca! Bem-vindo à Arena dos Números. Aqui tem futebol e corrida. Bora jogar?',modes:[{k:'order',i:'🏃',n:'Corrida dos Cubos',d:'Pegue os cubos na ordem certa.'},{k:'gol',o:.5,i:'⚽',n:'Gol de Placa',d:'Veja os gols no placar, faça a conta e chute no número certo.'},{k:'kart',i:'🏎️',n:'Kart das Contas',o:5,d:'Acelere, freie para pensar e passe pelo portão com o resultado.'}]},
   {id:'vocab',name:'Vila das Posições',sub:'Vocabulário fundamental',color:'#2DB34A',world:'Vila',sky:'#BFE8FF',ground:['#7ED36B','#6CC25B'],prop:'house',npc:{name:'Bia',skin:'#8D5A3B',shirt:'#2DB34A',pants:'#5B6475',hat:'nenhum'},
     intro:'Oi, eu sou a Bia! Aqui a gente aprende EM CIMA, EMBAIXO, DENTRO, FORA, PERTO, LONGE e ENTRE. E brinca de O Mestre Mandou!',modes:[{k:'act',gen:L=>toCircle(genVocab(L)),i:'⭕',n:'Circula e Pinta',d:'Circule e pinte o que está em cima, dentro, perto, na frente...'},{k:'simon',i:'🗣️',n:'O Mestre Mandou',d:'Ordens de até 3 passos, com pega-pega e esconde-esconde.'}]},
   {id:'n10',name:'Fazenda do 10',sub:'Números até 10',color:'#E0A800',world:'Fazenda',sky:'#CDEFFF',ground:['#9CCB5B','#8DBB4E'],prop:'fence',npc:{name:'Theo',skin:'#E9B07F',shirt:'#FFC83D',pants:'#1F4FA0',hat:'nenhum'},
     intro:'Eu sou o Theo! Na fazenda a gente conta tudo até 10.',modes:[{k:'act',gen:L=>toCarry(genN10(L)),i:'🧺',n:'Leve ao Cesto',d:'Conte e leve ao cesto: frutas, números, padrões e gráficos.'},{k:'share',gen:genShareN10,i:'🧺',n:'Cestos Iguais',d:'Divida igualmente e ponha em cada cesto o que ele pede.'}]},
   {id:'formas',name:'Parque das Formas',sub:'Figuras geométricas',color:'#8B4CF0',world:'Parque',sky:'#E5D9FF',ground:['#C7B4F5','#B9A4EE'],prop:'shape',npc:{name:'Lia',skin:'#FFD9B3',shirt:'#8B4CF0',pants:'#20242E',hat:'mago'},
     intro:'Oi! Eu sou a Lia. Aqui tudo tem forma: cubos, esferas, cones, triângulos...',modes:[{k:'shapes',i:'🔷',n:'Caça às Formas',d:'Corra e encoste na forma certa.'},{k:'shoot',gen:genShootShapes,i:'🎯',n:'Tiro às Formas',d:'Estoure só os balões com a forma pedida.'}]},
-  {id:'dinheiro',name:'Mercadinho',sub:'Nosso dinheiro',color:'#16A34A',world:'Rua do Mercado',sky:'#FFE7C2',ground:['#D9D2C5','#CBC3B4'],prop:'stall',npc:{name:'Seu Zé',skin:'#C98E5F',shirt:'#FFFFFF',pants:'#7A4B2A',hat:'bone'},
+  {id:'dinheiro',name:'Mercadinho',sub:'Nosso dinheiro',color:'#E9459F',world:'Rua do Mercado',sky:'#FFE7C2',ground:['#D9D2C5','#CBC3B4'],prop:'stall',npc:{name:'Seu Zé',skin:'#C98E5F',shirt:'#FFFFFF',pants:'#7A4B2A',hat:'bone'},
     intro:'Bem-vindo ao Mercadinho! Aqui a gente aprende a usar o real.',modes:[{k:'act',gen:genMoney,i:'💵',n:'Caixa do Mercado',d:'Pague certinho, leve ao caixa e ache o troco.'},{k:'share',gen:genShareMoney,i:'🧑‍🤝‍🧑',n:'Atenda os Clientes',d:'Entregue o dinheiro que cada cliente pediu.'}]},
   {id:'n100',name:'Torre do 100',sub:'Números até 39 e até 100',color:'#2E8BF0',world:'Cidade Alta',sky:'#A9C8FF',ground:['#9FB8E8','#8EA9DD'],prop:'tower',npc:{name:'Duda',skin:'#E9B07F',shirt:'#2E8BF0',pants:'#5B6475',hat:'capacete'},
-    intro:'Eu sou a Duda! Aqui moram os números grandes, até 100.',modes:[{k:'act',gen:L=>genN100(L,'monte'),i:'🧱',n:'Monte o Número',d:'Leve barras de 10 e cubinhos para a caixa.'},{k:'act',gen:L=>genN100(L,'quadro'),i:'🔟',n:'Quadro do 100',d:'Dezenas, vizinhos, de 10 em 10 e contas até 100.'}]},
+    intro:'Eu sou a Duda! Aqui moram os números grandes, até 100.',modes:[{k:'act',gen:L=>genN100(L,'monte'),i:'🧱',n:'Monte o Número',d:'Leve barras de 10 e cubinhos para a caixa.'},{k:'act',gen:L=>genN100(L,'quadro'),i:'🔟',n:'Quadro do 100',d:'Dezenas, vizinhos, de 10 em 10 e contas até 100.'},{k:'floor',gen:genFloorOrder,i:'🌋',n:'Chão de Lava',d:'Fique no número certo antes do tempo acabar! Até 100.'}]},
   {id:'medidas',name:'Oficina das Medidas',sub:'Grandezas e medidas',color:'#A0522D',world:'Oficina',sky:'#F2E4CF',ground:['#C9A27A','#BB936B'],prop:'bench',npc:{name:'Nina',skin:'#8D5A3B',shirt:'#A0522D',pants:'#1F4FA0',hat:'nenhum'},
     intro:'Oi, eu sou a Nina! Na oficina a gente mede tudo: comprido, alto, pesado, cheio.',modes:[{k:'act',gen:genMeasure,i:'📏',n:'Compare e Meça',d:'Lápis gigantes, prédios, copos, balança e calendário.'},{k:'build',gen:genBuild,i:'🏗️',n:'Construa a Escada',d:'Monte a escada do tamanho certo e suba no baú!'}]}
 ];
@@ -1308,15 +1317,51 @@ function updateHall(){STATIONS.forEach(st=>{const p=HALL.peds[st.id],old=HALL.to
     m.position.set(p.x,1.1,p.z);scene.add(m);HALL.tops[st.id]=m});
   drop(HALL.champTop);const m=makeOrelhuda(S.champ?SILVER:GHOST);m.scale.setScalar(1.5);m.position.set(HALL.c.x,1.4,HALL.c.z);scene.add(m);HALL.champTop=m}
 /* portals */
-const swirlTex=tex(cv(256,256,g=>{const gr=g.createRadialGradient(128,128,10,128,128,128);gr.addColorStop(0,'#ffffff');gr.addColorStop(.4,'#B8F3FF');gr.addColorStop(1,'#5B6CFF');g.fillStyle=gr;g.fillRect(0,0,256,256);
-  g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=10;for(let i=0;i<5;i++){g.beginPath();g.arc(128,128,30+i*20,i,i+2.2);g.stroke()}}));
-function makePortal(x,z,faceAng,color,label,sub,action){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=faceAng;
-  const ring=mesh(new THREE.TorusGeometry(1.9,.32,12,40),color,0,2.3,0);g.add(ring);
-  const disc=new THREE.Mesh(new THREE.CircleGeometry(1.7,40),new THREE.MeshBasicMaterial({map:swirlTex,color,transparent:true,opacity:.92,side:THREE.DoubleSide}));disc.position.y=2.3;g.add(disc);
-  g.add(mesh(BOX(.6,.5,.6),'#5B6475',-1.9,.25,0),mesh(BOX(.6,.5,.6),'#5B6475',1.9,.25,0));
-  const s=sprite(labelTex(label,'#fff',color,768,120,70),4.6,.72);s.position.y=5;g.add(s);
-  if(sub){const s2=sprite(labelTex(sub,'#fff',INK,640,90,46),3.6,.5);s2.position.y=4.3;g.add(s2)}
-  scene.add(g);const P0={x,z,disc,action,ring};PORTALS.push(P0);return P0}
+/* ---- portals ----
+   A portal is a polished ring with a vortex of light inside: the ring is drawn with a "matcap" (a picture of a lit, shiny ball, in the
+   colour of the portal, that the surface looks up by the way it faces the eye), so it gleams the same on any device and whatever the
+   light of the world; inside, two layers of a spiral of light turn against each other over a dark well; around it, a glow, a ring of
+   neon and a few sparks that go round. All of it is light added to the picture, so nothing here looks like modelling clay. */
+const lighten=(col,k)=>'#'+new THREE.Color(col).lerp(new THREE.Color('#ffffff'),k).getHexString();
+const gleamCache={};
+function gleam(col){if(gleamCache[col])return gleamCache[col];
+  const t=tex(cv(256,256,g=>{const base=g.createRadialGradient(108,96,10,128,128,150);base.addColorStop(0,lighten(col,.55));base.addColorStop(.38,col);base.addColorStop(.8,shade(col,.5));base.addColorStop(1,shade(col,.28));g.fillStyle=base;g.fillRect(0,0,256,256);
+    /* the sky mirrored on the top, a line of light from below, and the two glints of a polished thing */
+    const sky=g.createLinearGradient(0,18,0,128);sky.addColorStop(0,'rgba(255,255,255,.55)');sky.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=sky;g.beginPath();g.ellipse(128,74,92,58,0,0,7);g.fill();
+    g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=7;g.lineCap='round';g.beginPath();g.arc(128,128,108,.25*Math.PI,.75*Math.PI);g.stroke();
+    const hl=g.createRadialGradient(86,70,0,86,70,40);hl.addColorStop(0,'rgba(255,255,255,1)');hl.addColorStop(.35,'rgba(255,255,255,.85)');hl.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=hl;g.fillRect(0,0,256,256);
+    g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.ellipse(170,196,13,6,-.5,0,7);g.fill()}));
+  return gleamCache[col]=shared(new THREE.MeshMatcapMaterial({matcap:t}))}
+/* the spiral of light of the vortex: white on nothing, so the portal gives it its colour */
+const swirlTex=tex(cv(256,256,g=>{const im=g.createImageData(256,256),d=im.data,R=126;
+  /* worked out dot by dot, so the arms are smooth: six arms that wind towards the middle, brighter there, and a white core */
+  for(let y=0;y<256;y++)for(let x=0;x<256;x++){const dx=x-127.5,dy=y-127.5,r=Math.hypot(dx,dy),i=(y*256+x)*4;d[i]=d[i+1]=d[i+2]=255;if(r>R)continue;
+    const k=1-r/R,arm=Math.pow(.5+.5*Math.cos(6*(Math.atan2(dy,dx)-r*.05)),2.2),core=Math.pow(Math.max(0,1-r/52),1.6),edge=Math.min(1,(R-r)/8);
+    d[i+3]=Math.round(255*Math.min(1,(arm*(.24+.72*Math.pow(k,1.2))+core)*edge))}
+  g.putImageData(im,0,0)}));
+/* a soft ring of glow (nothing in the middle, so the vortex is not washed out), a round glow for the ground, and a four-point spark */
+const haloTex=tex(cv(256,256,g=>{const h=g.createRadialGradient(128,128,40,128,128,128);h.addColorStop(0,'rgba(255,255,255,0)');h.addColorStop(.42,'rgba(255,255,255,.05)');h.addColorStop(.6,'rgba(255,255,255,.75)');h.addColorStop(.74,'rgba(255,255,255,.28)');h.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=h;g.fillRect(0,0,256,256)}));
+const poolTex=tex(cv(128,128,g=>{const h=g.createRadialGradient(64,64,0,64,64,64);h.addColorStop(0,'rgba(255,255,255,.9)');h.addColorStop(.5,'rgba(255,255,255,.3)');h.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=h;g.fillRect(0,0,128,128)}));
+const sparkTex=tex(cv(64,64,g=>{const h=g.createRadialGradient(32,32,0,32,32,30);h.addColorStop(0,'rgba(255,255,255,1)');h.addColorStop(.25,'rgba(255,255,255,.5)');h.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=h;g.fillRect(0,0,64,64);g.fillStyle='#FFFFFF';g.beginPath();g.moveTo(32,1);g.lineTo(36,28);g.lineTo(63,32);g.lineTo(36,36);g.lineTo(32,63);g.lineTo(28,36);g.lineTo(1,32);g.lineTo(28,28);g.closePath();g.fill()}));
+const lightMat=(map,color,opacity)=>new THREE.MeshBasicMaterial({map,color,transparent:true,opacity,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+function makePortal(x,z,faceAng,color,label,sub,action){const g=new THREE.Group(),Y=2.3,pale=lighten(color,.45);g.position.set(x,0,z);g.rotation.y=faceAng;
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.9,.25,20,72),gleam(color));ring.position.y=Y;ring.castShadow=true;g.add(ring);
+  const neon=new THREE.Mesh(new THREE.TorusGeometry(1.66,.05,8,72),new THREE.MeshBasicMaterial({color:lighten(color,.75)}));neon.position.y=Y;g.add(neon);
+  /* the well (dark, so the light shows), and the two layers of the vortex, drawn in this order whichever side is seen */
+  const well=new THREE.Mesh(new THREE.CircleGeometry(1.68,48),new THREE.MeshBasicMaterial({color:shade(color,.3),transparent:true,opacity:.94,depthWrite:false,side:THREE.DoubleSide}));well.position.y=Y;well.renderOrder=1;g.add(well);
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(1.68,48),lightMat(swirlTex,lighten(color,.22),1));disc.position.y=Y;disc.renderOrder=2;g.add(disc);
+  const core=new THREE.Mesh(new THREE.CircleGeometry(1.2,40),lightMat(swirlTex,'#FFFFFF',.7));core.position.y=Y;core.renderOrder=3;g.add(core);
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTex,color:pale,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false}));halo.scale.set(6.2,6.2,1);halo.position.y=Y;g.add(halo);
+  /* sparks that go round the ring */
+  const N=14,pos=new Float32Array(N*3);for(let i=0;i<N;i++){const a=i/N*Math.PI*2+Math.sin(i*7.3)*.2,r=2.3+Math.sin(i*3.7)*.28;pos[i*3]=Math.cos(a)*r;pos[i*3+1]=Math.sin(a)*r;pos[i*3+2]=Math.sin(i*5.1)*.3}
+  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const sparks=new THREE.Points(sg,new THREE.PointsMaterial({map:sparkTex,color:lighten(color,.6),size:.55,sizeAttenuation:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));sparks.position.y=Y;g.add(sparks);
+  /* the light it throws on the ground, on both sides */
+  const pool=new THREE.Mesh(new THREE.CircleGeometry(3.1,32),lightMat(poolTex,color,.5));pool.rotation.x=-Math.PI/2;pool.position.y=.13;pool.scale.set(1,.75,1);g.add(pool);
+  const foot=gleam('#3A4254');[-1.9,1.9].forEach(fx=>{const f=mesh(RBOX(.78,.52,.78,.12),'#3A4254',fx,.26,0);f.material=foot;g.add(f)});
+  const s=sprite(labelTex(label,'#fff',color,768,120,70),4.6,.72);s.position.y=5.62;g.add(s);
+  if(sub){const s2=sprite(labelTex(sub,'#fff',INK,640,90,46),3.6,.5);s2.position.y=4.92;g.add(s2)}
+  scene.add(g);const P0={x,z,disc,core,halo,sparks,action,ring,ph:PORTALS.length*1.7};PORTALS.push(P0);return P0}
 /* hub decor */
 STATIONS.forEach((st,i)=>{const a=(i*45+22.5)*Math.PI/180,R=31,x=Math.cos(a)*R,z=Math.sin(a)*R;st.portal={x,z,a};
   makePortal(x,z,Math.atan2(-x,-z),st.color,st.name,st.sub,()=>enterWorld(st));
@@ -1709,7 +1754,7 @@ function enterWorld(st){flushFin();quit3D(true);travel(()=>{WORLD=st;checkpoint=
     $('#where').textContent=`${st.world} · ${st.name}`;portalCD=1.2;setSong(st.id);voPreload(st.npc.name);if(st.id==='vocab')voPreload('Mestre');toast(`Bem-vindo ${({formas:'ao',dinheiro:'ao'})[st.id]||'à'} <b>${st.name}</b>! Fale com ${withArt(st.npc.name)} ❗`,4000,true)},`🌀 ${st.name}`)}
 function leaveWorld(){const st=WORLD;flushFin();quit3D(true);travel(()=>{WORLD=null;checkpoint=null;const p=st?st.portal:{x:0,z:12};const ux=-p.x/31,uz=-p.z/31;
     P.set(p.x+ux*4,0,p.z+uz*4);vy=0;yaw=Math.atan2(P.x-(P.x+ux),P.z-(P.z+uz));rotY=Math.atan2(ux,uz);setSky(HUB_SKY);$('#where').textContent='Cidade dos Números';portalCD=1.2;setSong('hub')},'🏙️ Cidade dos Números')}
-function updatePortals(dt){portalCD-=dt;PORTALS.forEach(p=>{p.disc.rotation.z+=dt*1.5});if(portalCD>0||paused)return;
+function updatePortals(dt){portalCD-=dt;PORTALS.forEach(p=>{const w=Math.sin(T*2.2+p.ph);p.disc.rotation.z+=dt*1.1;p.core.rotation.z-=dt*2.3;p.core.scale.setScalar(1+w*.07);p.sparks.rotation.z-=dt*.5;p.sparks.material.size=.5+.14*Math.sin(T*5+p.ph);p.halo.material.opacity=.72+.2*w});if(portalCD>0||paused)return;
   for(const p of PORTALS){if(Math.hypot(P.x-p.x,P.z-p.z)<1.3&&P.y<3){portalCD=2;p.action();return}}}
 
 /* ================= NPC INTERACTION ================= */
@@ -1756,12 +1801,13 @@ function friendTalk(f){if(f.cool>0){openSheet(`<div class="quiz"><p><b>${f.name}
    the mission can always be played, resting or not. Both can be switched off in the parents area. */
 const MIS_COINS=5;
 const resting=st=>!!(S.restOn&&S.rest[st.id]);
-function newMission(){const lv=stat('contas').level,C=STM.contas,pool=lv<3?['bus','gol','line','obby','gol','kart']:['obby','bus','kart','gol','line','gol'],mi=C.modes.findIndex(x=>x.k===pool[S.mis.n%pool.length]);
-  /* the weakest station: one hardly played yet comes first, then the lowest share of answers right at the first try */
-  const prev=(S.mis.list[1]||{}).id,cand=STATIONS.filter(s=>s.id!=='contas'&&s.id!==prev),open=cand.filter(s=>!resting(s)),from=open.length?open:cand;
+const ARITH=['obby','bus','line','gol','kart'],arithAt=i=>{const st=STM[i.id],m=st&&st.modes[i.mi];return !!m&&ARITH.includes(m.k)};
+function newMission(){const lv=stat('contas').level,pool=lv<3?['bus','gol','line','obby','gol','kart']:['obby','bus','kart','gol','line','gol'],k=pool[S.mis.n%pool.length],home=STATIONS.find(s=>s.modes.some(m=>m.k===k)),mi=home.modes.findIndex(m=>m.k===k);
+  /* the weakest station (not the one of the game of sums): one hardly played yet comes first, then the lowest share of answers right at the first try */
+  const prev=(S.mis.list[1]||{}).id,cand=STATIONS.filter(s=>s.id!=='contas'&&s.id!==home.id&&s.id!==prev),open=cand.filter(s=>!resting(s)),from=open.length?open:cand;
   const score=s=>{const t=stat(s.id);return t.total<5?-1+t.rounds*.01:t.first/t.total},weak=from.slice().sort((a,b)=>score(a)-score(b))[0];
-  S.mis.list=[{id:'contas',mi,done:false},{id:weak.id,mi:-1,done:false},{id:'',mi:-1,done:false}]}
-function mission(){const L=S.mis.list;if(L.length!==3||L[0].id!=='contas'||!STM.contas.modes[L[0].mi]||!STM[L[1].id]||L[1].mi!==-1||L[2].id||L[2].mi!==-1||L.every(i=>i.done))newMission();return S.mis.list}
+  S.mis.list=[{id:home.id,mi,done:false},{id:weak.id,mi:-1,done:false},{id:'',mi:-1,done:false}]}
+function mission(){const L=S.mis.list;if(L.length!==3||!arithAt(L[0])||!STM[L[1].id]||L[1].mi!==-1||L[2].id||L[2].mi!==-1||L.every(i=>i.done))newMission();return S.mis.list}
 /* a round that ended with stars: which item of the mission it fills (the named ones first, then the free one), and whether that completes it */
 function missionNote(st,mode,stars){if(!S.misOn||stars<1)return null;const L=mission(),mi=st.modes.indexOf(mode);
   let k=L.findIndex(i=>!i.done&&i.id===st.id&&(i.mi<0||i.mi===mi));if(k<0)k=L.findIndex(i=>!i.done&&!i.id);if(k<0)return {hit:-1,done:false,left:L.filter(i=>!i.done).length};
@@ -3080,7 +3126,7 @@ function parents(){const nm=esc(S.name||'Jogador'),pc=(f,n)=>n?`${f}/${n} (${Mat
      the mission, the rest of the stations and everything the report is made of go back to the beginning */
   $('#p-rc').onclick=()=>{if(!armRc){armRc=true;$('#p-rc').textContent='Toque de novo para recomeçar';return}
     endRound();S=normalize(Object.assign({},S,{stars:0,st:{},trophies:{},champ:false,sk:{},wk:{},mis:{n:0,list:[]},rest:{},errs:[],days:{}}));dayT=0;save();hud();buildPlayer();STATIONS.forEach(updateSign);updateHall();closeSheet();toast('Jogo recomeçado! A Loja e as comemorações continuam com você. 🎉',3600)};
-  $('#p-rs').onclick=()=>{if(!arm){arm=true;$('#p-rs').textContent='Toque de novo para confirmar';return}endRound();S=normalize({v:4,name:S.name,tut:true,sound:S.sound,music:S.music,musStyle:S.musStyle,voice:S.voice,caps:S.caps,breakMin:S.breakMin,misOn:S.misOn,restOn:S.restOn});save();hud();buildPlayer();STATIONS.forEach(updateSign);updateHall();closeSheet();toast('Progresso apagado.')};
+  $('#p-rs').onclick=()=>{if(!arm){arm=true;$('#p-rs').textContent='Toque de novo para confirmar';return}endRound();S=normalize({v:SAVE_V,name:S.name,tut:true,sound:S.sound,music:S.music,musStyle:S.musStyle,voice:S.voice,caps:S.caps,breakMin:S.breakMin,misOn:S.misOn,restOn:S.restOn});save();hud();buildPlayer();STATIONS.forEach(updateSign);updateHall();closeSheet();toast('Progresso apagado.')};
   if($('#p-del'))$('#p-del').onclick=()=>{if(!armDel){armDel=true;$('#p-del').textContent='Toque de novo para remover';return}try{localStorage.removeItem(KEY)}catch(e){}PF.ids=PF.ids.filter(i=>i!==PF.cur);PF.cur=PF.ids[0];savePF();location.reload()}}
 /* optional reminder to take a break (set in the parents area); it waits for the current challenge to end */
 let playT=0;
