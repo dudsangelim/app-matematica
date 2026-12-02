@@ -726,7 +726,7 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
     eq(await page.evaluate(() => { __ilhaDebug.step(1 / 60); return [document.body.classList.contains('fix'), document.body.classList.contains('still')]; }), [false, false], 'the still camera and the still player let go when the game ends');
   });
 
-  await test('number line: each press is one hop, the stick can undo a hop, "Cheguei!" checks where the player stopped, and level 3 is walked', async () => {
+  await test('number line: the player stands on boxes with their numbers, each press is one hop to the next box, the stick can undo a hop, "Cheguei!" checks where the player stopped, the view runs ahead, and level 3 hops too', async () => {
     await enter(page, 'contas');
     const r = await page.evaluate(() => {
       const D = __ilhaDebug, S = D.S(), st = D.STM.contas, run = n => { for (let i = 0; i < n; i++) D.step(1 / 60); }, out = {}, quit = () => { D.flushFin(); D.closeSheet(); if (D.CH) document.querySelector('#m-quit').click(); }, sure = document.querySelector('#b-sure');
@@ -734,8 +734,9 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
       const hop = n => { for (let i = 0; i < n; i++) { D.jump(); run(24); } };
       let C = play(1, q => q.add && q.b >= 2 && q.ans < q.N), q = C.q;
       out.start = [C.type, C.pos === q.a, !!C.hop, sure.hidden, C.tiles.length, Math.abs(D.P.x - (st.c.x + C.B0 + q.a * C.w)) < .01];
+      out.box = [D.P.y > .8, C.tiles.every(t => Array.isArray(t.m.material) && !!t.m.material[1].map), C.arrow.visible, C.fixCam.z > C.B0 + q.a * C.w /* the view is ahead of the player */, C.fixCam.len < 20];
       const p0 = D.P.x; D.input.jy = -1; run(20); D.input.jy = 0; out.noWalk = Math.abs(D.P.x - p0) < .01 && D.P.z === st.c.z - C.fixCam.x;
-      hop(q.b + 1); out.over = [C.pos === q.ans + 1, !sure.hidden]; D.input.jx = -1; run(24); D.input.jx = 0; run(4); out.undo = C.pos === q.ans;
+      hop(1); out.hop1 = [D.P.y > .8, Math.abs(D.P.x - (st.c.x + C.B0 + (q.a + 1) * C.w)) < .01, C.arrow.visible, C.tiles[q.a + 1].m.material[0].color.getHexString()]; hop(q.b); out.over = [C.pos === q.ans + 1, !sure.hidden]; D.input.jx = -1; run(24); D.input.jx = 0; run(4); out.undo = C.pos === q.ans;
       const f0 = C.first; sure.click(); run(2); out.right = [C.locked, C.first - f0];
       /* stopping one short is a miss: back to the first number, and the mistake is kept for the report */
       C = play(1, q => !q.add && q.b >= 2); q = C.q; const e0 = (S.errs || []).length; hop(q.b - 1); sure.click(); run(2);
@@ -745,12 +746,12 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
       C = play(1, q => q.add && q.a + 4 <= q.N); const key = rep => window.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', repeat: rep, bubbles: true })); key(false); run(24); for (let i = 0; i < 3; i++) { key(true); run(24); } out.held = C.pos - C.q.a;
       /* the ends of the line stop the hops */
       C = play(1, q => q.add); C.pos = C.q.N; C.hop.from = C.hop.to = C.q.N; hop(1); out.end = C.pos === C.q.N;
-      /* level 3: no hops; the player walks to the number */
-      C = play(3); q = C.q; out.l3 = [C.hop === null, C.q.N];
-      D.P.set(st.c.x + C.B0 + q.ans * C.w, 0, st.c.z - C.fixCam.x); run(4); out.l3at = [C.pos === q.ans, !sure.hidden]; const f1 = C.first; sure.click(); run(2); out.l3right = [C.locked, C.first - f1];
+      /* level 3: bigger numbers, still on the boxes: no walking, and no count or arrow */
+      C = play(3, q => q.add); q = C.q; out.l3 = [!!C.hop && C.free, C.q.N, C.arrow.visible, /Pule até o número da resposta/.test(document.querySelector('#m-text').textContent)];
+      const p3 = D.P.x; D.input.jy = -1; run(20); D.input.jy = 0; const still3 = Math.abs(D.P.x - p3) < .01; hop(q.b); out.l3at = [still3, C.pos === q.ans, !sure.hidden]; const f1 = C.first; sure.click(); run(2); out.l3right = [C.locked, C.first - f1];
       quit(); return out;
     });
-    eq(r, { start: ['line', true, true, true, 11, true], noWalk: true, over: [true, true], undo: true, right: [true, 1], miss: [1, false, true, 1, true], second: [true, 0], held: 1, end: true, l3: [true, 20], l3at: [true, true], l3right: [true, 1] }, 'number line');
+    eq(r, { start: ['line', true, true, true, 11, true], box: [true, true, true, true, true], noWalk: true, hop1: [true, true, false, '9be8b4'], over: [true, true], undo: true, right: [true, 1], miss: [1, false, true, 1, true], second: [true, 0], held: 1, end: true, l3: [true, 20, false, true], l3at: [true, true, true], l3right: [true, 1] }, 'number line');
   });
 
   await test('balloon game: played through a scope - the player stands still, the stick moves the aim, and the shot goes to the balloon under the cross', async () => {
