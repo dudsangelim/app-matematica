@@ -360,7 +360,8 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
     const ctx = await browser.newContext({ viewport: { width: 800, height: 600 } }); const p = await ctx.newPage(); p.on('pageerror', e => errors.push(e.message));
     await p.addInitScript(() => { if (!localStorage.getItem('ilha-numeros-3d-v1')) localStorage.setItem('ilha-numeros-3d-v1', JSON.stringify({ name: 'Antigo', coins: 12, stars: 4, sound: true, music: true, voice: false, tut: true, look: { skin: 's1', shirt: 'azul', pants: 'jeans', hat: 'bone', pet: 'nenhum' }, owned: ['hat:bone'], st: { contas: { level: 2, rounds: 3, first: 9, total: 14, stars: 6 } }, trophies: { contas: 2, formas: 3 }, champ: false })); });
     await p.goto(base); await p.waitForFunction(() => window.__ilhaDebug);
-    eq(await p.evaluate(() => { const S = __ilhaDebug.S(); return [S.name, S.coins, S.st.contas.level, S.trophies.contas, S.trophies.formas, typeof S.sk, S.edit, S.celes, S.cele, S.misOn && S.restOn && Array.isArray(S.errs) && typeof S.days === 'object' && Object.keys(S.rest).length === 0, document.querySelector('#ov').hidden]; }), ['Antigo', 12, 2, 2, 4, 'object', true, 2, '', true, true], 'old save (its gold cup, stored as 3, becomes 4; the shop pass starts available; one celebration for each station with a medal)');
+    eq(await p.evaluate(() => { const S = __ilhaDebug.S(); return [S.name, S.coins, S.st.contas.level, S.trophies.contas, S.trophies.formas, typeof S.sk, S.edit, S.celes, S.cele, S.misOn && !S.restOn && S.v === 4 && Array.isArray(S.errs) && typeof S.days === 'object' && Object.keys(S.rest).length === 0 && Object.keys(S.album).length === 0 && S.cup.stage === 0, !!document.querySelector('#nw-ok')]; }), ['Antigo', 12, 2, 2, 4, 'object', true, 2, '', true, true], 'old save (its gold cup, stored as 3, becomes 4; the shop pass starts available; one celebration for each station with a medal; the rest after gold starts off; the news are told once)');
+    await p.click('#nw-ok'); eq(await p.evaluate(() => [__ilhaDebug.S().news, document.querySelector('#ov').hidden]), [false, true], 'the news are told only once');
     await p.click('#b-menu'); await p.click('#mn-par');
     const [a, b] = await p.evaluate(() => document.querySelector('#gate p').textContent.match(/\d+/g).map(Number));
     await p.fill('#g-in', String(a * b)); await p.click('#gate .btn.gold'); await p.waitForSelector('#p-ex');
@@ -652,14 +653,15 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
       const play = (L, want) => { let g = 0; do { quit(); S.st.contas = S.st.contas || { level: 1, rounds: 0, first: 0, total: 0, stars: 0 }; S.st.contas.level = L; D.startMode(st, st.modes[mi]); } while (want && !want(D.CH.q) && ++g < 400); return D.CH; };
       const B = document.querySelector('#board'), onScreen = () => { const r = B.getBoundingClientRect(), m = document.querySelector('#mission').getBoundingClientRect(); return !B.hidden && B.firstChild === D.CH.board.c && r.width > 300 && r.top >= m.bottom && r.bottom < innerHeight * .7 && r.left >= 0 && r.right <= innerWidth; };
       const toAsk = C => { const seen = { board: true, max: 0 }; for (let i = 0; i < 1500 && C.ph !== 'ask'; i++) { D.step(1 / 60); if (C.ph === 'move' && !onScreen()) seen.board = false; seen.max = Math.max(seen.max, C.bd.n1); } run(3); return seen; };
-      const btns = () => [...document.querySelectorAll('#picks .pk')], btn = v => btns().find(b => +b.textContent === v), kick = (C, v) => { btn(v).click(); for (let i = 0; i < 400 && (C.ph === 'kick' || C.ph === 'back'); i++) D.step(1 / 60); run(3); };
+      const btns = () => [...document.querySelectorAll('#picks .pk')], btn = v => btns().find(b => +b.textContent === v), kick = (C, v) => { btn(v).click(); D.golShoot(); for (let i = 0; i < 400 && (C.ph === 'kick' || C.ph === 'back'); i++) D.step(1 / 60); run(3); };
       /* level 1, joining: the balls of the two halves stay in sight; no numbers in the goal and no buttons before the question */
       let C = play(1, q => q.kind === 'add'), q = C.q, e0 = (S.errs || []).length; run(10); const p0 = [D.P.x, D.P.z]; D.input.jx = 1; D.jump(); run(20); D.input.jx = 0;
       out.start = [C.type, C.still, document.body.classList.contains('still'), Math.hypot(D.P.x - p0[0], D.P.z - p0[1]) < .01, document.querySelector('#picks').hidden, C.tg.some(s => s.visible), !!C.fixCam];
       let seen = toAsk(C);
       out.l1 = [seen.board, seen.max === q.a, C.bd.n1 === q.a, C.bd.n2 === q.b, onScreen() && B.className, btns().map(b => b.textContent).join() === q.opts.join(), C.tg.every(s => s.visible), q.opts.length];
       /* a wrong number: the goalkeeper holds the ball, the button is spent, the board counts every ball, and the question goes on */
-      const wrong = q.opts.find(v => v !== q.ans); btn(wrong).click(); out.busy = C.ph; btn(q.ans).click(); out.busy2 = C.ph; /* no second kick while the ball is in the air */
+      const wrong = q.opts.find(v => v !== q.ans); btn(wrong).click(); out.busy = C.ph; out.meter = [!document.querySelector('#pow').hidden, !document.querySelector('#b-sure').hidden]; btn(q.ans).click(); out.busy2 = [C.ph, C.kick.v === wrong]; /* the number is chosen: no other can be picked */
+      run(30); document.querySelector('#b-sure').click(); out.shot = [C.ph, document.querySelector('#pow').hidden, document.querySelector('#b-sure').hidden]; btn(q.ans).click(); /* no second kick while the ball is in the air */
       for (let i = 0; i < 400 && (C.ph === 'kick' || C.ph === 'back'); i++) D.step(1 / 60); run(80);
       out.miss = [C.ph, C.tries, C.defs, C.gols, C.locked, btn(wrong).disabled, btn(wrong).classList.contains('no'), C.tg[q.opts.indexOf(wrong)].visible, (S.errs || []).length - e0, S.errs[S.errs.length - 1].q === q.ask && S.errs[S.errs.length - 1].g === wrong, C.bd.hi > 0, Math.abs(C.ball.position.z - C.bz0) < .01 && Math.abs(C.kp.rotation.x) < .01];
       for (let i = 0; i < 600 && C.count; i++) D.step(1 / 60); out.counted = C.bd.hi === q.ans;
@@ -681,14 +683,14 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
     /* turning the screen in the middle of a question: the board and the scene change shape, and the question goes on with what was done */
     { const p = await open(390, 780); await enter(p, 'contas');
       const a = await p.evaluate(() => { const D = __ilhaDebug, st = D.STM.contas, B = document.querySelector('#board'); D.startMode(st, st.modes.find(m => m.k === 'gol')); const C = D.CH; for (let i = 0; i < 1500 && C.ph !== 'ask'; i++) D.step(1 / 60);
-        const q = C.q, wrong = q.opts.find(v => v !== q.ans), btn = v => [...document.querySelectorAll('#picks .pk')].find(b => +b.textContent === v); btn(wrong).click(); for (let i = 0; i < 400 && (C.ph === 'kick' || C.ph === 'back'); i++) D.step(1 / 60);
+        const q = C.q, wrong = q.opts.find(v => v !== q.ans), btn = v => [...document.querySelectorAll('#picks .pk')].find(b => +b.textContent === v); btn(wrong).click(); D.golShoot(); for (let i = 0; i < 400 && (C.ph === 'kick' || C.ph === 'back'); i++) D.step(1 / 60);
         window.__q = q; return [B.className, C.wide, C.tries, C.bz0, B.getBoundingClientRect().width > 300]; });
       await p.setViewportSize({ width: 780, height: 390 }); await p.waitForTimeout(300);
       const b = await p.evaluate(() => { const D = __ilhaDebug, C = D.CH, B = document.querySelector('#board'), q = C.q; for (let i = 0; i < 5; i++) D.step(1 / 60); const r = B.getBoundingClientRect(), pk = document.querySelector('#picks').getBoundingClientRect(), bs = [...document.querySelectorAll('#picks .pk')];
         const out = [B.className, C.wide, q === window.__q, C.tries, C.ph, C.gz > 0 && C.bz0 === 0 && C.sx === 3.9 /* the goal moved to the right half, the ball still on the penalty mark */, r.bottom < pk.top && r.right <= innerWidth / 2 + 4, bs.filter(x => x.disabled).length, C.tg.filter(s => s.visible).length, C.bd.n1 === q.a || q.kind !== 'add'];
-        bs[q.opts.indexOf(q.ans)].click(); for (let i = 0; i < 400 && C.ph === 'kick'; i++) D.step(1 / 60); out.push(C.ph, C.gols); return out; });
+        bs[q.opts.indexOf(q.ans)].click(); for (let i = 0; i < 400 && (C.ph === 'aim' || C.ph === 'kick'); i++) D.step(1 / 60); out.push(C.ph, C.gols); return out; }); /* left alone, the kick goes by itself */
       eq([a, b], [['tall', false, 1, 0, true], ['wide', true, true, 1, 'ask', true, true, 1, 2, true, 'goal', 1]], 'screen turned in the middle of a question'); await p.context().close(); }
-    eq(r, { start: ['gol', true, true, true, true, false, true], l1: [true, true, true, true, 'wide', true, true, 3], busy: 'kick', busy2: 'kick', miss: ['ask', 1, 1, 0, false, true, true, false, 1, true, true, true], counted: true,
+    eq(r, { start: ['gol', true, true, true, true, false, true], l1: [true, true, true, true, 'wide', true, true, 3], busy: 'aim', meter: [true, true], busy2: ['aim', true], shot: ['kick', true, true], miss: ['ask', 1, 1, 0, false, true, true, false, 1, true, true, true], counted: true,
       goal: ['goal', 1, true, 0, true, true, true, true], sub: [true, true, 0], first: [1, 1, 0, true], l2: [true, true, true], l2miss: [true, 1, 'ask'], l2fail: [true, 'saved', 2, true],
       dif: [true, true, true, true, 'contas.comparar'], need: [true, true, true, 'contas.falta'], l3: [true, 20, true], l3miss: [true, true], after: [true, true, 0, true, 0] }, 'football game');
   });
@@ -816,7 +818,7 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
     await p.context().close();
   });
 
-  await test('shop: buying takes the right answer to a sum, in one try and among 5 options; a wrong answer buys nothing and spends the change', async () => {
+  await test('shop: buying takes the right answer to a sum among 5 options; a wrong answer buys nothing, shows the sum and lets the child try again', async () => {
     const p = await open(1024, 768);
     const shop = async (coins, tab) => { await p.evaluate(c => { const D = __ilhaDebug, S = D.S(); S.coins = c; S.edit = true; D.closeSheet(); D.P.set(0, 0, -5); for (let i = 0; i < 3; i++) D.step(1 / 60); }, coins);
       await p.waitForSelector('#b-act:not([hidden])'); await p.click('#b-act', { force: true }); await p.click(`.tab[data-t="${tab}"]`); };
@@ -828,8 +830,9 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
     const q1 = await quiz(); eq([q1.n, q1.distinct, q1.change, q1.has, q1.neg], [5, 5, true, true, false], 'the change, with five options');
     await p.click('.quiz .btn.big:not([data-v="40"])'); await p.waitForSelector('#q-x');
     assert(/70 − 30 = 40/.test(await p.evaluate(() => document.querySelector('.quiz').textContent)), 'the sum is shown after a miss');
+    assert(await p.$('#q-re'), 'a button to try again after a miss');
     await p.click('#q-x'); await p.click('.item[data-k="vermelho"]');
-    eq(await state(), [70, '', 'azul', false, false], 'a wrong answer buys nothing and spends the change, so there is no second guess');
+    eq(await state(), [70, '', 'azul', true, true], 'a wrong answer buys nothing and keeps the change: the question comes again');
     await shop(70, 'shirt'); await p.click('.item[data-k="vermelho"]'); await p.waitForSelector('.quiz .btn.big'); await p.click('.quiz .btn.big[data-v="40"]');
     eq(await state(), [40, 'shirt:vermelho', 'vermelho', false, false], 'the right answer buys the shirt');
     /* with more than 100 coins the change would be a three-digit subtraction, so it is a sum from the child's level - and backing out does not draw another */
@@ -1114,6 +1117,7 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
   await test('rest: a station with a gold round waits for a medal in each of the others, mission games stay open, and parents can release it', async () => {
     const p = await open(1024, 768);
     const r = await p.evaluate(() => { const D = __ilhaDebug, S = D.S(), M = D.STM, out = {}, ids = Object.keys(M), fin = (id, first, silent, mi) => D.finishChallenge(M[id], first, 5, first, 1, mi == null ? null : M[id].modes[mi], false, silent !== false), kinds = () => [document.querySelectorAll('.mode').length, document.querySelectorAll('.travel button').length];
+      out.def = S.restOn; S.restOn = true; /* off for a new player: the parents turn it on */
       fin('formas', 5, false); out.gold = [D.resting(M.formas), S.rest.formas.need.length, !!document.querySelector('#r-again'), /descansar/.test(document.querySelector('.result').textContent)]; D.closeSheet();
       D.talk(M.formas); out.sheet = kinds(); D.closeSheet(); D.talk(M.formas, true); out.viaMission = kinds(); D.closeSheet();
       fin('n10', 5); out.second = [D.resting(M.n10), S.rest.n10.need.length, S.rest.formas.need.length, S.rest.n10.need.includes('formas')];
@@ -1125,7 +1129,7 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
       /* the parents can switch it off, or release what is resting */
       S.restOn = false; out.off = D.resting(M.contas); S.restOn = true; S.misOn = false; D.parents(); document.querySelector('#p-rs').click(); document.querySelector('#p-rs').click(); out.wiped = [D.S().misOn, D.S().restOn, D.S().mis.n]; D.S().rest = { contas: { need: ['formas'] } }; D.parents(); const btn = document.querySelector('#p-free'); out.btn = [btn.disabled, /\(1\)/.test(btn.textContent)]; btn.click(); out.released = [Object.keys(D.S().rest).length, D.resting(M.contas)]; D.closeSheet();
       return out; });
-    eq(r, { gold: [true, 7, false, true], sheet: [0, 7], viaMission: [2, 0], second: [true, 6, 6, false], noStar: true, almost: [true, r.almost[1]], back: [false, false, 0], open: [2, 0], misBtn: [true, true, 0], off: false, wiped: [false, true, 0], btn: [false, true], released: [0, false] }, 'rest');
+    eq(r, { def: false, gold: [true, 7, false, true], sheet: [0, 7], viaMission: [2, 0], second: [true, 6, 6, false], noStar: true, almost: [true, r.almost[1]], back: [false, false, 0], open: [2, 0], misBtn: [true, true, 0], off: false, wiped: [false, true, 0], btn: [false, true], released: [0, false] }, 'rest');
     assert(r.almost[1].split(',').length === 1, `one station left before the rest ends: ${r.almost[1]}`);
     await p.context().close();
   });
@@ -1229,6 +1233,82 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
     });
     eq(r, { early: [0, 3, false], afterJumps: 1, wrongMat: [2, true], obeyedTrick: [1, true, false], ignoredTrick: [1, 0], trickOnMat: [1, 0], trickReentered: [1, true], stoodOnOther: [0, false], steppedOnOther: [1, true], alreadyOnRight: 1, seen: 1 }, 'master game rules');
     await page.waitForTimeout(500); await page.evaluate(() => { __ilhaDebug.timeScale = 1; __ilhaDebug.flushFin(); __ilhaDebug.closeSheet(); if (__ilhaDebug.CH) document.querySelector('#m-quit').click(); });
+  });
+
+  await test('album: a round gives a chest with one sticker per star (one at least), a full page pays coins, three repeated ones swap for a new one, and the chip counts', async () => {
+    const p = await open(1024, 768);
+    const r = await p.evaluate(() => { const D = __ilhaDebug, S = D.S(), M = D.STM, out = {}, total = () => Object.values(S.album).reduce((a, b) => a + b, 0);
+      out.cat = [D.ALB.length, D.ALB_PAGES.length, new Set(D.ALB.map(a => a[1])).size, new Set(D.ALB.map(a => a[0])).size];
+      D.finishChallenge(M.formas, 5, 5, 5, 1, null, false, false); const n3 = total();
+      out.gold = [n3, D.albHave() >= 1, !!document.querySelector('#r-chest'), document.querySelectorAll('.stk').length];
+      document.querySelector('#r-chest').click(); out.open = [document.querySelectorAll('#r-loot .stk').length, !!document.querySelector('#r-alb'), document.querySelector('#h-alb').textContent === D.albHave() + '/48']; D.closeSheet();
+      D.finishChallenge(M.formas, 0, 5, 0, 1, null, false, true); out.none = total() - n3;
+      S.album = {}; for (let k = 1; k <= 48; k++) if (k !== 8) S.album[k] = 1; const c0 = S.coins, L = D.albPull(1, { sure: true }); out.page = [L.pages[0], S.coins - c0, !!S.album[8], L.got[0].isNew && L.all]; /* the last one: its page (10) and the whole album (50) */
+      S.album = { 1: 4 }; D.openAlbum(0); const b = document.querySelector('#al-tr'); out.tr0 = [b.disabled, D.albDupes()]; b.click(); out.tr1 = [S.album[1], D.albHave(), D.albDupes(), document.querySelector('#al-tr').disabled];
+      D.openAlbum(0); out.grid = [document.querySelectorAll('.alb .stk').length, document.querySelectorAll('.alb .tab').length, document.querySelectorAll('.alb .stk.miss').length >= 6]; D.closeSheet();
+      S.album = {}; out.legend = D.albPull(1, { legend: true }).got[0].k % 8 === 0;
+      S.album = { x: 3, 99: 1, 5: 0, 7: 2 }; out.norm = JSON.stringify(D.normalize(JSON.parse(JSON.stringify(S))).album); S.album = {};
+      document.querySelector('#b-alb').click(); out.chip = !!document.querySelector('.alb'); D.closeSheet(); return out; });
+    eq(r, { cat: [48, 6, 48, 48], gold: [3, true, true, 0], open: [3, true, true], none: 1, page: [0, 60, true, true], tr0: [false, 3], tr1: [1, 2, 0, true], grid: [8, 6, true], legend: true, norm: '{"7":2}', chip: true }, 'album');
+    await p.context().close();
+  });
+
+  await test('cup: a round of Gol de Placa is a match - a win goes on to the next stage, a loss plays it again, the final gives a title and a golden sticker; each miss at the first try is a goal of the rival', async () => {
+    const p = await open(1024, 768); await enter(p, 'contas');
+    const r = await p.evaluate(() => { const D = __ilhaDebug, S = D.S(), st = D.STM.contas, m = st.modes.find(x => x.k === 'gol'), out = {};
+      const r0 = D.cupRival().n, a = D.cupNote(3, 5); out.win = [a.win, S.cup.stage, a.me, a.them, D.cupRival().n !== r0]; const b = D.cupNote(2, 5); out.loss = [b.win, S.cup.stage];
+      S.cup.stage = 3; S.album = {}; const c0 = S.coins; D.finishChallenge(st, 5, 5, 0, 1, m, false, false);
+      out.champ = [S.cup.stage, S.cup.titles, S.coins - c0 >= 15, /CAMPEÃO/.test(document.querySelector('.result').textContent), Object.keys(S.album).some(k => k % 8 === 0)]; D.closeSheet();
+      D.finishChallenge(st, 1, 5, 0, 1, m, false, false); out.lost = [S.cup.stage, /revanche/.test(document.querySelector('.result').textContent)]; D.closeSheet();
+      S.cup.stage = 1; D.finishChallenge(st, 3, 5, 0, 1, m, false, false); out.next = [S.cup.stage, /Vitória.*Semifinal/.test(document.querySelector('.result').textContent)]; D.closeSheet(); S.cup.stage = 0;
+      D.talk(st); out.talk = /Copa: Oitavas de final/.test(document.querySelector('.modes').textContent); D.closeSheet();
+      D.startMode(st, m); const C = D.CH; for (let i = 0; i < 1500 && C.ph !== 'ask'; i++) D.step(1 / 60); const q = C.q, btn = v => [...document.querySelectorAll('#picks .pk')].find(x => +x.textContent === v), go = () => { for (let i = 0; i < 400 && (C.ph === 'kick' || C.ph === 'back'); i++) D.step(1 / 60); };
+      btn(q.opts.find(v => v !== q.ans)).click(); D.golShoot(); go(); out.rival = [C.rg, C.first, /Você 0 × 1/.test(document.querySelector('#m-text').textContent)];
+      /* a kick with the marker in the green is a hard shot: the ball flies faster */
+      btn(q.ans).click(); let g = 0; while (Math.abs(D.golMeter(C.t) - .5) > .05 && ++g < 300) D.step(1 / 60); D.golShoot(); out.strong = [C.kick.strong, C.ph]; go(); out.goal = [C.ph, C.rg, C.gols];
+      document.querySelector('#m-quit').click(); out.clean = [document.querySelector('#pow').hidden, document.querySelector('#b-sure').hidden]; return out; });
+    eq(r, { win: [true, 1, 3, 2, true], loss: [false, 1], champ: [0, 1, true, true, true], lost: [0, true], next: [2, true], talk: true, rival: [1, 0, true], strong: [true, 'kick'], goal: ['goal', 1, 1], clean: [true, true] }, 'cup');
+    await p.context().close();
+  });
+
+  await test('kart: three rivals race along the edges, never far ahead or behind, and the place at the finish is shown with the podium (1st place adds a sticker)', async () => {
+    const p = await open(1024, 768); await enter(p, 'contas');
+    const r = await p.evaluate(() => { const D = __ilhaDebug, S = D.S(), st = D.STM.contas, run = n => { for (let i = 0; i < n; i++) D.step(1 / 60); }, out = {}; D.timeScale = .01;
+      D.startMode(st, st.modes.find(m => m.k === 'kart')); let C = D.CH; const x0 = C.rv.map(v => v.x); run(30);
+      out.start = [C.rv.length, C.rv.every((v, i) => v.x === x0[i]), C.rv.every(v => Math.abs(v.lat) > 5)];
+      C.phase = 'go'; C.v = 0; D.input.jy = 1; run(480); out.band = [C.rv.every(v => v.x > x0[0] + 5), C.rv.every(v => v.x - D.P.x < 40), C.pl, /4º de 4/.test(document.querySelector('#m-text').textContent)];
+      /* every gate right and full speed: first place */
+      S.album = {}; D.input.jy = -1; let g = 0; while (D.CH === C && ++g < 6000) { const q = C.qs[C.idx]; if (q) C.lat = (q.ans - 1) * 4; D.step(1 / 60); } D.input.jy = 0;
+      out.won = [C.place, C.order[0] === null, C.order.length, C.first]; return out; });
+    eq(r, { start: [3, true, true], band: [true, true, 4, true], won: [1, true, 4, 5] }, 'kart rivals');
+    await p.waitForSelector('.result h2', { timeout: 8000 });
+    eq(await p.evaluate(() => [/1º lugar/.test(document.querySelector('.result').textContent), document.querySelectorAll('.podium span').length, Object.values(__ilhaDebug.S().album).reduce((a, b) => a + b, 0)]), [true, 4, 4], 'podium and one more sticker');
+    await p.context().close();
+  });
+
+  await test('duel: two players in turns - sums of the child\'s level without a clock (and counted for the report), harder ones for the grown-up, five each, and stickers for a win', async () => {
+    const p = await open(1024, 768);
+    const r = await p.evaluate(async () => { const D = __ilhaDebug, S = D.S(), out = {}, $ = s => document.querySelector(s), t0 = (S.st.contas || { total: 0 }).total; S.album = {};
+      document.querySelector('#b-menu').click(); $('#mn-duel').click(); out.setup = [!!$('#du-st'), document.querySelectorAll('[data-w]').length, document.querySelectorAll('[data-d]').length];
+      $('[data-d="0"]').click(); $('#du-st').click(); let kidQs = 0, bar = 0;
+      for (let i = 0; i < 10; i++) { const kid = D.DU.turn === 0; $('#du-go').click(); const q = D.DU.q; if (kid) { kidQs++; if ($('#du-bar')) bar++; } else if (!$('#du-bar')) bar++;
+        if (!q.opts.includes(q.ans) || new Set(q.opts).size !== q.opts.length) out.bad = q; const turn = D.DU; D.duelAnswer(kid ? q.ans : q.opts.find(v => v !== q.ans)); D.duelAnswer(q.ans); /* a second answer does nothing */
+        await new Promise(ok => { const t = setInterval(() => { if (D.DU !== turn || $('#du-go')) { clearInterval(t); ok(); } }, 50); }); }
+      out.end = [D.DU === null, /venceu/.test($('.result h2').textContent), /5 × 0/.test($('.result').textContent), S.duel.w, document.querySelectorAll('.result .stk').length, kidQs, bar, S.st.contas.total - t0];
+      for (let d = 0; d < 3; d++) for (let i = 0; i < 300; i++) { const q = D.duelAdultQ(d); if (!q.opts.includes(q.ans) || new Set(q.opts).size !== 4 || q.ans < 0 || q.b < 1) out.bad = [d, q]; }
+      $('#du-ok').click(); return out; });
+    eq(r, { setup: [true, 3, 3], end: [true, true, true, 1, 2, 5, 0, 5] }, 'duel');
+    await p.context().close();
+  });
+
+  await test('football shirts: the name of the player goes on the back above the number, and a kit brings shorts, long socks and cuffs', async () => {
+    const p = await open(1024, 768);
+    const r = await p.evaluate(() => { const D = __ilhaDebug, S = D.S(), texts = [], g = new Proxy({}, { get: (t, k) => k === 'measureText' ? () => ({ width: 10 }) : k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : k === 'fillText' ? s => texts.push(s) : () => {}, set: () => true });
+      D.drawKit(g, D.CAT.kit.find(k => k.k === 'bra'), 0, 0, 256, 256, true, 'Lucas'); const back = texts.join(); texts.length = 0; D.drawKit(g, D.CAT.kit.find(k => k.k === 'por'), 0, 0, 256, 256, false); const front = texts.join();
+      S.look.shirt = 'azul'; D.buildPlayer(); const plain = [D.PL.legL.children.length, D.PL.armL.children.length]; S.look.shirt = 'bra'; D.buildPlayer(); const kit = [D.PL.legL.children.length, D.PL.armL.children.length];
+      S.look.shirt = 'azul'; D.buildPlayer(); return { back, front, more: kit[0] > plain[0] && kit[1] > plain[1] }; });
+    eq(r, { back: 'LUCAS,10', front: '7', more: true }, 'kit details');
+    await p.context().close();
   });
 
   await test('no script errors during the whole run', async () => { eq(errors, [], 'errors'); });
