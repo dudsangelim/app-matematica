@@ -617,7 +617,7 @@ function stopSpeech(){sayTok++;if(sayNode){const n=sayNode;sayNode=null;try{n.on
 /* one utterance with the device voice; who = null is the narrator */
 function ttsSay(text,who,tok,end){if(tok!==sayTok)return;if(!window.speechSynthesis||!voKey(text))return end();
   try{const u=new SpeechSynthesisUtterance(text);u.lang='pt-BR';const vc=voiceFor(who);if(vc.voice)u.voice=vc.voice;u.pitch=vc.pitch;u.rate=vc.rate;
-    let fired=false;const e=()=>{if(fired)return;fired=true;if(tok===sayTok)end()};u.onend=e;u.onerror=e;speechSynthesis.speak(u);setTimeout(e,Math.max(4000,text.length*120))}catch(x){end()}}
+    let fired=false;const e=()=>{if(fired)return;fired=true;if(tok===sayTok)end()};u.onend=e;u.onerror=e;speechSynthesis.speak(u);setTimeout(e,Math.max(4000,text.length*160))}catch(x){end()}}
 /* one recorded line; if it is not ready in time (the file still on its way), fail() hands the rest to the device voice */
 function playClip(who,k,tok,end,fail){let wait=setTimeout(()=>{wait=0;if(tok===sayTok)fail()},3000);
   voClip(who,k).then(b=>{if(!wait)return;clearTimeout(wait);wait=0;if(tok!==sayTok)return;
@@ -633,7 +633,7 @@ function speak(text,cb,force,who){if(speakCb){const c=speakCb;speakCb=null;c()}
   /* nothing recorded and no voice on the device: the text is only written, and whoever waits gets the time to read it */
   if(!window.speechSynthesis&&!parts.some(p=>p.k))return fallback();
   let done=false;const fin=()=>{if(done)return;done=true;duck(false);if(speakCb===fin)speakCb=null;if(cb)setTimeout(cb,600)};speakCb=fin;duck(true);
-  setTimeout(fin,Math.max(4000,parts.reduce((s,p)=>s+(p.k?p.d*1000+500:Math.max(2500,p.tts.length*120)),0)+2000));
+  setTimeout(fin,Math.max(4000,parts.reduce((s,p)=>s+(p.k?p.d*1000+500:Math.max(2500,p.tts.length*160)),0)+2000));
   let i=0;const next=()=>{if(tok!==sayTok)return;if(i>=parts.length)return fin();const p=parts[i++];
     if(p.k)playClip(who,p.k,tok,next,()=>{const rest=parts.slice(i-1).map(x=>x.t).join(' ');i=parts.length;ttsSay(rest,who,tok,next)});
     else ttsSay(p.tts,who,tok,next)};
@@ -1250,7 +1250,9 @@ function winMat(){return _win||(_win=shared(new THREE.MeshLambertMaterial({map:t
 function glassMat(){return _glass||(_glass=shared(new THREE.MeshLambertMaterial({color:'#DDF3FF',transparent:true,opacity:.35})))}
 function labelTex(text,fg,bg,w,h,size){return tex(cv(w,h,g=>{if(bg){g.fillStyle=bg;rr(g,4,4,w-8,h-8,h/3);g.fill()}fitText(g,text,w-24,size);g.textAlign='center';g.textBaseline='middle';
   g.lineWidth=8;g.strokeStyle=INK;g.strokeText(text,w/2,h/2+2);g.fillStyle=fg;g.fillText(text,w/2,h/2+2)}))}
-function sprite(t,sx,sy){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t}));s.scale.set(sx,sy,1);return s}
+/* alphaTest keeps the clear part of a picture (around a name, a sign, an emoji) out of the depth buffer: without it the whole rectangle
+   hid the see-through things drawn after it, and a name in front of a portal cut a window through the vortex */
+function sprite(t,sx,sy){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,alphaTest:.1}));s.scale.set(sx,sy,1);return s}
 function L2W(st,A,B){return {x:st.c.x+st.u.x*A+st.v.x*B,z:st.c.z+st.u.z*A+st.v.z*B}}
 function localAB(st,x,z){const dx=x-st.c.x,dz=z-st.c.z;return [dx*st.u.x+dz*st.u.z,dx*st.v.x+dz*st.v.z]}
 
@@ -1613,7 +1615,7 @@ function playAnim(type,cb,ck){if(!PL){if(cb)cb();return}endAnim(true);
   /* the end of a round ('win') shows the celebration the player chose, when there is one and it is unlocked; ck asks for one by name */
   let ce=null;if(type==='win'||type==='cele'){ce=celeOf(ck||S.cele);if(ce&&!ck&&CELES.indexOf(ce)>=S.celes)ce=null;type=ce?'cele':'win'}
   const a={type,ce,t:0,dur:ce?ce.d:ANIM_DUR[type],cb,lock:type==='burn'||type==='win'||type==='cele',fxT:0,attach:[]};ANIM=a;
-  const add=(k,y,s)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:fxT(k),transparent:true}));sp.position.y=y;sp.scale.set(s,s,1);PL.g.add(sp);a.attach.push(sp);return sp};
+  const add=(k,y,s)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:fxT(k),transparent:true,alphaTest:.1}));sp.position.y=y;sp.scale.set(s,s,1);PL.g.add(sp);a.attach.push(sp);return sp};
   if(type==='burn'){charPL(true);add('🔥',3.5,1.5);sfx.burn();for(let i=0;i<14;i++)spawnFx('ember',P.x,P.y+.3,P.z,(Math.random()-.5)*4,3+Math.random()*3,(Math.random()-.5)*4,.8,.5,0,6)}
   else if(type==='sad'){setFace('sad');add('🌧️',3.9,1.5);sfx.sad()}
   else if(type==='cheer'||type==='win'){setFace('wow');for(let i=0;i<(type==='win'?26:12);i++)spawnFx('spark',P.x,P.y+2.6,P.z,(Math.random()-.5)*6,3+Math.random()*4,(Math.random()-.5)*6,1.1,.5,0,7);if(type==='win'){celeCam();sfx.yay()}}
@@ -2167,8 +2169,13 @@ function updatePickups(items,held,dt,max,manual){items.forEach(o=>{if(o.state===
   if(CH.locked||manual)return;for(const o of items){if(o.state==='ground'&&held.length<(max||12)&&Math.hypot(P.x-o.x,P.z-o.z)<1.15&&P.y<2.5){o.state='held';o.sp.scale.set(1,1,1);held.push(o);sfx.pop()}}}
 function dropToGround(o,a){const p=L2W(CH.st,a[0]+Math.random()*(a[1]-a[0]),a[2]+Math.random()*(a[3]-a[2]));o.x=p.x;o.z=p.z;o.state='ground';o.sp.visible=true;o.sp.scale.set(o.s,o.s,1);o.sp.position.set(o.x,1,o.z)}
 function okRound(gain,msg,ms,next){CH.locked=true;const first=CH.tries===0;record(CH.st.id,first,CH.skill);if(first)CH.first++;const g=gain==null?coinFor(first):gain;CH.coins+=g;addCoins(g);sfx.ok();confetti(first?18:8);playAnim('cheer');
-  const cheer=hostCheer(),t=ms||(msg?4200:2600);toast(`<b>${cheer}</b>${coinTxt(g)}${msg?'<br>'+msg:''}`,t);speak(cheer+(msg?' '+plain(msg):''));later(next,t+200)}
-function failRound(msg,ms,next){CH.locked=true;record(CH.st.id,false,CH.skill);sfx.bad();playAnim('sad');const t=ms||5200;toast(msg,t,true);later(next,t+200)}
+  const cheer=hostCheer(),t=ms||(msg?4200:2600);roundEnd(`<b>${cheer}</b>${coinTxt(g)}${msg?'<br>'+msg:''}`,cheer+(msg?' '+plain(msg):''),t,next)}
+function failRound(msg,ms,next){CH.locked=true;record(CH.st.id,false,CH.skill);sfx.bad();playAnim('sad');roundEnd(msg,plain(msg),ms||5200,next)}
+/* the end of a question: the message stays on the screen and the next question waits until the explanation has been said to the end,
+   and at least the usual time; with the voice off only the usual time counts */
+function roundEnd(html,words,t,next){const c=CH;let spoke=!S.voice,timed=false;toast(html,600000);const tk=toastT;
+  const go=()=>{if(!spoke||!timed||CH!==c)return;spoke=timed=false;if(toastT===tk)$('#toast').hidden=true;next()};
+  speak(words,()=>{spoke=true;go()});later(()=>{timed=true;go()},t+200)}
 function hintBad(msg,anim){sfx.bad();playAnim(anim||'sad');toast('💡 '+msg,4800,true)}
 
 /* ---- ACTIVITY ARENA: jump / circle / paint / carry ---- */
@@ -2411,7 +2418,7 @@ function loadShopQ(){clearArena();const st=CH.st,G=beginArena(st),q=CH.gen(stat(
   /* the six crates: three on the low step in front, three on the high one behind */
   q.goods.forEach((gd,k)=>{const r=k<3?0:1,A=r?SHOP.A1:SHOP.A0,y=(r?SHOP.top1:SHOP.top0)+.35,B=(k%3-1)*2.6;
     const box=mesh(BOX(1.5,.7,2.3),'#C98A4B',A,y,B);G.add(box,mesh(BOX(.05,.1,2.3),'#94602E',A-.76,y+.14,B,false),mesh(BOX(.05,.1,2.3),'#94602E',A-.76,y-.14,B,false));
-    const sp=addPic(G,pPile(gd.e),A,y+1.05,B,1.85),tags=[texOf(pTag(gd.p,false)),texOf(pTag(gd.p,true))],tag=new THREE.Sprite(new THREE.SpriteMaterial({map:tags[0]}));
+    const sp=addPic(G,pPile(gd.e),A,y+1.05,B,1.85),tags=[texOf(pTag(gd.p,false)),texOf(pTag(gd.p,true))],tag=new THREE.Sprite(new THREE.SpriteMaterial({map:tags[0],alphaTest:.1}));
     tag.scale.set(1.45,.82,1);tag.position.set(A-.95,y-.02,B);tag.renderOrder=3;G.add(tag);
     const mk=new THREE.Sprite(new THREE.SpriteMaterial({map:markTex(true),depthTest:false}));mk.scale.set(.95,.95,1);mk.position.set(A-.4,y+1.6,B-.75);mk.renderOrder=5;mk.visible=false;G.add(mk);
     const c={k,gd,box,sp,tag,tags,mk,A,y,B,sel:false,bob:0};[box,sp,tag].forEach(o=>{o.userData.crate=k;CH.hit.push(o)});CH.crates.push(c)});
