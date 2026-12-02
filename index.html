@@ -115,6 +115,7 @@ body.still #toast:not(.up){bottom:calc(116px + env(safe-area-inset-bottom,0px))}
 .pk0{background:#E8413A}.pk1{background:#2E8BF0}.pk2{background:#8B4CF0}.pk3{background:#FF8A1F}.pk4{background:#12A5A0}
 .pk:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
 .pk.no{background:#9AA3B2;color:#E9EDF3;text-decoration:line-through;box-shadow:0 3px 0 var(--ink);transform:translateY(3px)}
+.pk.sel{box-shadow:0 6px 0 var(--ink),0 0 0 5px #fff}
 .pk.ok{background:#22B35E;box-shadow:0 6px 0 var(--ink),0 0 0 5px var(--gold)}
 @media(max-height:430px){body.fix .zrow,body.still .hud-br{bottom:calc(14px + env(safe-area-inset-bottom,0px))}body.fix .rot{width:50px;height:50px}body.still #toast:not(.up){bottom:calc(80px + env(safe-area-inset-bottom,0px));font-size:16px;padding:8px 14px}#picks{bottom:calc(10px + env(safe-area-inset-bottom,0px))}.pk{min-width:84px;height:60px;font-size:34px;border-radius:18px}}
 @media(max-width:380px){#picks{gap:10px}.pk{min-width:86px}}
@@ -245,6 +246,35 @@ select{font-size:17px;padding:8px;border:3px solid var(--ink);border-radius:10px
 @media (max-height:520px){#toast{bottom:calc(112px + env(safe-area-inset-bottom,0px));max-width:56%;font-size:16px;padding:8px 14px}#mission{font-size:16px;border-width:3px;box-shadow:0 3px 0 var(--ink)}#mission small{font-size:12px}
   .quiz{padding:10px 12px;gap:7px}.quiz p{font-size:18px;line-height:1.25}.quiz p.small{font-size:15px}.quiz .h2{font-size:21px;margin:0}.quiz .btn.big{font-size:22px;min-width:74px;padding:8px 12px}.quiz .sum{font-size:28px}}
 @media (prefers-reduced-motion:reduce){.cf{display:none}.shake,#b-act,.chip.bump{animation:none}#fade{transition:none}}
+.stks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.stks.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stk{position:relative;box-sizing:border-box;width:104px;min-height:112px;border:4px solid var(--ink);border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:14px 4px 6px;box-shadow:0 4px 0 var(--ink)}
+.stks.grid .stk{width:auto}
+.stk span{font-size:44px;line-height:1.1}
+.stk b{font-size:13px;line-height:1.1;text-align:center}
+.stk i{position:absolute;top:2px;left:7px;font-style:normal;font-weight:700;font-size:15px;color:var(--c)}
+.stk em{position:absolute;top:-9px;right:-7px;background:var(--ink);color:#fff;border-radius:10px;padding:1px 7px;font-size:12px;font-style:normal;font-weight:700}
+.stk.r1{background:linear-gradient(135deg,#F4F6FA,#BFCAD8 50%,#F4F6FA)}
+.stk.r2{background:linear-gradient(135deg,#FFF3B0,#FFC83D 50%,#FFF3B0)}
+.stk.miss{border-style:dashed;background:#EEF1F5;color:#9AA6B2;box-shadow:none}
+.stk.miss i{color:#5B6475;font-size:20px;position:static}
+.stk.miss span{font-size:30px}
+.stk.pop{animation:stkpop .5s both}
+@keyframes stkpop{0%{transform:scale(0) rotate(-20deg);opacity:0}70%{transform:scale(1.15) rotate(4deg);opacity:1}100%{transform:none;opacity:1}}
+.chest{font-size:24px;padding:14px 26px;animation:bump 1.2s infinite}
+.podium{display:flex;gap:8px;justify-content:center;align-items:flex-end}
+.podium span{border:3px solid var(--ink);border-radius:10px 10px 0 0;background:#fff;padding:4px 10px;font-weight:700;font-size:15px;text-align:center}
+.podium .me{background:var(--gold)}
+.dusc{display:flex;gap:10px;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+.dusc span{border:3px solid var(--ink);border-radius:12px;padding:4px 12px;color:#fff}
+.dusc .k{background:#2E8BF0}.dusc .a{background:#E8413A}.dusc i{font-style:normal}
+.dubar{width:100%;max-width:360px;box-sizing:border-box;height:16px;border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
+.dubar i{display:block;height:100%;width:100%;background:#E8413A}
+.duel .btn.ok{background:#22B35E;color:#fff}.duel .btn.no{background:#9AA3B2;color:#fff;text-decoration:line-through}
+.duel.k{box-shadow:inset 0 10px 0 #2E8BF0}.duel.a{box-shadow:inset 0 10px 0 #E8413A}
+#pow{position:fixed;z-index:6;left:50%;top:54%;transform:translateX(-50%);width:min(72vw,380px);height:26px;border:4px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);background:linear-gradient(90deg,#E8413A 0 22%,#FFC83D 22% 37%,#22B35E 37% 63%,#FFC83D 63% 78%,#E8413A 78%)}
+#pow b{position:absolute;top:-9px;left:calc(var(--m,.5)*100% - 7px);width:14px;height:36px;box-sizing:border-box;background:#fff;border:3px solid var(--ink);border-radius:7px}
+@media (prefers-reduced-motion:reduce){.stk.pop,.chest{animation:none}}
 </style>
 </head>
 <body>
@@ -259,6 +289,7 @@ select{font-size:17px;padding:8px;border:3px solid var(--ink);border-radius:10px
   <div class="chip" id="h-s"><span>⭐</span><b id="h-stars">0</b></div>
   <div class="chip" id="h-t"><span>🏆</span><b id="h-troph">0</b></div>
   <button class="chip" id="b-mis" aria-label="Missão"><span>🎯</span><b id="h-mis">0/3</b></button>
+  <button class="chip" id="b-alb" aria-label="Álbum de figurinhas"><span>📒</span><b id="h-alb">0/48</b></button>
   <span class="sp"></span>
   <button class="hbtn" id="b-music" aria-label="Música">🎸</button>
   <button class="hbtn" id="b-voice" aria-label="Voz que lê as perguntas">🗣️</button>
@@ -269,6 +300,7 @@ select{font-size:17px;padding:8px;border:3px solid var(--ink);border-radius:10px
 <div id="where">Cidade dos Números</div>
 <div id="picks" hidden></div>
 <div id="board" hidden></div>
+<div id="pow" hidden><b></b></div>
 <div class="zrow">
   <button class="rot zm" id="b-zo" aria-label="Afastar a câmera">−</button>
   <button class="rot zm" id="b-zi" aria-label="Aproximar a câmera">+</button>
@@ -321,9 +353,9 @@ const CELES=[{k:'siu',n:'Siuuu!',who:'Cristiano Ronaldo',e:'🚀',d:3.2,f:'wow'}
   {k:'abertos',n:'Braços abertos',who:'Bellingham',e:'🙆',d:3,f:'happy'},{k:'arvore',n:'Pose da árvore',who:'Salah',e:'🌳',d:3.2,f:'zen'},{k:'frio',n:'Que frio!',who:'Cole Palmer',e:'🥶',d:3,f:'cool'},
   {k:'mascara',n:'Máscara',who:'Gyökeres',e:'🎭',d:3,f:'cool'}];
 const celeOf=k=>CELES.find(c=>c.k===k)||null;
-const DEF={name:'',coins:0,stars:0,sound:true,music:true,voice:true,caps:false,breakMin:0,tut:false,look:{skin:'s2',hair:'castanho',shirt:'azul',pants:'jeans',hat:'nenhum',pet:'nenhum'},lite:false,misMin:false,edit:true,musStyle:'rock',celes:-1,cele:'',misOn:true,restOn:true,mis:{n:0,list:[]},rest:{},errs:[],days:{},owned:[],st:{},trophies:{},champ:false,sk:{},wk:{}};
+const DEF={name:'',coins:0,stars:0,sound:true,music:true,voice:true,caps:false,breakMin:0,tut:false,look:{skin:'s2',hair:'castanho',shirt:'azul',pants:'jeans',hat:'nenhum',pet:'nenhum'},lite:false,misMin:false,edit:true,musStyle:'rock',celes:-1,cele:'',misOn:true,restOn:false,mis:{n:0,list:[]},rest:{},album:{},swaps:0,cup:{stage:0,titles:0},duel:{w:0,l:0,d:0},news:false,errs:[],days:{},owned:[],st:{},trophies:{},champ:false,sk:{},wk:{}};
 const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
-function normalize(raw){const s=Object.assign(JSON.parse(JSON.stringify(DEF)),isObj(raw)?raw:{}),oldTiers=isObj(raw)&&!(raw.v>=2),oldModes=isObj(raw)&&!(raw.v>=3);s.v=3;s.look=Object.assign({},DEF.look,isObj(s.look)?s.look:{});
+function normalize(raw){const s=Object.assign(JSON.parse(JSON.stringify(DEF)),isObj(raw)?raw:{}),oldTiers=isObj(raw)&&!(raw.v>=2),oldModes=isObj(raw)&&!(raw.v>=3),oldRest=isObj(raw)&&!(raw.v>=4);s.v=4;s.look=Object.assign({},DEF.look,isObj(s.look)?s.look:{});
   ['st','trophies','sk','wk'].forEach(k=>{if(!isObj(s[k]))s[k]={}});if(!Array.isArray(s.owned))s.owned=[];s.name=String(s.name||'').slice(0,14);s.coins=Math.max(0,Math.round(+s.coins)||0);s.stars=Math.max(0,Math.round(+s.stars)||0);s.breakMin=[0,15,20,30,45].includes(+s.breakMin)?+s.breakMin:0;
   const num=(o,ks)=>ks.forEach(k=>o[k]=Math.max(0,+o[k]||0));
   Object.keys(s.st).forEach(k=>{const t=s.st[k];if(!isObj(t))return delete s.st[k];num(t,['rounds','first','total','stars']);t.level=Math.min(3,Math.max(1,Math.round(+t.level)||1))});
@@ -334,7 +366,11 @@ function normalize(raw){const s=Object.assign(JSON.parse(JSON.stringify(DEF)),is
   s.celes=s.celes>=0?Math.min(CELES.length,Math.round(+s.celes)||0):Math.min(CELES.length,Object.values(s.trophies).filter(v=>v>0).length+(s.champ?1:0));
   if(CELES.findIndex(c=>c.k===s.cele)<0||CELES.findIndex(c=>c.k===s.cele)>=s.celes)s.cele='';
   /* mission, rest, the last mistakes and the day log (which stations exist is checked when the mission is read: they are not known yet here) */
-  s.misOn=s.misOn!==false;s.restOn=s.restOn!==false;if(!isObj(s.mis))s.mis={};s.mis.n=Math.max(0,Math.round(+s.mis.n)||0);
+  /* version 4: the rest after gold is off unless the parents turn it on (a save from before starts with it off, and is told the news once) */
+  s.misOn=s.misOn!==false;s.restOn=s.restOn===true&&!oldRest;if(oldRest){s.rest={};s.news=!!s.name&&!!s.tut}else s.news=s.news===true;
+  if(!isObj(s.album))s.album={};Object.keys(s.album).forEach(k=>{const n=Math.round(+s.album[k])||0;if(!/^\d+$/.test(k)||+k<1||+k>48||n<1)delete s.album[k];else s.album[k]=Math.min(99,n)});s.swaps=Math.max(0,Math.round(+s.swaps)||0);
+  if(!isObj(s.cup))s.cup={};s.cup={stage:Math.min(3,Math.max(0,Math.round(+s.cup.stage)||0)),titles:Math.max(0,Math.round(+s.cup.titles)||0)};
+  if(!isObj(s.duel))s.duel={};s.duel={w:Math.max(0,Math.round(+s.duel.w)||0),l:Math.max(0,Math.round(+s.duel.l)||0),d:Math.max(0,Math.round(+s.duel.d)||0)};if(!isObj(s.mis))s.mis={};s.mis.n=Math.max(0,Math.round(+s.mis.n)||0);
   s.mis.list=(Array.isArray(s.mis.list)?s.mis.list:[]).filter(isObj).slice(0,3).map(i=>({id:String(i.id||''),mi:Number.isInteger(i.mi)?i.mi:-1,done:!!i.done}));
   /* before the portals were sorted out, the sums portal listed obby, balloons, kart, bus, number line, goal: a mission of the balloons becomes one of the obby */
   if(oldModes)s.mis.list.forEach(i=>{if(i.id==='contas'&&i.mi>=0){const m=[0,0,1,2,3,4][i.mi];i.mi=m===undefined?-1:m}});
@@ -580,7 +616,7 @@ function toast(msg,ms,say){const t=$('#toast');t.innerHTML=msg;t.classList.toggl
 /* Medal tiers kept per station: 1 bronze, 2 silver, 3 gold medal, 4 gold cup (gold medal earned at level 3). */
 const MEDAL=['','🥉','🥈','🥇','🏆'];
 const trophyCount=()=>Object.values(S.trophies).filter(v=>v===4).length+(S.champ?1:0);
-function hud(){$('#h-name').textContent=S.name||'Jogador';$('#h-coins').textContent=S.coins;$('#h-stars').textContent=S.stars;$('#h-troph').textContent=trophyCount();$('#b-mis').hidden=!S.misOn;if(S.misOn)$('#h-mis').textContent=mission().filter(i=>i.done).length+'/3';$('#b-sound').classList.toggle('off',!S.sound);$('#b-music').classList.toggle('off',!S.music);$('#b-music').textContent=S.musStyle==='calma'?'🎹':'🎸';$('#b-voice').classList.toggle('off',!S.voice);layoutTop()}
+function hud(){$('#h-name').textContent=S.name||'Jogador';$('#h-coins').textContent=S.coins;$('#h-stars').textContent=S.stars;$('#h-troph').textContent=trophyCount();$('#b-mis').hidden=!S.misOn;if(S.misOn)$('#h-mis').textContent=mission().filter(i=>i.done).length+'/3';$('#h-alb').textContent=albHave()+'/'+ALB_N;$('#b-sound').classList.toggle('off',!S.sound);$('#b-music').classList.toggle('off',!S.music);$('#b-music').textContent=S.musStyle==='calma'?'🎹':'🎸';$('#b-voice').classList.toggle('off',!S.voice);layoutTop()}
 /* the mission panel sits right under the top bar, however many rows the bar wraps into */
 function layoutTop(){const h=$('.hud-top');if(h)document.documentElement.style.setProperty('--hudh',h.offsetHeight+'px')}
 function bump(id){const el=$(id);el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
@@ -663,14 +699,25 @@ function hairURL(h){if(hairPic[h.k])return hairPic[h.k];const c=document.createE
   boxes.filter(b=>b[5]+b[2]/2>.42).forEach(box);return hairPic[h.k]=c.toDataURL()}
 const slotOf=tab=>tab==='kit'?'shirt':tab;
 /* paints a shirt pattern into the rectangle x,y,w,h; back = with the number instead of the collar */
-function drawKit(g,kt,x,y,w,h,back){const c=kt.c;g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.fillStyle=c[0];g.fillRect(x,y,w,h);
+function drawKit(g,kt,x,y,w,h,back,name){const c=kt.c;g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.fillStyle=c[0];g.fillRect(x,y,w,h);
   if(kt.pat==='v'){const n=6,sw=w/n;for(let i=0;i<n;i++){g.fillStyle=c[i%c.length];g.fillRect(x+i*sw,y,sw+.6,h)}}
   else if(kt.pat==='h'){const n=6,sh=h/n;for(let i=0;i<n;i++){g.fillStyle=c[i%c.length];g.fillRect(x,y+i*sh,w,sh+.6)}}
   else if(kt.pat==='d'){g.fillStyle=c[1];g.beginPath();g.moveTo(x,y);g.lineTo(x+w*.3,y);g.lineTo(x+w,y+h*.7);g.lineTo(x+w,y+h);g.lineTo(x+w*.7,y+h);g.lineTo(x,y+h*.3);g.closePath();g.fill()}
   else if(kt.pat==='b'){g.fillStyle=c[1];g.fillRect(x,y+h*.3,w,h*.13);g.fillStyle=c[2];g.fillRect(x,y+h*.5,w,h*.13)}
   else if(kt.pat==='x'){const n=4,q=w/n,r=h/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){g.fillStyle=c[(i+j)%2];g.fillRect(x+i*q,y+j*r,q+.6,r+.6)}}
-  if(back){g.font=`700 ${Math.round(h*.5)}px Fredoka, 'Arial Rounded MT Bold', sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineWidth=Math.max(2,h*.07);g.strokeStyle=kt.num==='#FFFFFF'||kt.num==='#C8C8C8'||kt.num==='#FFD700'||kt.num==='#FFC400'||kt.num==='#EDBB00'?'#111111':'#FFFFFF';g.strokeText(kt.no||'10',x+w/2,y+h*.54);g.fillStyle=kt.num||'#111111';g.fillText(kt.no||'10',x+w/2,y+h*.54)}
-  else if(kt.trim){g.fillStyle=kt.trim;g.beginPath();g.moveTo(x+w*.3,y);g.lineTo(x+w*.7,y);g.lineTo(x+w*.5,y+h*.16);g.closePath();g.fill()}
+  /* the cloth: darker towards the seams, a fine weave, and side panels and a hem in the trim colour */
+  const tr=kt.trim||c[1]||kt.num||'#FFFFFF',lightNum=['#FFFFFF','#C8C8C8','#FFD700','#FFC400','#EDBB00'].includes(kt.num),edge=lightNum?'#111111':'#FFFFFF',FT="px Fredoka, 'Arial Rounded MT Bold', sans-serif";
+  const sd=g.createLinearGradient(x,0,x+w,0);sd.addColorStop(0,'rgba(0,0,0,.22)');sd.addColorStop(.16,'rgba(0,0,0,0)');sd.addColorStop(.84,'rgba(0,0,0,0)');sd.addColorStop(1,'rgba(0,0,0,.22)');g.fillStyle=sd;g.fillRect(x,y,w,h);
+  g.strokeStyle='rgba(255,255,255,.08)';g.lineWidth=Math.max(.6,w/160);for(let i=-h;i<w;i+=w/14){g.beginPath();g.moveTo(x+i,y);g.lineTo(x+i+h,y+h);g.stroke()}
+  g.fillStyle=tr;if(kt.pat==='s'){g.fillRect(x,y+h*.22,w*.05,h*.78);g.fillRect(x+w*.95,y+h*.22,w*.05,h*.78)}g.fillRect(x,y+h*.95,w,h*.05);
+  g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+  if(back){g.fillStyle=tr;g.fillRect(x+w*.3,y,w*.4,h*.045);
+    if(name){const nm=String(name).toUpperCase();let fs=h*.15;do{g.font=`700 ${fs}${FT}`;fs-=1}while(g.measureText(nm).width>w*.8&&fs>6);g.lineWidth=Math.max(1.5,h*.035);g.strokeStyle=edge;g.strokeText(nm,x+w/2,y+h*.17);g.fillStyle=kt.num||'#111111';g.fillText(nm,x+w/2,y+h*.17)}
+    g.font=`700 ${Math.round(h*.5)}${FT}`;g.lineWidth=Math.max(2,h*.07);g.strokeStyle=edge;g.strokeText(kt.no||'10',x+w/2,y+h*(name?.6:.54));g.fillStyle=kt.num||'#111111';g.fillText(kt.no||'10',x+w/2,y+h*(name?.6:.54))}
+  else{/* front: a V collar with its shadow, and the small number on the chest */
+    g.fillStyle=tr;g.beginPath();g.moveTo(x+w*.26,y);g.lineTo(x+w*.74,y);g.lineTo(x+w*.5,y+h*.2);g.closePath();g.fill();
+    g.fillStyle='rgba(0,0,0,.38)';g.beginPath();g.moveTo(x+w*.34,y);g.lineTo(x+w*.66,y);g.lineTo(x+w*.5,y+h*.125);g.closePath();g.fill();
+    g.font=`700 ${Math.round(h*.17)}${FT}`;g.lineWidth=Math.max(1.2,h*.03);g.strokeStyle=edge;g.strokeText(kt.no||'10',x+w*.74,y+h*.31);g.fillStyle=kt.num||'#111111';g.fillText(kt.no||'10',x+w*.74,y+h*.31)}
   g.restore()}
 /* little shirt picture for the shop */
 const kitPic={};
@@ -1062,9 +1109,26 @@ const MC={};
 const shared=m=>{m.userData.shared=true;return m};
 const mat=c=>MC[c]||(MC[c]=shared(new THREE.MeshLambertMaterial({color:c})));
 /* frees the GPU memory of a removed object; cached materials and textures are kept */
-function disposeTree(o){o.traverse(c=>{if(c.isSprite){c.material.dispose();return}if(c.geometry)c.geometry.dispose();(Array.isArray(c.material)?c.material:[c.material]).forEach(m=>{if(m&&!m.userData.shared)m.dispose()})})}
+function disposeTree(o){o.traverse(c=>{if(c.isSprite){c.material.dispose();return}if(c.geometry&&!c.geometry.userData.shared)c.geometry.dispose();(Array.isArray(c.material)?c.material:[c.material]).forEach(m=>{if(m&&!m.userData.shared)m.dispose()})})}
 function drop(o){if(!o)return;if(o.parent)o.parent.remove(o);disposeTree(o)}
 const BOX=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
+/* Rounded boxes: a box whose edges and corners are bevelled, with smooth normals there. The faces stay flat, so the
+   blocky look is kept, only softer. seg 4 gives one bevel step, seg 6 two (rounder). Each size is built once and shared
+   (disposeTree leaves shared geometries alone), so a crowd of characters costs no extra memory. */
+const RBC={};
+function RBOX(w,h,d,r,seg){seg=seg||4;r=Math.min(r==null?.08:r,w/2,h/2,d/2);const key=w+','+h+','+d+','+r+','+seg;if(RBC[key])return RBC[key];
+  const g=new THREE.BoxGeometry(w,h,d,seg,seg,seg),P=g.attributes.position.array,N=g.attributes.normal.array,U=g.attributes.uv.array,hs=[w/2,h/2,d/2],m=seg/2,per=(seg+1)*(seg+1);
+  const stop=(t,H)=>{const j=Math.round(t*m);return j<1?0:H-r+r*Math.tan((j-1)/(m-1)*Math.PI/4)};
+  for(let i=0;i<P.length/3;i++){const f=Math.floor(i/per),ua=[2,2,0,0,0,0][f],va=[1,1,2,2,1,1][f];let L=0;const df=[0,0,0],inn=[0,0,0];
+    [0,1].forEach(c=>{const a=c?va:ua,o=U[i*2+c]-.5;U[i*2+c]=.5+Math.sign(o)*stop(Math.abs(o)*2,hs[a])/(2*hs[a])});
+    for(let a=0;a<3;a++){const H=hs[a],x0=P[i*3+a],x=Math.sign(x0)*stop(Math.abs(x0)/H,H);inn[a]=Math.max(-(H-r),Math.min(H-r,x));df[a]=x-inn[a];L+=df[a]*df[a]}
+    L=Math.sqrt(L)||1;for(let a=0;a<3;a++){N[i*3+a]=df[a]/L;P[i*3+a]=inn[a]+df[a]/L*r}}
+  g.userData.shared=true;return RBC[key]=g}
+/* several geometries baked into one (one draw call): each part is [geometry, x, y, z, rotX, rotY, rotZ] */
+function mergeGeo(parts){const P=[],N=[],U=[],mt=new THREE.Matrix4(),e=new THREE.Euler();
+  parts.forEach(([g,x,y,z,rx,ry,rz])=>{const t=g.toNonIndexed();mt.makeRotationFromEuler(e.set(rx||0,ry||0,rz||0)).setPosition(x||0,y||0,z||0);t.applyMatrix4(mt);
+    const a=t.attributes;for(const v of a.position.array)P.push(v);for(const v of a.normal.array)N.push(v);for(const v of a.uv.array)U.push(v);t.dispose()});
+  const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(P,3));o.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));o.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));o.userData.shared=true;return o}
 function mesh(geo,m,x,y,z,sh){const o=new THREE.Mesh(geo,typeof m==='string'?mat(m):m);o.position.set(x||0,y||0,z||0);if(sh!==false){o.castShadow=true;o.receiveShadow=true}return o}
 function cv(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);return c}
 function tex(c){const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t}
@@ -1118,11 +1182,12 @@ function addGround(x,z,r,top,side,R2,lip){const g=new THREE.Mesh(new THREE.Cylin
 
 /* ================= CHARACTERS ================= */
 const faceCache={};
-function faceTex(skin,mood){mood=mood||'happy';const key=skin+mood;return faceCache[key]||(faceCache[key]=tex(cv(128,128,g=>{g.fillStyle=skin;g.fillRect(0,0,128,128);g.fillStyle=INK;g.strokeStyle=INK;g.lineCap='round';g.lineWidth=8;
+function faceTex(skin,mood){mood=mood||'happy';const key=skin+mood;return faceCache[key]||(faceCache[key]=tex(cv(256,256,g=>{g.scale(2,2);g.fillStyle=skin;g.fillRect(0,0,128,128);if(mood!=='burn'){g.fillStyle='rgba(255,105,120,.3)';[26,102].forEach(x=>{g.beginPath();g.ellipse(x,80,12,8,0,0,7);g.fill()})}g.fillStyle=INK;g.strokeStyle=INK;g.lineCap='round';g.lineWidth=8;
   if(mood==='burn'){g.strokeStyle='#FFFFFF';[[42,52],[86,52]].forEach(([x,y])=>{g.beginPath();g.moveTo(x-10,y-10);g.lineTo(x+10,y+10);g.moveTo(x+10,y-10);g.lineTo(x-10,y+10);g.stroke()});g.fillStyle='#FFFFFF';g.beginPath();g.ellipse(64,92,12,15,0,0,7);g.fill();return}
   if(mood==='dizzy'){g.lineWidth=6;[[42,54],[86,54]].forEach(([x,y])=>{g.beginPath();for(let a=0;a<12;a+=.3){const r=a*1.2;g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}g.stroke()});g.lineWidth=7;g.beginPath();g.moveTo(44,96);for(let x=44;x<=84;x+=8)g.lineTo(x,x%16?92:100);g.stroke();return}
   if(mood==='zen'){[42,86].forEach(x=>{g.beginPath();g.arc(x,54,11,.1*Math.PI,.9*Math.PI);g.stroke()});g.beginPath();g.arc(64,82,15,.2*Math.PI,.8*Math.PI);g.stroke();return}
-  rr(g,34,42,17,26,6);g.fill();rr(g,77,42,17,26,6);g.fill();
+  rr(g,33,41,18,27,7);g.fill();rr(g,77,41,18,27,7);g.fill();g.fillStyle='#FFFFFF';[[39,49],[83,49]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,4.2,0,7);g.fill();g.beginPath();g.arc(x+6,y+11,2,0,7);g.fill()});g.fillStyle=INK;
+  if(mood==='happy'||mood==='wow'||mood==='tongue'){g.lineWidth=5;g.beginPath();g.moveTo(31,31);g.quadraticCurveTo(42,25,53,31);g.moveTo(75,31);g.quadraticCurveTo(86,25,97,31);g.stroke();g.lineWidth=8}
   if(mood==='cool'){g.beginPath();g.moveTo(26,32);g.lineTo(54,38);g.moveTo(102,32);g.lineTo(74,38);g.stroke();g.beginPath();g.moveTo(46,90);g.quadraticCurveTo(70,98,86,84);g.stroke();return}
   if(mood==='tongue'){g.fillStyle='#7A2020';g.beginPath();g.arc(64,74,24,0,Math.PI);g.closePath();g.fill();g.stroke();g.fillStyle='#FF6FA0';rr(g,53,84,22,26,10);g.fill();g.stroke();return}
   if(mood==='sad'){g.beginPath();g.moveTo(28,34);g.lineTo(52,28);g.moveTo(100,34);g.lineTo(76,28);g.stroke();g.beginPath();g.arc(64,108,22,1.15*Math.PI,1.85*Math.PI);g.stroke();g.fillStyle='#5CC8FF';g.beginPath();g.ellipse(46,80,5,8,0,0,7);g.fill()}
@@ -1138,40 +1203,50 @@ function makeHat(k){const g=new THREE.Group();
     g.add(mesh(new THREE.SphereGeometry(.09,8,6),'#E8413A',0,.14,.47))}
   return g}
 const kitMatCache={};
-function kitMats(kt){if(kitMatCache[kt.k])return kitMatCache[kt.k];const side=mat(kt.c[0]),face=b=>shared(new THREE.MeshLambertMaterial({map:tex(cv(128,128,g=>drawKit(g,kt,0,0,128,128,b)))}));
-  return kitMatCache[kt.k]=[side,side,side,side,face(false),face(true)]}
+function kitMats(kt,name){const key=kt.k+'|'+(name||'');if(kitMatCache[key])return kitMatCache[key];const side=mat(kt.c[0]),face=b=>shared(new THREE.MeshLambertMaterial({map:tex(cv(256,256,g=>drawKit(g,kt,0,0,256,256,b,name)))}));
+  return kitMatCache[key]=[side,side,side,side,face(false),face(true)]}
+/* one hand: palm, four fingers of different lengths and a thumb, baked into a single geometry together with the forearm */
+let _armGeo;
+function armGeo(){if(_armGeo)return _armGeo;const parts=[[RBOX(.42,.62,.42,.1),0,-.55,0],[RBOX(.24,.2,.42,.07),0,-.9,0],[RBOX(.13,.22,.12,.05),0,-.92,.25,-.55]];
+  [.15,.21,.23,.19].forEach((L,i)=>parts.push([RBOX(.18,L,.074,.035),0,-.98-L/2,-.165+i*.11,(i-1.5)*.07]));return _armGeo=mergeGeo(parts)}
+let _shoeGeo;
+function shoeGeo(){return _shoeGeo||(_shoeGeo=mergeGeo([[RBOX(.58,.1,.78,.04),0,-.95,.09],[RBOX(.52,.13,.2,.06),0,-.86,.37]]))}
 function makeChar(lk){
-  const g=new THREE.Group(),sk=mat(lk.skin),sh=mat(lk.shirt),pa=mat(lk.pants);
+  const g=new THREE.Group(),sk=mat(lk.skin),sh=mat(lk.shirt),pa=mat(lk.pants),soft=o=>{o.castShadow=false;return o};
   const legL=new THREE.Group(),legR=new THREE.Group();legL.position.set(-.28,1,0);legR.position.set(.28,1,0);
-  [legL,legR].forEach(l=>l.add(mesh(BOX(.52,1,.52),pa,0,-.5,0),mesh(BOX(.56,.22,.64),'#2A2F3A',0,-.89,.05)));
+  const kt=lk.kit,ktTrim=kt&&(kt.trim||kt.c[1]||kt.num||'#FFFFFF');
+  [legL,legR].forEach((l,i)=>{if(kt)l.add(mesh(RBOX(.56,.5,.56,.1),pa,0,-.25,0),soft(mesh(RBOX(.04,.42,.22,.02),mat(ktTrim),(i?1:-1)*.275,-.25,0)),mesh(RBOX(.42,.2,.42,.08),sk,0,-.52,0),mesh(RBOX(.48,.3,.48,.09),mat(kt.c[0]),0,-.68,0),soft(mesh(RBOX(.5,.08,.5,.03),mat(ktTrim),0,-.56,0)));else l.add(mesh(RBOX(.52,.84,.52,.09),pa,0,-.42,0));
+    l.add(mesh(RBOX(.55,.2,.7,.09),'#2A2F3A',0,-.82,.06),soft(mesh(shoeGeo(),'#F4F6FA')))});
   const armL=new THREE.Group(),armR=new THREE.Group();armL.position.set(-.8,1.95,0);armR.position.set(.8,1.95,0);
-  [armL,armR].forEach(a=>{a.add(mesh(BOX(.46,1,.46),sk,0,-.5,0));a.add(mesh(BOX(.5,.42,.5),sh,0,-.2,0))});
+  [armL,armR].forEach(a=>{a.add(mesh(armGeo(),sk),mesh(RBOX(.52,.46,.52,.11),sh,0,-.2,0));if(kt)a.add(soft(mesh(RBOX(.55,.1,.55,.04),mat(ktTrim),0,-.39,0)))});
   const head=new THREE.Group();head.position.y=2;const faceMat=new THREE.MeshLambertMaterial({map:faceTex(lk.skin)});
-  const skull=mesh(BOX(.82,.82,.82),[sk,sk,sk,sk,faceMat,sk],0,.42,0);skull.userData.head=true;head.add(skull);
+  const skull=mesh(RBOX(.82,.82,.82,.17,6),[sk,sk,sk,sk,faceMat,sk],0,.42,0);skull.userData.head=true;head.add(skull);
+  [-1,1].forEach(sd=>skull.add(soft(mesh(RBOX(.12,.24,.2,.05),sk,sd*.43,-.06,-.02))));
   /* hair: the boxes of its style; the ones that sit on top of the head are left out when a hat covers them */
   const H=lk.hairSt||{sh:'curto',cs:[lk.hair||'#5A3A22']},bare=!lk.hat||lk.hat==='nenhum'||lk.hat==='coroa';
-  let top=.83;HAIR_SHAPES[H.sh]().forEach(b=>{if(bare||!b[7]){head.add(mesh(BOX(b[0],b[1],b[2]),mat(H.cs[b[6]%H.cs.length]),b[3],b[4],b[5]));top=Math.max(top,b[4]+b[1]/2)}});
+  let top=.83;HAIR_SHAPES[H.sh]().forEach(b=>{if(bare||!b[7]){head.add(mesh(RBOX(b[0],b[1],b[2],Math.min(.07,Math.min(b[0],b[1],b[2])*.3)),mat(H.cs[b[6]%H.cs.length]),b[3],b[4],b[5]));top=Math.max(top,b[4]+b[1]/2)}});
   const hat=makeHat(lk.hat);hat.position.y=bare&&lk.hat==='coroa'?.93:.83;head.add(hat);
-  g.add(legL,legR,mesh(BOX(1.1,1,.56),lk.kit?kitMats(lk.kit):sh,0,1.5,0),mesh(BOX(1.12,.14,.58),pa,0,1.05,0),armL,armR,head);
+  const neck=soft(mesh(new THREE.CylinderGeometry(.2,.22,.2,12),sk,0,2,0)),collar=soft(mesh(RBOX(.62,.1,.5,.05),mat(kt?ktTrim:shade(lk.shirt,.8)),0,1.99,0)),buckle=soft(mesh(RBOX(.2,.12,.06,.02),'#FFC83D',0,1.05,.29));
+  g.add(legL,legR,mesh(RBOX(1.1,1,.56,.12),lk.kit?kitMats(lk.kit,lk.name):sh,0,1.5,0),mesh(RBOX(1.12,.14,.58,.05),pa,0,1.05,0),armL,armR,head,neck,collar,buckle);
   top=Math.max(top,hat.position.y+(({bone:.35,capacete:.4,mago:1.4,coroa:.5})[lk.hat]||0));
   return {g,legL,legR,armL,armR,head,phase:0,faceMat,skin:lk.skin,top:2+top}}
 function randomLook(i){return {skin:pick(['#FFD9B3','#E9B07F','#C98E5F','#8D5A3B']),shirt:pick(['#E8413A','#2E8BF0','#2DB34A','#FF8A1F','#8B4CF0','#FF5FA2']),pants:pick(['#1F4FA0','#5B6475','#20242E','#7A4B2A']),hat:pick(['nenhum','nenhum','bone']),hair:pick(['#5A3A22','#1E1A1A','#E8C15A','#C1502A'])}}
 function makePet(k){if(!k||k==='nenhum')return null;
-  const g=new THREE.Group(),C={cachorro:'#A0703C',gato:'#F59E42',pintinho:'#FFD93B',dragao:'#3FB54A'}[k],dark={cachorro:'#6B4422',gato:'#C46E1A',pintinho:'#F2A900',dragao:'#2A8A3A'}[k],s=k==='pintinho'?.75:1;
-  g.add(mesh(BOX(.6*s,.45*s,.8*s),C,0,.4*s,0),mesh(BOX(.5*s,.45*s,.45*s),C,0,.78*s,.42*s));
-  [-.12,.12].forEach(x=>g.add(mesh(BOX(.08,.1,.04),INK,x*s,.82*s,.65*s,false)));
-  if(k!=='pintinho')[[-.2,.25],[.2,.25],[-.2,-.25],[.2,-.25]].forEach(([x,z])=>g.add(mesh(BOX(.15,.25,.15),dark,x,.12,z)));
-  else{g.add(mesh(BOX(.16,.1,.14),'#FF8A1F',0,.72*s,.7*s));[-.12,.12].forEach(x=>g.add(mesh(BOX(.08,.18,.08),'#FF8A1F',x,.08,0)))}
-  if(k==='cachorro'){[-.3,.3].forEach(x=>g.add(mesh(BOX(.1,.3,.2),dark,x,.75,.4)));g.add(mesh(BOX(.1,.1,.35),dark,0,.62,-.5))}
-  if(k==='gato'){[-.15,.15].forEach(x=>g.add(mesh(new THREE.ConeGeometry(.09,.2,4),dark,x,1.08,.42)));const t=mesh(BOX(.08,.5,.08),dark,0,.7,-.42);t.rotation.x=-.4;g.add(t)}
+  const PB=(w,h,d)=>RBOX(w,h,d,Math.min(w,h,d)*.3),g=new THREE.Group(),C={cachorro:'#A0703C',gato:'#F59E42',pintinho:'#FFD93B',dragao:'#3FB54A'}[k],dark={cachorro:'#6B4422',gato:'#C46E1A',pintinho:'#F2A900',dragao:'#2A8A3A'}[k],s=k==='pintinho'?.75:1;
+  g.add(mesh(PB(.6*s,.45*s,.8*s),C,0,.4*s,0),mesh(PB(.5*s,.45*s,.45*s),C,0,.78*s,.42*s));
+  [-.12,.12].forEach(x=>g.add(mesh(PB(.08,.1,.04),INK,x*s,.82*s,.65*s,false)));
+  if(k!=='pintinho')[[-.2,.25],[.2,.25],[-.2,-.25],[.2,-.25]].forEach(([x,z])=>g.add(mesh(PB(.15,.25,.15),dark,x,.12,z)));
+  else{g.add(mesh(PB(.16,.1,.14),'#FF8A1F',0,.72*s,.7*s));[-.12,.12].forEach(x=>g.add(mesh(PB(.08,.18,.08),'#FF8A1F',x,.08,0)))}
+  if(k==='cachorro'){[-.3,.3].forEach(x=>g.add(mesh(PB(.1,.3,.2),dark,x,.75,.4)));g.add(mesh(PB(.1,.1,.35),dark,0,.62,-.5))}
+  if(k==='gato'){[-.15,.15].forEach(x=>g.add(mesh(new THREE.ConeGeometry(.09,.2,4),dark,x,1.08,.42)));const t=mesh(PB(.08,.5,.08),dark,0,.7,-.42);t.rotation.x=-.4;g.add(t)}
   const wings=[];
-  if(k==='dragao'){[-1,1].forEach(sd=>{const w=new THREE.Group();w.position.set(.3*sd,.6,0);w.add(mesh(BOX(.7,.05,.5),'#8BE07A',.35*sd,0,0));g.add(w);wings.push(w)});
-    [-.13,.13].forEach(x=>g.add(mesh(new THREE.ConeGeometry(.06,.22,6),'#FFF1C1',x,1.08,.38)));g.add(mesh(BOX(.12,.12,.6),dark,0,.45,-.65))}
+  if(k==='dragao'){[-1,1].forEach(sd=>{const w=new THREE.Group();w.position.set(.3*sd,.6,0);w.add(mesh(PB(.7,.05,.5),'#8BE07A',.35*sd,0,0));g.add(w);wings.push(w)});
+    [-.13,.13].forEach(x=>g.add(mesh(new THREE.ConeGeometry(.06,.22,6),'#FFF1C1',x,1.08,.38)));g.add(mesh(PB(.12,.12,.6),dark,0,.45,-.65))}
   g.userData={wings,fly:k==='dragao'};return g}
 const bangTex=tex(cv(128,128,g=>{g.fillStyle='#FFC83D';g.beginPath();g.arc(64,64,54,0,7);g.fill();g.lineWidth=8;g.strokeStyle=INK;g.stroke();g.fillStyle=INK;g.font='700 84px Fredoka, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('!',64,70)}));
 const TREES=[];
 function addTree(x,z){const g=new THREE.Group(),[lv,hi]=pick([['#2FA84F','#47C266'],['#3DBB5A','#5BD076'],['#279146','#3BAE5B']]),k=.85+Math.random()*.45;
-  g.add(mesh(BOX(.8,2.4,.8),'#8B5A2B',0,1.2,0),mesh(BOX(1.1,.3,1.1),'#7A4B2A',0,.15,0),mesh(BOX(2.9,1.5,2.9),lv,0,3.05,0),mesh(BOX(2.3,1.2,2.3),hi,0,4.3,0),mesh(BOX(1.4,.9,1.4),hi,0,5.3,0));
+  g.add(mesh(RBOX(.8,2.4,.8,.16),'#8B5A2B',0,1.2,0),mesh(RBOX(1.1,.3,1.1,.12),'#7A4B2A',0,.15,0),mesh(RBOX(2.9,1.5,2.9,.42),lv,0,3.05,0),mesh(RBOX(2.3,1.2,2.3,.36),hi,0,4.3,0),mesh(RBOX(1.4,.9,1.4,.3),hi,0,5.3,0));
   g.scale.setScalar(k);g.position.set(x,0,z);g.rotation.y=Math.random()*Math.PI;scene.add(g);COLL.push({x,z,r:.7});TREES.push(g)}
 
 /* ================= TROPHY MODELS ================= */
@@ -1257,7 +1332,7 @@ for(let i=0,n=0;i<900&&n<40;i++){const a=Math.random()*Math.PI*2,r=rnd(13,60),x=
   for(let i=0;i<260;i++){const p=spot(10,61,3);if(!p)continue;tufts.push({x:p.x,y:.2,z:p.z,ry:Math.random()*3,s:.7+Math.random()*.9,c:pick(['#3FA63C','#4DBB48','#37993A'])})}
   for(let i=0;i<28;i++){const p=spot(14,59,6);if(!p)continue;const s=.8+Math.random()*.7;bushes.push({x:p.x,y:.45*s,z:p.z,ry:Math.random()*3,s,c:pick(['#2FA84F','#37B257','#279146'])});COLL.push({x:p.x,z:p.z,r:.75*s})}
   for(let i=0;i<22;i++){const p=spot(14,60,6);if(!p)continue;const s=.5+Math.random()*.8;stones.push({x:p.x,y:.28*s,z:p.z,ry:Math.random()*3,s,c:pick(['#9AA6B2','#8A95A3','#B3BCC7'])});COLL.push({x:p.x,z:p.z,r:.6*s})}
-  scatter(BOX(.3,.24,.3),flowers);scatter(BOX(.07,.5,.07),stems);scatter(BOX(.16,.4,.16),tufts);scatter(BOX(1.5,.9,1.5),bushes,true);scatter(new THREE.DodecahedronGeometry(.6,0),stones,true)})();
+  scatter(BOX(.3,.24,.3),flowers);scatter(BOX(.07,.5,.07),stems);scatter(BOX(.16,.4,.16),tufts);scatter(RBOX(1.5,.9,1.5,.32),bushes,true);scatter(new THREE.DodecahedronGeometry(.6,0),stones,true)})();
 /* clouds drift over whichever island the player is on */
 const CLOUDS=[];
 for(let i=0;i<14;i++){const g=new THREE.Group(),w=mat('#FFFFFF'),u=mat('#E3EEF8');g.add(mesh(BOX(8,2,5),w,0,0,0,false),mesh(BOX(5,2,4),w,3,1.2,0,false),mesh(BOX(4,1.6,3),w,-3,1,1,false),mesh(BOX(3,1.4,2.6),w,.5,1.9,.4,false),mesh(BOX(9,.5,5.6),u,.2,-1.1,0,false));
@@ -1357,7 +1432,7 @@ const SHAPES=[];
 /* ================= PLAYER ================= */
 const P=new THREE.Vector3(SPAWN.x,0,SPAWN.z);let vy=0,onGround=true,standing=null,rotY=Math.PI,yaw=0,pitch=.38,camRot=0,camZ=0,fixPts={};
 let PL=null,PET=null,checkpoint=null,tool=null,WORLD=null,portalCD=0;
-function look(){const kt=kitOf(S.look.shirt);return {skin:find('skin',S.look.skin).c,hair:find('hair',S.look.hair).c,hairSt:find('hair',S.look.hair),shirt:kt?kt.c[0]:find('shirt',S.look.shirt).c,kit:kt,pants:kt&&kt.short?kt.short:find('pants',S.look.pants).c,hat:S.look.hat}}
+function look(){const kt=kitOf(S.look.shirt);return {skin:find('skin',S.look.skin).c,hair:find('hair',S.look.hair).c,hairSt:find('hair',S.look.hair),shirt:kt?kt.c[0]:find('shirt',S.look.shirt).c,kit:kt,pants:kt&&kt.short?kt.short:find('pants',S.look.pants).c,hat:S.look.hat,name:S.name}}
 /* the kart of a race in progress is moved over to the rebuilt player (the player is rebuilt when clothes or the name change) */
 function buildPlayer(){const kart=CH&&CH.type==='kart'&&CH.kart;if(PL){endAnim(true);dropTool();if(kart)PL.g.remove(kart);if(PL.ns)PL.ns.material.map.dispose();drop(PL.g)}PL=makeChar(look());PL.g.position.copy(P);PL.g.rotation.y=rotY;if(kart)PL.g.add(kart);
   const ns=sprite(labelTex(S.name||'Jogador','#fff',null,256,64,40),2.2,.55);ns.position.y=Math.max(3.35,PL.top+.42);PL.g.add(ns);PL.ns=ns;scene.add(PL.g);
@@ -1648,7 +1723,7 @@ actB.onclick=act;
 const introText=st=>st.intro+' '+st.modes.slice().sort((x,y)=>(x.o||3)-(y.o||3)).map(m=>m.n).join(', ou ')+'.';
 function talk(st,viaMission){if(resting(st)&&!viaMission)return restSheet(st);const s=stat(st.id);
   openSheet(`<div class="dlg"><span class="dlg-name" style="--c:${st.color}">${st.npc.name}</span><p>${st.intro}</p>
-    <div class="modes">${st.modes.map((m,i)=>[m,i]).sort((x,y)=>(x[0].o||3)-(y[0].o||3)).map(([m,i])=>`<button class="mode" data-i="${i}" style="--c:${st.color}"><span class="mi">${m.i}</span><span><b>${m.n}</b><small>${m.d}</small></span></button>`).join('')}</div>
+    <div class="modes">${st.modes.map((m,i)=>[m,i]).sort((x,y)=>(x[0].o||3)-(y[0].o||3)).map(([m,i])=>`<button class="mode" data-i="${i}" style="--c:${st.color}"><span class="mi">${m.i}</span><span><b>${m.n}</b><small>${m.d}${m.k==='gol'?` · 🏆 Copa: ${CUP_STAGES[S.cup.stage]} contra ${cupRival().e} ${cupRival().n}${S.cup.titles?` · Títulos: ${S.cup.titles}`:''}`:''}${m.k==='kart'?' · Corrida contra 3 adversários':''}</small></span></button>`).join('')}</div>
     <div class="small">${st.sub} · Nível ${s.level} de 3 · ★ ${s.stars||0} · ${['Sem medalha ainda','Melhor medalha: bronze 🥉','Melhor medalha: prata 🥈','Melhor medalha: ouro 🥇','TAÇA DE OURO 🏆'][S.trophies[st.id]||0]}</div>
     <div class="btns"><button class="btn" id="d-no">Agora não</button><button class="btn icon" id="d-spk" aria-label="Ouvir">🗣️</button></div></div>`);
   $$('.mode').forEach(b=>b.onclick=()=>{sfx.tap();closeSheet();quit3D(true);startMode(st,st.modes[+b.dataset.i])});
@@ -1724,6 +1799,99 @@ function DAY(){const k=dKey(new Date());if(!S.days[k]){S.days[k]={t:0,q:0,f:0,r:
 let dayT=0;
 function flushTime(){if(dayT>=1){DAY().t+=Math.floor(dayT);dayT-=Math.floor(dayT)}}
 
+/* ================= STICKER ALBUM =================
+   48 numbered stickers on 6 pages of 8. Every finished round gives a chest with one sticker per star (at least one); a round with
+   everything right at the first try is sure to bring a new one, and more often a rare one. In each page the 7th sticker is rare
+   (silver) and the 8th legendary (gold). Three repeated stickers can be swapped for a new one. A full page pays a few coins. */
+const ALB_PAGES=[['⚽ Futebol','#22B35E'],['🦁 Bichos','#FF8A1F'],['🏎️ Corrida','#E8413A'],['🚀 Espaço','#5B4CF0'],['🦖 Dinossauros','#2C8A3A'],['🤖 Robôs e heróis','#2E8BF0']];
+const ALB=[['⚽','Bola'],['🥅','Gol'],['🧤','Luvas do goleiro'],['👟','Chuteira'],['🎽','Camisa 10'],['📣','Torcida'],['🥇','Medalha de ouro'],['🏆','Taça'],
+  ['🐶','Cachorro'],['🐱','Gato'],['🐵','Macaco'],['🐢','Tartaruga'],['🦜','Arara'],['🐬','Golfinho'],['🦁','Leão'],['🐆','Onça-pintada'],
+  ['🚗','Carro'],['🚌','Ônibus'],['🚒','Bombeiro'],['🚜','Trator'],['🏍️','Moto'],['🚁','Helicóptero'],['🏎️','Carro de corrida'],['🏁','Bandeira da vitória'],
+  ['🌙','Lua'],['⭐','Estrela'],['☀️','Sol'],['🌍','Terra'],['🛰️','Satélite'],['👽','Alienígena'],['☄️','Cometa'],['🚀','Foguete'],
+  ['🥚','Ovo de dino'],['🦴','Osso'],['🌋','Vulcão'],['🐊','Jacaré'],['🦎','Lagarto'],['🦕','Pescoçudo'],['🐉','Dragão'],['🦖','T-Rex'],
+  ['🤖','Robô'],['👾','Monstrinho'],['🛡️','Escudo'],['⚡','Raio'],['🎮','Controle'],['🧙','Mago'],['🦄','Unicórnio'],['👑','Coroa']];
+const ALB_N=ALB.length,PAGE_COINS=10,ALBUM_COINS=50;
+const albRar=k=>{const i=(k-1)%8;return i===7?2:i===6?1:0},albHave=()=>Object.keys(S.album).length,albDupes=()=>Object.values(S.album).reduce((a,n)=>a+n-1,0);
+let albPage=0;
+/* draws n stickers into the album. opt.sure: the first one is new while any is missing (and rarer); opt.legend: the first one is a legendary still missing */
+function albPull(n,opt){opt=opt||{};const got=[],fullP=p=>range(p*8+1,p*8+8).every(k=>S.album[k]),was=range(0,5).map(fullP);
+  for(let i=0;i<n;i++){const miss=range(1,ALB_N).filter(k=>!S.album[k]),lead=i===0&&(opt.sure||opt.legend);let pool=miss.length&&(lead||Math.random()<.6)?miss:range(1,ALB_N);
+    if(i===0&&opt.legend){const L=miss.filter(k=>albRar(k)===2);if(L.length)pool=L}
+    const w=k=>[6,3,1][albRar(k)]*(lead?[1,2.5,4][albRar(k)]:1);let t=Math.random()*pool.reduce((a,k)=>a+w(k),0),k=pool[0];for(const c of pool){t-=w(c);if(t<=0){k=c;break}}
+    const isNew=!S.album[k];S.album[k]=(S.album[k]||0)+1;got.push({k,isNew})}
+  const pages=[];range(0,5).forEach(p=>{if(!was[p]&&fullP(p)){pages.push(p);S.coins+=PAGE_COINS}});const all=pages.length>0&&albHave()===ALB_N;if(all)S.coins+=ALBUM_COINS;
+  return {got,pages,all}}
+const stkHTML=(k,o)=>{o=o||{};const s=ALB[k-1],n=S.album[k]||0;return `<div class="stk r${albRar(k)}${o.pop?' pop':''}" style="--c:${ALB_PAGES[Math.floor((k-1)/8)][1]}${o.i?`;animation-delay:${o.i*.25}s`:''}"><i>${k}</i><span>${s[0]}</span><b>${s[1]}</b>${o.tag?`<em>${o.tag}</em>`:n>1&&!o.pop?`<em>×${n}</em>`:''}</div>`};
+const lootHTML=L=>`<div class="stks">${L.got.map((g,i)=>stkHTML(g.k,{pop:true,i,tag:g.isNew?'NOVA!':'repetida'})).join('')}</div>`+L.pages.map(p=>`<div class="pillmsg">📒 Página completa: <b>${ALB_PAGES[p][0]}</b>! +${PAGE_COINS} 🪙</div>`).join('')+(L.all?`<div class="pillmsg">🏆 ÁLBUM COMPLETO! +${ALBUM_COINS} 🪙</div>`:'');
+function openAlbum(pg){pg=albPage=pg==null?albPage:pg;const have=albHave(),dup=albDupes(),ks=range(pg*8+1,pg*8+8),got=ks.filter(k=>S.album[k]).length,can=dup>=3&&have<ALB_N;
+  openSheet(`<div class="menu alb"><div class="shop-h" style="padding:0"><span class="h2">📒 Álbum</span><span class="chip" style="background:var(--ink)">${have} de ${ALB_N}</span><button class="xbtn" id="al-x" aria-label="Fechar">✕</button></div>
+    <div class="tabs" style="padding:0 0 4px">${ALB_PAGES.map((p,i)=>`<button class="tab${i===pg?' on':''}" data-p="${i}">${p[0]}</button>`).join('')}</div>
+    <p class="mhow">Nesta página você tem <b>${got} de 8</b>. ${got<8?`${8-got===1?'Falta':'Faltam'} <b>${8-got}</b>, porque 8 − ${got} = ${8-got}.`:'Página completa! 🎉'}</p>
+    <div class="stks grid">${ks.map(k=>S.album[k]?stkHTML(k):`<div class="stk miss"><i>${k}</i><span>?</span><b>Falta</b></div>`).join('')}</div>
+    <div class="btns" style="justify-content:flex-start"><button class="btn${can?' gold':''}" id="al-tr"${can?'':' disabled'}>🔁 Trocar 3 repetidas por 1 nova</button></div>
+    <p class="small" style="margin:0">Repetidas: ${dup}. Cada rodada terminada dá um baú 🎁 com figurinhas: uma por estrela.</p></div>`);
+  $('#al-x').onclick=()=>{sfx.tap();closeSheet()};$$('.alb .tab').forEach(b=>b.onclick=()=>{sfx.tap();openAlbum(+b.dataset.p)});
+  $('#al-tr').onclick=()=>{if(albDupes()<3)return;let left=3;Object.keys(S.album).sort((a,b)=>S.album[b]-S.album[a]).forEach(k=>{while(left>0&&S.album[k]>1){S.album[k]--;left--}});
+    const L=albPull(1,{sure:true}),g=L.got[0];save();hud();sfx.coin();confetti(20);openAlbum(Math.floor((g.k-1)/8));toast(`Figurinha nova: <b>${g.k} · ${ALB[g.k-1][1]}</b> ${ALB[g.k-1][0]}${L.pages.length?` · Página completa! +${PAGE_COINS} 🪙`:''}`,3600)}}
+
+/* ================= THE CUP (Gol de Placa) =================
+   Each round of Gol de Placa is a match: a goal for every answer right at the first try, a goal of the rival for every other one.
+   A win goes on to the next stage; a loss plays the same stage again (nothing is lost). Winning the final is a title. */
+const CUP_STAGES=['Oitavas de final','Quartas de final','Semifinal','FINAL'],CUP_COINS=15;
+const CUP_RIVALS=[{n:'Tubarões',e:'🦈',c:'#2E8BF0'},{n:'Leões',e:'🦁',c:'#FF8A1F'},{n:'Dragões',e:'🐲',c:'#2DB34A'},{n:'Robôs',e:'🤖',c:'#8B4CF0'},{n:'Foguetes',e:'🚀',c:'#E8413A'},{n:'Trovões',e:'⚡',c:'#F5B800'},{n:'Dinos',e:'🦖',c:'#2C8A3A'},{n:'Polvos',e:'🐙',c:'#FF5FA2'}];
+const cupRival=()=>CUP_RIVALS[(S.cup.titles*4+S.cup.stage)%CUP_RIVALS.length];
+function cupNote(first,n){const c=S.cup,rv=cupRival(),stage=c.stage,win=first*2>n;let champ=false;if(win){if(stage>=3){c.stage=0;c.titles++;champ=true;S.coins+=CUP_COINS}else c.stage++}
+  return {win,champ,stage,rv,me:first,them:n-first,next:cupRival()}}
+
+/* ================= DUEL: two players on the same device, in turns =================
+   The child gets sums of their own level, with no clock (and the answers count for the report); the grown-up gets harder ones against
+   the clock. Five sums each. Winning (or a draw) gives the child stickers, for the first two duels of the day. */
+let DU=null;const DU_T=8,DU_WHO=['Papai','Mamãe','Amigo'],DU_DIF=['Fácil','Médio','Difícil'];
+function duelAdultQ(d){let a,b,op,ans;
+  if(d===0){if(Math.random()<.5){a=rnd(12,59);b=rnd(11,99-a);op='+';ans=a+b}else{a=rnd(40,99);b=rnd(11,a-10);op='−';ans=a-b}}
+  else if(d===1){a=rnd(3,9);b=rnd(3,9);op='×';ans=a*b}
+  else if(Math.random()<.5){a=rnd(12,19);b=rnd(6,9);op='×';ans=a*b}else{a=rnd(200,900);b=rnd(111,a-50);op='−';ans=a-b}
+  return {a,b,op,ans,opts:shuffle(optNums(ans,[ans+1,ans-1,ans+10,ans-10,ans+2,ans-2],0,9999,4))}}
+const duelScore=()=>`<div class="dusc"><span class="k">${esc(S.name||'Jogador')} <b>${DU.sc[0]}</b></span><i>×</i><span class="a"><b>${DU.sc[1]}</b> ${DU.who}</span></div><p class="small" style="margin:0">Conta ${Math.min(DU.n,DU.r+1)} de ${DU.n}</p>`;
+function duelQuit(){if(DU&&DU.iv)clearInterval(DU.iv);DU=null;closeSheet()}
+function openDuel(){if(CH)return toast('Termine a rodada primeiro. Depois é só chamar para o desafio!',3000);let who=0,dif=1;const draw=()=>{
+  openSheet(`<div class="quiz duel"><div class="h2">⚔️ Desafio em dupla</div><p><b>${esc(S.name||'Jogador')}</b> contra quem?</p>
+    <div class="btns">${DU_WHO.map((w,i)=>`<button class="btn${i===who?' gold':''}" data-w="${i}">${w}</button>`).join('')}</div>
+    <p class="small">Contas do adversário:</p><div class="btns">${DU_DIF.map((w,i)=>`<button class="btn${i===dif?' gold':''}" data-d="${i}">${w}</button>`).join('')}</div>
+    <p class="small">São 5 contas para cada um, uma de cada vez. ${esc(S.name||'Você')} faz as contas do seu nível, sem pressa. O adversário faz contas mais difíceis e tem ${DU_T} segundos.</p>
+    <div class="btns"><button class="btn go" id="du-st">▶ Começar</button><button class="btn" id="du-x">Agora não</button></div>
+    <p class="small" style="margin:0">Vitórias: ${S.duel.w} · Empates: ${S.duel.d} · Derrotas: ${S.duel.l}</p></div>`);
+  $$('[data-w]').forEach(b=>b.onclick=()=>{sfx.tap();who=+b.dataset.w;draw()});$$('[data-d]').forEach(b=>b.onclick=()=>{sfx.tap();dif=+b.dataset.d;draw()});
+  $('#du-x').onclick=()=>{sfx.tap();closeSheet()};$('#du-st').onclick=()=>{sfx.tap();DU={who:DU_WHO[who],dif,r:0,turn:0,sc:[0,0],n:5,iv:0};duelTurn()}};draw()}
+function duelTurn(){const kid=DU.turn===0,name=kid?(S.name||'Jogador'):DU.who;
+  openSheet(`<div class="quiz duel ${kid?'k':'a'}">${duelScore()}<div class="h2">Vez de ${esc(name)}!</div><p>${kid?'Sem pressa: pense com calma.':`Passe o aparelho. São <b>${DU_T} segundos</b> para responder!`}</p>
+    <div class="btns"><button class="btn go" id="du-go">▶ Estou pronto!</button></div><div class="btns"><button class="btn" id="du-x">Sair do desafio</button></div></div>`);
+  $('#du-x').onclick=()=>{sfx.tap();duelQuit()};$('#du-go').onclick=()=>{sfx.tap();duelAsk()}}
+function duelAsk(){const D=DU,kid=D.turn===0,q=kid?genArith(stat('contas').level):duelAdultQ(D.dif);D.q=q;
+  openSheet(`<div class="quiz duel ${kid?'k':'a'}">${duelScore()}<p><b class="sum">${q.a} ${q.op} ${q.b} = ?</b></p>${kid?'':'<div class="dubar"><i id="du-bar"></i></div>'}
+    <div class="btns">${q.opts.map(v=>`<button class="btn big" data-v="${v}">${v}</button>`).join('')}</div><p class="small" id="du-fb" style="min-height:24px;margin:0"></p></div>`);
+  $$('.duel .btn.big').forEach(b=>b.onclick=()=>duelAnswer(+b.dataset.v));
+  if(kid)speak(`Quanto é ${q.a} ${q.op==='+'?'mais':'menos'} ${q.b}?`,null,false,null);
+  else{const t0=performance.now();D.iv=setInterval(()=>{if(DU!==D||!$('#du-bar'))return clearInterval(D.iv);const u=(performance.now()-t0)/(DU_T*1000);$('#du-bar').style.width=Math.max(0,100-u*100)+'%';if(u>=1)duelAnswer(null)},100)}}
+function duelAnswer(v){const D=DU;if(!D||!D.q)return;const q=D.q,kid=D.turn===0,ok=v===q.ans;D.q=null;clearInterval(D.iv);
+  if(kid){record('contas',ok,q.skill);if(!ok)noteErr(q.skill,`${q.a} ${q.op} ${q.b}`,q.ans,v);save()}
+  if(ok){D.sc[D.turn]++;sfx.ok()}else sfx.bad();
+  $$('.duel .btn.big').forEach(b=>{b.disabled=true;if(+b.dataset.v===q.ans)b.classList.add('ok');else if(+b.dataset.v===v)b.classList.add('no')});
+  const fb=$('#du-fb');if(fb)fb.innerHTML=ok?`✓ Certo! <b>${q.a} ${q.op} ${q.b} = ${q.ans}</b>`:`✗ ${v==null?'Acabou o tempo! ':''}A conta é <b>${q.a} ${q.op} ${q.b} = ${q.ans}</b>`;
+  setTimeout(()=>{if(DU!==D)return;if(D.turn===0)D.turn=1;else{D.turn=0;D.r++}if(D.r>=D.n)duelEnd();else duelTurn()},ok?1300:2400)}
+function duelEnd(){const D=DU,[a,b]=D.sc,res=a>b?'w':a<b?'l':'d',dy=DAY();S.duel[res]++;dy.du=(dy.du||0)+1;
+  const loot=res!=='l'&&dy.du<=2?albPull(res==='w'?2:1,{}):null;save();hud();DU=null;
+  if(res==='w'){sfx.win();confetti(60);playAnim('cheer')}else sfx.tap();
+  openSheet(`<div class="result"><h2>${res==='w'?`🏆 ${esc(S.name||'Você')} venceu!`:res==='d'?'🤝 Empate!':`${D.who} venceu!`}</h2><p>Placar: <b>${esc(S.name||'Jogador')} ${a} × ${b} ${D.who}</b></p>
+    ${loot?`<p>Prêmio do desafio:</p>${lootHTML(loot)}`:res==='l'?'<p>Foi por pouco. Peça a revanche!</p>':'<p class="small">As figurinhas do desafio valem nos dois primeiros do dia.</p>'}
+    <div class="btns"><button class="btn go" id="du-re">⚔️ Revanche</button><button class="btn gold" id="du-ok">Fechar</button></div></div>`);
+  $('#du-re').onclick=()=>{sfx.tap();openDuel()};$('#du-ok').onclick=()=>{sfx.tap();closeSheet()}}
+/* told once to a player who comes from the version before the album */
+function openNews(){S.news=false;save();
+  openSheet(`<div class="result"><h2>🎉 Novidades na ilha!</h2><p>📒 <b>Álbum de figurinhas:</b> cada rodada dá um baú.</p><p>⚽ <b>Copa dos Números:</b> o Gol de Placa virou campeonato.</p><p>🏎️ <b>Kart com corrida:</b> três adversários e pódio.</p><p>⚔️ <b>Desafio em dupla:</b> chame alguém para jogar com você (no Menu ☰).</p>
+    <div class="btns"><button class="btn go" id="nw-ok">▶ Vamos jogar!</button><button class="btn" id="nw-al">📒 Ver o álbum</button></div></div>`);
+  $('#nw-ok').onclick=()=>{sfx.tap();closeSheet()};$('#nw-al').onclick=()=>{sfx.tap();openAlbum(0)}}
+
 /* ================= SCORING + TROPHIES ================= */
 function checkTrophies(st,lvl,stars){const old=S.trophies[st.id]||0,medal=stars===3&&lvl===3?4:stars;
   let gained=0;if(medal>old){S.trophies[st.id]=medal;gained=medal;S.coins+=MEDAL_COINS[medal]}
@@ -1731,17 +1899,22 @@ function checkTrophies(st,lvl,stars){const old=S.trophies[st.id]||0,medal=stars=
   save();updateHall();hud();return {medal,gained,champ}}
 /* Stars follow first-try answers: 3 = every question right at the first try, 2 = half or more, 1 = at least one. Running out of hearts caps it at 1. */
 function starsFor(first,n,lost){if(!n)return 0;const s=first>=n?3:first/n>=.5?2:first>0?1:0;return lost?Math.min(s,1):s}
-function finishChallenge(st,first,n,coins,lvl,mode,lost,silent){
+function finishChallenge(st,first,n,coins,lvl,mode,lost,silent,x){
   const s=stat(st.id),pct=n?first/n:0,stars=starsFor(first,n,lost),bonus=ROUND_BONUS[stars];lvl=lvl||1;
   S.stars+=stars;s.stars=(s.stars||0)+stars;s.rounds++;S.coins+=bonus;coins+=bonus;
   let msg='';if(pct>=.8&&!lost&&s.level<3){s.level++;msg=`🚀 Subiu para o nível ${s.level}!`}else if(pct<.4&&s.level>1){s.level--;msg=`Vamos treinar mais no nível ${s.level}.`}
   const dy=DAY();dy.r++;dy.st[st.id]=(dy.st[st.id]||0)+1;flushTime();
   /* the change in the shop: with the mission on it comes from a finished mission, otherwise from any round with a star */
   const had=S.edit,mn=missionNote(st,mode,stars);if(!S.misOn&&stars>0)S.edit=true;const freed=!had&&S.edit,rs=restNote(st,stars);
+  const cupR=mode&&mode.k==='gol'?cupNote(first,n):null,place=x&&x.type==='kart'&&x.place||0,loot=albPull(Math.max(1,stars)+(place===1?1:0),{sure:stars===3,legend:!!(cupR&&cupR.champ)});
   const tr=checkTrophies(st,lvl,stars);let newCele=null;[tr.gained,tr.champ].forEach(won=>{if(won&&S.celes<CELES.length){newCele=CELES[S.celes++];S.cele=newCele.k}});save();hud();updateSign(st);
-  if(silent){toast(`Rodada guardada: <b>${first} de ${n}</b> de primeira ${MEDAL[tr.medal]}${mn&&mn.done?' · 🎯 missão completa!':''}`,3200);return}
+  if(silent){toast(`Rodada guardada: <b>${first} de ${n}</b> de primeira ${MEDAL[tr.medal]}${mn&&mn.done?' · 🎯 missão completa!':''} · 🎁 ${loot.got.length} ${loot.got.length>1?'figurinhas':'figurinha'} no álbum`,3600);return}
   const misMsg=!mn?'':mn.done?`🎯 <b>Missão completa!</b> +${MIS_COINS} 🪙${freed?' e <b>1 troca</b> na Loja':had?' (a troca da Loja já estava guardada)':''}. Já tem missão nova.`:mn.hit>=0?`🎯 Valeu para a missão! ${mn.left>1?`Faltam <b>${mn.left}</b> rodadas`:'Falta <b>1</b> rodada'}.`:'🎯 A missão pede outros jogos agora. Toque em <b>Missão</b> para ver quais.';
   const restMsg=(rs.rest?'💤 <b>Ouro!</b> Este jogo vai descansar. Ele volta quando você ganhar uma medalha em cada um dos outros.':'')+(rs.back.length?`${rs.rest?'<br>':''}🎈 ${rs.back.map(x=>`<b>${x.name}</b>`).join(', ')} ${rs.back.length>1?'voltaram':'voltou'} a abrir!`:'');
+  const cupMsg=!cupR?'':cupR.champ?`🏆 <b>CAMPEÃO DA COPA DOS NÚMEROS!</b> Você ${cupR.me} × ${cupR.them} ${cupR.rv.e} ${cupR.rv.n} na final. +${CUP_COINS} 🪙 e uma figurinha dourada no baú!`
+    :cupR.win?`⚽ <b>Vitória!</b> Você ${cupR.me} × ${cupR.them} ${cupR.rv.e} ${cupR.rv.n}. Próximo jogo: <b>${CUP_STAGES[S.cup.stage]}</b> contra ${cupR.next.e} ${cupR.next.n}.`
+    :`${cupR.rv.e} Os ${cupR.rv.n} ganharam por ${cupR.them} × ${cupR.me} (${CUP_STAGES[cupR.stage]}). Jogue de novo e peça a revanche!`;
+  const ORD=['','1º','2º','3º','4º'],podium=!place?'':`<div class="pillmsg">🏁 Você chegou em <b>${ORD[place]} lugar</b> de 4!${place===1?' 🥇 Uma figurinha a mais no baú.':''}</div><div class="podium">${x.order.map((nm,i)=>`<span class="${nm===null?'me':''}" style="padding-bottom:${[26,16,8,2][i]}px">${ORD[i+1]}<br>${nm===null?esc(S.name||'Você'):nm}</span>`).join('')}</div>`;
   const again=!resting(st)||(S.misOn&&mission().some(i=>!i.done&&i.id===st.id&&(i.mi<0||i.mi===st.modes.indexOf(mode))));
   const owed=Object.keys(S.sk).filter(k=>k.startsWith(st.id+'.')&&S.sk[k].w>0).sort((a,b)=>S.sk[b].d-S.sk[a].d).slice(0,2).map(skillName);
   sfx.win();confetti(tr.gained||tr.champ?80:stars?40:12);
@@ -1751,11 +1924,13 @@ function finishChallenge(st,first,n,coins,lvl,mode,lost,silent){
     {k:'medal',t:'🥇 Medalha de Ouro',why:'Tudo certo de primeira!',next:`Faça isso no nível 3 e ganhe a TAÇA 🏆. Você jogou no nível ${lvl}.`},
     {k:'copa',t:`🏆 TAÇA DE OURO: ${st.name}`,why:'Tudo certo de primeira no nível 3, o mais difícil!',next:''}][tr.medal];
   openSheet(`<div class="result"><h2>${RESULT_H2[stars]}</h2><div class="bigstars">${[1,2,3].map(k=>`<span class="${k<=stars?'':'off'}">⭐</span>`).join('')}</div>
-    <p>${mode?mode.n:st.name}: acertou <b>${first} de ${n}</b> de primeira.</p><p>Ganhou <b>${coins} 🪙</b>${bonus?` (com o bônus de ${bonus})`:''} e <b>${stars} ⭐</b>.</p>${msg?`<div class="pillmsg">${msg}</div>`:''}${misMsg?`<div class="pillmsg">${misMsg}</div>`:''}${freed&&!(mn&&mn.done)?'<div class="pillmsg">✏️ Troca liberada na Loja: compre ou troque <b>uma</b> coisa!</div>':''}${restMsg?`<div class="pillmsg">${restMsg}</div>`:''}${newCele?`<div class="pillmsg">🎉 Comemoração nova: <b>${newCele.n}</b> (${newCele.who}). Toque no 🎉 para escolher e comemorar!</div>`:''}${owed.length?`<p class="small">Vai aparecer de novo para treinar: ${owed.join(' · ')}</p>`:''}
+    <p>${mode?mode.n:st.name}: acertou <b>${first} de ${n}</b> de primeira.</p><p>Ganhou <b>${coins} 🪙</b>${bonus?` (com o bônus de ${bonus})`:''} e <b>${stars} ⭐</b>.</p>${msg?`<div class="pillmsg">${msg}</div>`:''}${cupMsg?`<div class="pillmsg">${cupMsg}</div>`:''}${podium}${misMsg?`<div class="pillmsg">${misMsg}</div>`:''}${freed&&!(mn&&mn.done)?'<div class="pillmsg">✏️ Troca liberada na Loja: compre ou troque <b>uma</b> coisa!</div>':''}${restMsg?`<div class="pillmsg">${restMsg}</div>`:''}${newCele?`<div class="pillmsg">🎉 Comemoração nova: <b>${newCele.n}</b> (${newCele.who}). Toque no 🎉 para escolher e comemorar!</div>`:''}${owed.length?`<p class="small">Vai aparecer de novo para treinar: ${owed.join(' · ')}</p>`:''}
     ${tr.champ?`<div class="award"><canvas id="aw-ch" width="320" height="320"></canvas><b>🏆 TAÇA DOS CAMPEÕES!</b><span>Você ganhou a taça de ouro em TODAS as estações! +${CHAMP_COINS} 🪙</span></div>`:''}
     ${M?`<div class="award"><canvas id="aw-cv" width="320" height="320"></canvas><b>${M.t}${tr.medal===4?'!':''}</b><span>${M.why}</span>${tr.gained?`<span>É a sua melhor medalha aqui! +${MEDAL_COINS[tr.gained]} 🪙</span>`:''}${M.next?`<small>${M.next}</small>`:''}<small>A melhor medalha de cada estação fica na Sala de Troféus.</small></div>`
       :'<p class="small">Sem medalha desta vez. Acerte pelo menos uma pergunta de primeira para ganhar o bronze 🥉.</p>'}
+    <div id="r-loot"><button class="btn gold chest" id="r-chest">🎁 Abrir o baú!</button></div>
     <div class="btns">${again?'<button class="btn go" id="r-again">▶ De novo</button>':''}${S.misOn?'<button class="btn" id="r-mis">🎯 Missão</button>':''}<button class="btn gold" id="r-go">🏃 Explorar</button></div></div>`);
+  $('#r-chest').onclick=()=>{sfx.coin();confetti(loot.got.some(g=>g.isNew)?40:14);$('#r-loot').innerHTML=lootHTML(loot)+'<div class="btns"><button class="btn" id="r-alb">📒 Ver o álbum</button></div>';$('#r-alb').onclick=()=>{sfx.tap();openAlbum(Math.floor((loot.got[0].k-1)/8))}};
   if(M)drawCupArt($('#aw-cv'),M.k);if(tr.champ)drawCupArt($('#aw-ch'),'champions');/* the narrator says how it went, and the cup when there is one */
   const cup=tr.gained===4?M.t:tr.champ?'Taça dos Campeões!':'';speak(RESULT_H2[stars]+(cup?' '+cup:''),null,false,null);
   if($('#r-again'))$('#r-again').onclick=()=>{sfx.tap();closeSheet();startMode(st,mode||st.modes[0])};if($('#r-mis'))$('#r-mis').onclick=()=>{sfx.tap();openMission()};$('#r-go').onclick=()=>{sfx.tap();closeSheet()}}
@@ -1797,7 +1972,7 @@ function flushFin(){if(!pendFin)return;const p=pendFin;clearTimeout(p.t);p.fn(tr
    is ended, so that nothing of it is written into the new one */
 function endRound(){flushFin();if(CH)quit3D(true)}
 function done3D(lost){const c=CH;clearArena();CH=null;mis.hidden=true;checkpoint=null;leaveScope();hideSure();hideHud();camLook=1.7;
-  const fn=silent=>{pendFin=null;finishChallenge(c.st,c.first,c.n,c.coins,c.level,c.mode,lost,silent===true)};
+  const fn=silent=>{pendFin=null;finishChallenge(c.st,c.first,c.n,c.coins,c.level,c.mode,lost,silent===true,c)};
   if(lost)playAnim('sad');else{playAnim('win');toast(`<b>Fim da rodada!</b> 🎉`,2400)}
   pendFin={fn,t:setTimeout(fn,(lost?1900:ANIM&&ANIM.type==='cele'?ANIM.dur*1000+200:2700)*TS)}}
 const sureB=$('#b-sure');let sureFn=null;
@@ -1813,7 +1988,7 @@ function hideBoard(){boardEl.hidden=true;boardEl.textContent=''}
 const picksB=$('#picks');let pickFn=null;
 function showPicks(vals,fn){pickFn=fn;picksB.innerHTML=vals.map((v,i)=>`<button class="pk pk${i}" data-i="${i}">${v}</button>`).join('');picksB.hidden=false}
 function hidePicks(){pickFn=null;if(!picksB.hidden){picksB.hidden=true;picksB.innerHTML=''}}
-function hideHud(){hidePicks();hideBoard()}
+function hideHud(){hidePicks();hideBoard();$('#pow').hidden=true}
 function lockPicks(){picksB.querySelectorAll('.pk').forEach(b=>b.disabled=true)}
 picksB.onclick=e=>{const b=e.target.closest('.pk');if(!b||b.disabled||!pickFn||paused)return;sfx.tap();pickFn(+b.dataset.i,b)};
 function teleport(x,z,lookX,lookZ){P.set(x,0,z);vy=0;pitch=.38;camLook=1.7;PL.g.position.copy(P);if(lookX!=null){yaw=Math.atan2(x-lookX,z-lookZ);rotY=Math.atan2(lookX-x,lookZ-z)}
@@ -2259,7 +2434,7 @@ function genGol(L){const t=pickSkill('contas',L===1?['juntar','tirar']:['juntar'
     dif:`Seu time fez <b>${a}</b> gols e o rival fez <b>${b}</b>. Seu time fez <b>quantos gols a mais</b>?`,need:`Seu time tem <b>${a}</b> gols. Para ganhar a taça precisa de <b>${end}</b>. Quantos gols <b>faltam</b>?`}[kind];
   return {a,b,kind,cap,end,ans,eq,ask,text,skill:lastSkill,opts:optNums(ans,kind==='add'?[ans+1,ans-1,ans+2,a,Math.abs(a-b)]:kind==='sub'?[ans+1,ans-1,ans+2,a+b,a]:kind==='dif'?[ans+1,ans-1,ans+2,a,b]:[ans+1,ans-1,ans+2,end,a],1,cap,3)}}
 /* the goalkeeper, facing the kicker (-x): yellow shirt, arms open, orange gloves */
-function golKeeper(){const g=new THREE.Group(),J='#FFD400',K='#1E1A1A',sk='#E9B07F',GV='#FF7A1A';
+function golKeeper(col){const g=new THREE.Group(),J=col||'#FFD400',K='#1E1A1A',sk='#E9B07F',GV='#FF7A1A';
   g.add(mesh(BOX(.3,.36,.42),K,0,.18,0,false),mesh(BOX(.34,.6,.5),J,0,.66,0),mesh(BOX(.2,.15,.46),J,0,.86,-.48,false),mesh(BOX(.2,.15,.46),J,0,.86,.48,false),mesh(BOX(.26,.24,.24),GV,0,.88,-.8,false),mesh(BOX(.26,.24,.24),GV,0,.88,.8,false),
     mesh(BOX(.4,.4,.4),sk,0,1.16,0),mesh(BOX(.02,.09,.07),K,-.205,1.2,-.09,false),mesh(BOX(.02,.09,.07),K,-.205,1.2,.09,false),mesh(BOX(.02,.04,.16),'#B5443B',-.205,1.06,0,false),mesh(BOX(.43,.12,.43),'#5A3A22',0,1.42,0,false),mesh(BOX(.1,.22,.43),'#5A3A22',.165,1.27,0,false));
   g.scale.setScalar(1.4);return g}
@@ -2284,7 +2459,7 @@ function golBoard(){const C=CH,q=C.q,d=C.bd,b=C.board,g=b.c.getContext('2d'),W=1
       else if(q.kind==='add')slot(x,y,s,i<d.n1?1:i<d.n1+d.n2?2:0,i<d.hi?i+1:0);
       else slot(x,y,s,i<left-d.x?1:i<left?3:0,i<d.hi?i+1:0)}}
 }
-function startGol(st){CH={type:'gol',st,n:5,idx:0,first:0,coins:0,gols:0,defs:0,time:0,still:true};loadGolQ()}
+function startGol(st){CH={type:'gol',st,n:5,idx:0,first:0,coins:0,gols:0,defs:0,rg:0,rv:cupRival(),time:0,still:true};loadGolQ()}
 const golWide=()=>innerWidth>innerHeight*1.15||innerHeight<560;
 function loadGolQ(){hideHud();const C=CH,lvl=stat(C.st.id).level,q=genGol(lvl);
   Object.assign(C,{q,lvl,skill:q.skill,tries:0,locked:false,ph:'in',t:0,moved:0,stepT:0,count:null,kick:null,asked:false,
@@ -2309,7 +2484,7 @@ function golScene(){clearArena();const C=CH,q=C.q,G=beginArena(C.st),A=GOL.A,w=G
   /* the scoreboard, fixed on the screen */
   showBoard(C.board.c,wide?'wide':'tall');
   /* the goalkeeper, the ball on the spot, and the three numbers in the goal (shown with the question) */
-  C.kp=golKeeper();C.kp.position.set(A-.75,0,0);GG.add(C.kp);
+  C.kp=golKeeper(C.rv.c);C.kp.position.set(A-.75,0,0);GG.add(C.kp);
   C.ball=mesh(new THREE.SphereGeometry(.34,14,10),new THREE.MeshLambertMaterial({map:texOf(c=>{c.fillStyle='#fff';c.fillRect(0,0,128,64);c.fillStyle='#1E1A1A';[[16,16],[48,44],[80,16],[112,44],[16,66],[80,66],[48,-6],[112,-6]].forEach(([x,y])=>{c.beginPath();c.arc(x,y,10,0,7);c.fill()})},128,64)}),A-sx,.34,z0);GG.add(C.ball);
   C.tg=q.opts.map((v,i)=>{const s=sprite(texOf(g=>{g.fillStyle='#fff';g.beginPath();g.arc(128,128,122,0,7);g.fill();g.fillStyle=GOL.col[i];g.beginPath();g.arc(128,128,104,0,7);g.fill();bigText(g,v,128,134,170,128,'#fff')}),1.8,1.8);s.position.set(A-.2,GOL.ty,GOL.tz[i]);s.visible=false;GG.add(s);return s});
   if(C.asked){const bs=picksB.querySelectorAll('.pk');C.tg.forEach((s,i)=>s.visible=!(bs[i]&&bs[i].disabled))}
@@ -2319,7 +2494,7 @@ function golScene(){clearArena();const C=CH,q=C.q,G=beginArena(C.st),A=GOL.A,w=G
      sight, and runs up to it on a slant to kick */
   const p=FW(C.st,A-sx-1.3,gz-2.1),f=FW(C.st,A,gz);teleport(p.x,p.z,f.x,f.z);C.p0=p;C.p1=FW(C.st,A-sx-.6,gz-.7)}
 const golHead=()=>`<span class="vt">⚽ GOL DE PLACA</span>${CH.idx+1}/${CH.n} · `;
-const golAsk=()=>setMission(`${golHead()}${CH.q.text}<small>Toque no número certo para chutar · Você ${CH.gols} × ${CH.defs} Goleiro 🧤</small>`);
+const golAsk=()=>setMission(`${golHead()}${CH.q.text}<small>Toque no número certo para chutar · ${CUP_STAGES[S.cup.stage]}: Você ${CH.first} × ${CH.rg} ${CH.rv.e} ${CH.rv.n} · Goleiro 🧤 pegou ${CH.defs}</small>`);
 function golPhase(ph){const C=CH,q=C.q,d=C.bd,h=golHead(),gs=q.a===1?'gol':'gols';C.ph=ph;C.t=0;
   if(ph==='show'){
     if(q.kind==='add'){d.head=`1º TEMPO: ${golN(q.a).toUpperCase()}`;setMission(`${h}No 1º tempo seu time fez <b>${q.a}</b> ${gs}.`);speak(`Primeiro tempo: ${golN(q.a)}.`)}
@@ -2335,12 +2510,18 @@ function golHold(){const C=CH,kp=C.kp,r=kp.rotation.x;if(r)C.ball.position.set(k
 function golPick(i,b){const C=CH;if(!C||C.type!=='gol'||C.ph!=='ask'||C.locked)return;const q=C.q,v=q.opts[i],ok=v===q.ans,tz=GOL.tz;
   /* the goalkeeper goes for the ball when the number is wrong, and for the farthest other number when it is right */
   const dz=ok?tz.filter((z,j)=>j!==i).sort((x,y)=>Math.abs(y-tz[i])-Math.abs(x-tz[i]))[0]:tz[i];
-  C.ph='kick';C.t=0;C.kick={i,v,ok,b,dz,side:dz!==0,z0:C.kp.position.z,shot:false}}
+  /* the number is chosen: now the kick itself. A marker runs along the bar, and "Chutar!" with it in the green is a hard shot.
+     The sum decides whether it is a goal; the timing only makes the goal a beauty. Left alone, the kick goes by itself. */
+  C.ph='aim';C.t=0;C.kick={i,v,ok,b,dz,side:dz!==0,z0:C.kp.position.z,shot:false,strong:false};b.classList.add('sel');$('#pow').hidden=false;showSure('⚽ Chutar!',golShoot);
+  setMission(`${golHead()}Você escolheu o <b>${v}</b>. Toque em <b>CHUTAR</b> com a bolinha no <b>verde</b> para um golaço!`)}
+const golMeter=t=>Math.abs((t*1.5)%2-1);
+function golShoot(){const C=CH;if(!C||C.type!=='gol'||C.ph!=='aim')return;C.kick.strong=Math.abs(golMeter(C.t)-.5)<.13;C.kick.z0=C.kp.position.z;hideSure();$('#pow').hidden=true;C.ph='kick';C.t=0}
 function updateGol(dt){
   /* the screen was turned: once no kick is in the air, the scene is built again for the new shape (a question already over waits for the next) */
   if(CH.relay&&CH.ph!=='kick'&&CH.ph!=='back'){CH.relay=false;if(golWide()!==CH.wide&&CH.ph!=='goal'&&CH.ph!=='saved')golScene()}
   const C=CH,q=C.q,d=C.bd,kp=C.kp,K=C.kick,A=GOL.A,ez=u=>u<=0?0:u>=1?1:u*u*(3-2*u);C.t+=dt;C.time+=dt;
   if(C.ph==='in'){if(C.t>=.7)golPhase('show')}
+  else if(C.ph==='aim'){$('#pow').style.setProperty('--m',golMeter(C.t).toFixed(3));if(C.t>=3.3)golShoot()}
   else if(C.ph==='show'){
     if(q.kind==='add'||q.kind==='sub'){const n=Math.min(q.a,Math.floor(C.t/.14)+1);if(n!==d.n1){d.n1=n;sfx.tick();golBoard()}if(C.t>=q.a*.14+2.3)golPhase('move')}
     else if(C.t>=2.4)golPhase('ask')}
@@ -2352,7 +2533,7 @@ function updateGol(dt){
     const run=Math.min(1,C.t/.3),s=C.p0,e=C.p1;P.x=s.x+(e.x-s.x)*run;P.z=s.z+(e.z-s.z)*run;PL.g.position.copy(P);
     if(run<1){PL.legL.rotation.x=Math.sin(C.t*32)*.7;PL.legR.rotation.x=-Math.sin(C.t*32)*.7}else PL.legR.rotation.x=C.t<.56?-1.3:0;
     if(run>=1&&!K.shot){K.shot=true;sfx.shot()}
-    const u=Math.min(1,Math.max(0,(C.t-.3)/.5)),x0=A-C.sx,tx=A-.35,tz=GOL.tz[K.i],v=ez(u);
+    const u=Math.min(1,Math.max(0,(C.t-.3)/(K.strong?.34:.5))),x0=A-C.sx,tx=A-.35,tz=GOL.tz[K.i],v=ez(u);
     if(K.shot){C.ball.position.set(x0+(tx-x0)*u,.34+(GOL.ty-.34)*u+Math.sin(u*Math.PI)*.5,C.bz0+(tz-C.bz0)*u);C.ball.rotation.z-=dt*14;
       kp.position.z=K.z0+((K.side?K.dz-Math.sign(K.dz)*1.6:0)-K.z0)*v;kp.position.y=Math.sin(v*Math.PI/2)*(K.side?1.2:1.05);kp.rotation.x=K.side?Math.sign(K.dz)*v:0}
     if(u>=1){PL.legR.rotation.x=0;if(K.ok)golGoal();else golSave()}}
@@ -2367,9 +2548,9 @@ function updateGol(dt){
   if(C.ph!=='kick'&&C.ph!=='goal'&&C.ph!=='saved'&&C.ph!=='back'){kp.position.z=Math.sin(C.time*1.4)*1.5;kp.position.y=Math.abs(Math.sin(C.time*2.8))*.12}
   /* help after a save: the scoreboard numbers the balls one by one */
   if(C.count){const N=C.count;N.t-=dt;if(N.t<=0&&N.i<N.n){N.i++;N.t=.5;d.hi=N.i;sfx.tick();golBoard()}else if(N.i>=N.n&&N.t<=-1)C.count=null}}
-function golGoal(){const C=CH,q=C.q,d=C.bd;C.gols++;C.ph='goal';C.t=0;C.count=null;C.kick.b.classList.add('ok');lockPicks();Object.assign(d,{head:q.eq,col:'#22B35E'});golBoard();crowd(2,.5);
-  okRound(null,`⚽ GOOOL! <b>${q.eq}</b>`,3800,nextGol)}
-function golSave(){const C=CH,q=C.q,d=C.bd,K=C.kick;C.defs++;C.tries++;C.t=0;K.b.disabled=true;K.b.classList.add('no');C.tg[K.i].visible=false;noteErr(C.skill,q.ask,q.ans,K.v);
+function golGoal(){const C=CH,q=C.q,d=C.bd;C.gols++;C.ph='goal';C.t=0;C.count=null;C.kick.b.classList.add('ok');lockPicks();Object.assign(d,{head:q.eq,col:'#22B35E'});golBoard();crowd(C.kick.strong?3:2,C.kick.strong?.8:.5);if(C.kick.strong)confetti(30);
+  okRound(null,C.kick.strong?`⚽ GOLAÇO! Que chute! <b>${q.eq}</b>`:`⚽ GOOOL! <b>${q.eq}</b>`,3800,nextGol)}
+function golSave(){const C=CH,q=C.q,d=C.bd,K=C.kick;C.defs++;if(!C.tries)C.rg++;C.tries++;C.t=0;K.b.disabled=true;K.b.classList.add('no');C.tg[K.i].visible=false;noteErr(C.skill,q.ask,q.ans,K.v);
   if(C.tries>=2){C.ph='saved';C.count=null;lockPicks();const rb=picksB.querySelectorAll('.pk')[q.opts.indexOf(q.ans)];if(rb)rb.classList.add('ok');d.head=q.eq;d.col='#E8413A';golBoard();
     return failRound(`🧤 O goleiro pegou! A resposta era <b>${q.ans}</b>: ${q.eq}.`,5200,nextGol)}
   C.ph='back';d.hi=0;C.count={i:0,t:1.2,n:q.ans};golBoard();
@@ -2613,11 +2794,19 @@ function startKart(st,gen){const L=stat(st.id).level,G=(CH={type:'kart',st,gen,n
   const coin=(x,lane)=>{const m=new THREE.Group(),d=new THREE.Mesh(coinG,coinM);d.rotation.z=Math.PI/2;m.add(d);m.position.set(x,1.2,z0+KART.lanes[lane]);G.add(m);C.loot.push({m,x:st.c.x+x,lat:KART.lanes[lane]})};
   for(let k=1;k<5;k++)coin(x0+KART.first+k*KART.gap-48,rnd(0,2));
   /* the kart itself rides with the player */
-  const k=new THREE.Group(),red=mat('#E8413A');k.add(mesh(BOX(1.5,.5,2.5),red,0,.75,.1),mesh(BOX(1.1,.35,.8),red,0,.7,1.6),mesh(BOX(1.7,.12,.5),'#1B2232',0,1.25,-1.15),mesh(BOX(.12,.5,.12),'#1B2232',-.6,1,-1.15),mesh(BOX(.12,.5,.12),'#1B2232',.6,1,-1.15),mesh(BOX(1.3,.5,.2),'#FFC83D',0,1,-1.05));
-  [[-.9,1.15],[.9,1.15],[-.9,-.85],[.9,-.85]].forEach(([x,z])=>{const w=mesh(new THREE.CylinderGeometry(.36,.36,.34,14),'#1B2232',x,.61,z);w.rotation.z=Math.PI/2;k.add(w)});
+  const k=kartModel('#E8413A');
+  /* three rivals race along the edges of the road (outside the three lanes, so they never point at an answer). They keep a steady
+     pace and never get far ahead or far behind: what decides the place is the turbo of the right gates. */
+  C.zl=z0;C.ahead=0;C.pl=0;C.rv=[['Zeca','#2E8BF0',-5.75,11.2,0],['Lila','#8B4CF0',5.75,12.2,0],['Tuco','#2DB34A',-5.75,13.2,-6]].map(([n,col,lat,v,dx],i)=>{const g=new THREE.Group(),ch=makeChar(randomLook(i));
+    ch.legL.rotation.x=ch.legR.rotation.x=-1.5;ch.armL.rotation.x=ch.armR.rotation.x=-1.15;g.add(kartModel(col),ch.g);g.rotation.y=Math.PI/2;g.position.set(x0+8+dx,.05,z0+lat);G.add(g);return {n,g,lat,v,x:C.x0+8+dx,cur:0,fin:false}});
   PL.g.add(k);C.kart=k;dropTool();P.set(C.x0+8,.3,C.z0);vy=0;yaw=-Math.PI/2;rotY=Math.PI/2;pitch=.3;camLook=2.6;camera.position.set(P.x-10,5,P.z);kartMission();
   const q=C.qs[0];toast('Para os lados troca de faixa. Para a frente acelera. Para trás freia para pensar.',5200);sayQ(q.text,'Para os lados troca de faixa. Para a frente acelera. Para trás freia.',()=>{if(CH===C&&C.phase==='ready'){C.phase='go';kartMission();sfx.portal();toast('<b>VAI!</b> 🏁',1400)}})}
-function kartMission(){const C=CH,q=C.qs[C.idx];setMission(`<span class="vt">🏎️ KART</span>${C.idx+1}/${C.n} · ${q.text}<small>${C.phase==='ready'?'🗣️ Escute a pergunta... já vai dar a largada':'Lados: troca de faixa. Para a frente: acelera. Para trás: freia para pensar.'}</small>`)}
+function kartModel(col){const k=new THREE.Group(),red=mat(col);k.add(mesh(RBOX(1.5,.5,2.5,.14),red,0,.75,.1),mesh(RBOX(1.1,.35,.8,.12),red,0,.7,1.6),mesh(BOX(1.7,.12,.5),'#1B2232',0,1.25,-1.15),mesh(BOX(.12,.5,.12),'#1B2232',-.6,1,-1.15),mesh(BOX(.12,.5,.12),'#1B2232',.6,1,-1.15),mesh(RBOX(1.3,.5,.2,.06),'#FFC83D',0,1,-1.05));
+  [[-.9,1.15],[.9,1.15],[-.9,-.85],[.9,-.85]].forEach(([x,z])=>{const w=mesh(new THREE.CylinderGeometry(.36,.36,.34,14),'#1B2232',x,.61,z);w.rotation.z=Math.PI/2;k.add(w)});return k}
+const kartPos=()=>`<span class="live" id="k-pos">🏁 ${['','1º','2º','3º','4º'][CH.pl||4]} de 4 · </span>`;
+function kartRivals(dt){const C=CH;let pl=1;C.rv.forEach(r=>{if(!r.fin){let v=r.v;const d=r.x-P.x;if(d>24)v=Math.min(v,C.v*.85);else if(d<-34)v*=1.3;r.cur+=(v-r.cur)*Math.min(1,dt*2);r.x+=r.cur*dt;if(r.x>=C.endX){r.fin=true;C.ahead++;(C.done=C.done||[]).push(r.n)}}
+    r.g.position.x=r.x-C.st.c.x;if(r.fin||r.x>P.x)pl++});if(pl!==C.pl){C.pl=pl;const e=$('#k-pos');if(e)e.textContent=`🏁 ${['','1º','2º','3º','4º'][pl]} de 4 · `;else if(C.idx<C.n)kartMission()}}
+function kartMission(){const C=CH,q=C.qs[C.idx];setMission(`<span class="vt">🏎️ KART</span>${C.idx+1}/${C.n} · ${q.text}<small>${C.phase==='ready'?'🗣️ Escute a pergunta... já vai dar a largada':kartPos()+'Lados: troca de faixa. Para a frente: acelera. Para trás: freia para pensar.'}</small>`)}
 function leaveKart(){const C=CH;if(C.kart){drop(C.kart);C.kart=null}const w=L2W(C.st,-3,0);P.set(w.x,0,w.z);vy=0;yaw=-Math.PI/2;rotY=Math.PI/2;pitch=.38;camLook=1.7;camera.position.set(P.x-10,P.y+5,P.z)}
 /* Speed: forward on the stick accelerates, back brakes to think. Each right gate in a row adds turbo (up to 3 levels); a wrong gate takes it away. */
 function kartDrive(dt,jx,jy){const C=CH;yaw=-Math.PI/2;
@@ -2626,14 +2815,15 @@ function kartDrive(dt,jx,jy){const C=CH;yaw=-Math.PI/2;
     for(const o of C.loot){if(o.m.visible){o.m.rotation.y+=dt*4;if(Math.abs(P.x-o.x)<1.3&&Math.abs(C.lat-o.lat)<1.7){o.m.visible=false;C.coins++;addCoins(1);sfx.coin()}}}
     if(C.streak>0&&(C.fxT=(C.fxT||0)-dt)<=0){C.fxT=.05;spawnFx('ember',P.x-1.5,.9,P.z+(Math.random()-.5)*.8,-3-Math.random()*3,.6+Math.random(),(Math.random()-.5)*1.5,.45,.5+C.streak*.12,0,0)}
     const g=C.gates[C.idx];if(g&&P.x>=g.x)kartGate(clamp(Math.round(C.lat/4)+1,0,2));
-    if(P.x>=C.endX){C.phase='end';leaveKart();return done3D()}}
+    kartRivals(dt);
+    if(P.x>=C.endX){C.phase='end';C.place=1+C.ahead;C.order=(C.done||[]).concat([null],C.rv.filter(r=>!r.fin).sort((a,b)=>b.x-a.x).map(r=>r.n));leaveKart();return done3D()}}
   P.z=C.z0+C.lat;P.y=.3;rotY=Math.PI/2-jx*.28+(C.spin>0?C.spin*14:0);PL.g.position.set(P.x,P.y-.25,P.z);PL.g.rotation.y=rotY;
   PL.legL.rotation.x=PL.legR.rotation.x=-1.5;PL.armL.rotation.x=PL.armR.rotation.x=-1.15;applyAnim(dt);PL.g.position.y=P.y-.25}
 function kartGate(lane){const C=CH,q=C.qs[C.idx],g=C.gates[C.idx],ok=lane===q.ans;record(C.st.id,ok,q.skill);
   g.signs.forEach((s,i)=>{if(i===q.ans||i===lane){kartSign(q.labels[i],i===q.ans)(s.c.getContext('2d'));s.t.needsUpdate=true}});
   if(ok){const g=coinFor(true);C.first++;C.coins+=g;addCoins(g);C.boost=1.6;C.streak++;sfx.ok();confetti(10);toast(`<b>${hostCheer()}</b>${coinTxt(g)}${C.streak>1?` · TURBO x${Math.min(3,C.streak)} 🔥`:''}`,1800)}
   else{if(q.ask)noteErr(q.skill,q.ask,+q.labels[q.ans],+q.labels[lane]);C.spin=.9;C.streak=0;sfx.dizzy();toast(`Era o portão <b>${q.labels[q.ans]}</b>. ${q.explain}`,4200,true)}
-  C.idx++;if(C.idx<C.n){kartMission();if(ok)speak(plain(C.qs[C.idx].text));else later(()=>speak(plain(C.qs[C.idx].text)),2600)}else setMission('<span class="vt">🏎️ KART</span>Agora é só cruzar a CHEGADA! 🏁')}
+  C.idx++;if(C.idx<C.n){kartMission();if(ok)speak(plain(C.qs[C.idx].text));else later(()=>speak(plain(C.qs[C.idx].text)),2600)}else setMission(`<span class="vt">🏎️ KART</span>Agora é só cruzar a CHEGADA! 🏁<small>${kartPos()}Acelere!</small>`)}
 function update3D(dt){if(!CH||paused)return;const t=CH.type;
   if(t==='obby')updateObby();else if(t==='order')updateOrder(dt);else if(t==='shapes')updateShapes();else if(t==='act')updateAct(dt);
   else if(t==='shoot')updateShoot(dt);else if(t==='floor')updateFloor(dt);else if(t==='share')updateShare(dt);else if(t==='build')updateBuild(dt);else if(t==='simon')updateSimon(dt);else if(t==='bus')updateBus(dt);else if(t==='line')updateLine();else if(t==='gol')updateGol(dt)}
@@ -2695,15 +2885,15 @@ function buyQ(t){const have=S.coins,left=have-t.p;
   return {change:false,ans:q.ans,eq:`${q.a} ${q.op} ${q.b} = ${q.ans}`,html:`Para liberar <b>${t.n}</b>, resolva a conta:<br><b class="sum">${q.a} ${q.op} ${q.b} = ?</b>`,
     say:`Quanto é ${q.a} ${q.op==='+'?'mais':'menos'} ${q.b}?`,opts:optNums(q.ans,[q.ans+1,q.ans-1,q.ans+2,q.ans-2,q.ans+10,q.ans-10,alt],0,999,5)}}
 function buyQuiz(t){const tab=shopTab,Q=buyQ(t);
-  openSheet(`<div class="quiz"><div class="h2">Antes de comprar...</div><p>${Q.html}</p><p class="small">Só vale <b>uma</b> resposta: se errar, só depois de ${S.misOn?'outra missão':'outro joguinho'}. Pense com calma!</p>
+  openSheet(`<div class="quiz"><div class="h2">Antes de comprar...</div><p>${Q.html}</p><p class="small">Pense com calma! Se errar, eu mostro a conta e você <b>tenta de novo</b>.</p>
     <div class="btns">${Q.opts.map(v=>`<button class="btn big" data-v="${v}">${v}</button>`).join('')}</div><div class="btns"><button class="btn" id="q-back">Voltar</button><button class="btn icon" id="q-spk" aria-label="Ouvir">🗣️</button></div></div>`);
   $('#q-back').onclick=()=>{sfx.tap();renderShop()};$('#q-spk').onclick=()=>speak(Q.say,null,true,null);speak(Q.say,null,false,null);
   $$('.quiz .btn.big').forEach(b=>b.onclick=()=>{if(!S.edit||owns(tab,t.k)||S.coins<t.p)return renderShop();buySum=null;
     if(+b.dataset.v===Q.ans){S.coins-=t.p;S.owned.push(tab+':'+t.k);if(tab!=='power'){S.look[slotOf(tab)]=t.k;buildPlayer()}S.edit=false;save();hud();sfx.coin();confetti(20);renderShop();playAnim('cheer');toast(`Comprou: <b>${t.n}</b>! ${Q.eq} ✓`,4000,true);return}
-    /* a wrong answer: nothing is bought, and the pass is spent - the next try comes after another round (by then the coins, and so the change, are different) */
-    S.edit=false;save();sfx.bad();playAnim('sad');
-    $('#sheet').innerHTML=`<div class="quiz"><div class="h2">Não foi dessa vez</div><p>A conta era <b>${Q.eq}</b>.</p><p class="small">A compra não foi liberada. ${S.misOn?'Complete outra missão 🎯':'Jogue um joguinho'} para <b>tentar de novo</b>.</p><div class="btns"><button class="btn go" id="q-x">Entendi</button></div></div>`;
-    $('#q-x').onclick=()=>{sfx.tap();renderShop()}})}
+    /* a wrong answer: nothing is bought yet, the sum is shown worked out, and the child may try again (the change is kept) */
+    sfx.bad();playAnim('sad');
+    $('#sheet').innerHTML=`<div class="quiz"><div class="h2">Quase!</div><p>A conta era <b>${Q.eq}</b>.</p><p class="small">Olhe a conta com calma e tente de novo.</p><div class="btns"><button class="btn go" id="q-re">↻ Tentar de novo</button><button class="btn" id="q-x">Voltar</button></div></div>`;
+    $('#q-re').onclick=()=>{sfx.tap();buyQuiz(t)};$('#q-x').onclick=()=>{sfx.tap();renderShop()}})}
 
 /* ================= THE REPORT (parents area): how the child is doing, in teaching terms =================
    For each skill the situation comes from the latest answers (up to twelve are kept), so it follows what the child can do now:
@@ -2799,8 +2989,8 @@ function voiceScript(){const out={},add=(who,...ts)=>{const m=out[who]||(out[who
 function openMenu(){
   openSheet(`<div class="menu"><div class="shop-h" style="padding:0"><span class="h2">Menu</span><button class="xbtn" id="mn-x" aria-label="Fechar">✕</button></div><b>Ir pelo portal até:</b>
     <div class="travel">${STATIONS.map(s=>`<button data-id="${s.id}" style="--c:${s.color}">${s.name}<small>${s.sub} · ★ ${stat(s.id).stars||0} ${MEDAL[S.trophies[s.id]||0]}${resting(s)?' 💤':''}</small></button>`).join('')}<button data-id="__city" style="--c:#5B6475">Cidade dos Números<small>Loja e Sala de Troféus</small></button></div>
-    <div class="btns" style="justify-content:flex-start"><button class="btn gold" id="mn-shop">🛍️ Loja</button><button class="btn" id="mn-cele">🎉 Comemorações</button><button class="btn" id="mn-voz">🗣️ Vozes</button><button class="btn" id="mn-pl">👥 Jogadores</button><button class="btn" id="mn-caps">🔠 ${S.caps?'Letras normais':'LETRAS MAIÚSCULAS'}</button><button class="btn" id="mn-gfx">✨ Visual: ${S.lite?'leve':'bonito'}</button><button class="btn" id="mn-help">❓ Como jogar</button><button class="btn" id="mn-par">👨 Área dos pais</button></div></div>`);
-  $('#mn-pl').onclick=()=>{sfx.tap();openPlayers()};$('#mn-cele').onclick=()=>{sfx.tap();openCeles()};$('#mn-voz').onclick=()=>{sfx.tap();openVoices()};
+    <div class="btns" style="justify-content:flex-start"><button class="btn gold" id="mn-shop">🛍️ Loja</button><button class="btn" id="mn-alb">📒 Álbum</button><button class="btn" id="mn-duel">⚔️ Desafio em dupla</button><button class="btn" id="mn-cele">🎉 Comemorações</button><button class="btn" id="mn-voz">🗣️ Vozes</button><button class="btn" id="mn-pl">👥 Jogadores</button><button class="btn" id="mn-caps">🔠 ${S.caps?'Letras normais':'LETRAS MAIÚSCULAS'}</button><button class="btn" id="mn-gfx">✨ Visual: ${S.lite?'leve':'bonito'}</button><button class="btn" id="mn-help">❓ Como jogar</button><button class="btn" id="mn-par">👨 Área dos pais</button></div></div>`);
+  $('#mn-pl').onclick=()=>{sfx.tap();openPlayers()};$('#mn-alb').onclick=()=>{sfx.tap();openAlbum()};$('#mn-duel').onclick=()=>{sfx.tap();closeSheet();openDuel()};$('#mn-cele').onclick=()=>{sfx.tap();openCeles()};$('#mn-voz').onclick=()=>{sfx.tap();openVoices()};
   $('#mn-gfx').onclick=()=>{sfx.tap();S.lite=!S.lite;save();setQuality(S.lite?0:3);openMenu();toast(S.lite?'Visual leve: o jogo fica mais rápido em aparelhos antigos.':'Visual bonito ligado.',2600)};
   $('#mn-caps').onclick=()=>{sfx.tap();S.caps=!S.caps;save();document.body.classList.toggle('caps',S.caps);layoutTop();openMenu()};
   $('#mn-x').onclick=()=>closeSheet();
@@ -2875,14 +3065,14 @@ function parents(){const nm=esc(S.name||'Jogador'),pc=(f,n)=>n?`${f}/${n} (${Mat
      the mission, the rest of the stations and everything the report is made of go back to the beginning */
   $('#p-rc').onclick=()=>{if(!armRc){armRc=true;$('#p-rc').textContent='Toque de novo para recomeçar';return}
     endRound();S=normalize(Object.assign({},S,{stars:0,st:{},trophies:{},champ:false,sk:{},wk:{},mis:{n:0,list:[]},rest:{},errs:[],days:{}}));dayT=0;save();hud();buildPlayer();STATIONS.forEach(updateSign);updateHall();closeSheet();toast('Jogo recomeçado! A Loja e as comemorações continuam com você. 🎉',3600)};
-  $('#p-rs').onclick=()=>{if(!arm){arm=true;$('#p-rs').textContent='Toque de novo para confirmar';return}endRound();S=normalize({name:S.name,tut:true,sound:S.sound,music:S.music,musStyle:S.musStyle,voice:S.voice,caps:S.caps,breakMin:S.breakMin,misOn:S.misOn,restOn:S.restOn});save();hud();buildPlayer();STATIONS.forEach(updateSign);updateHall();closeSheet();toast('Progresso apagado.')};
+  $('#p-rs').onclick=()=>{if(!arm){arm=true;$('#p-rs').textContent='Toque de novo para confirmar';return}endRound();S=normalize({v:4,name:S.name,tut:true,sound:S.sound,music:S.music,musStyle:S.musStyle,voice:S.voice,caps:S.caps,breakMin:S.breakMin,misOn:S.misOn,restOn:S.restOn});save();hud();buildPlayer();STATIONS.forEach(updateSign);updateHall();closeSheet();toast('Progresso apagado.')};
   if($('#p-del'))$('#p-del').onclick=()=>{if(!armDel){armDel=true;$('#p-del').textContent='Toque de novo para remover';return}try{localStorage.removeItem(KEY)}catch(e){}PF.ids=PF.ids.filter(i=>i!==PF.cur);PF.cur=PF.ids[0];savePF();location.reload()}}
 /* optional reminder to take a break (set in the parents area); it waits for the current challenge to end */
 let playT=0;
 function breakCheck(dt){if(!S.breakMin)return;playT+=dt;if(playT<S.breakMin*60||CH||paused||pendFin)return;playT=0;
   openSheet(`<div class="result"><h2>Hora da pausa! 🧃</h2><p>Você já jogou ${S.breakMin} minutos. Que tal beber água, esticar o corpo e descansar os olhos?</p><div class="btns"><button class="btn go" id="br-ok">Voltei! ▶</button></div></div>`);
   $('#br-ok').onclick=()=>{sfx.tap();closeSheet()};speak('Hora da pausa! Que tal beber água e descansar os olhos?')}
-$('#b-menu').onclick=()=>{sfx.tap();openMenu()};
+$('#b-menu').onclick=()=>{sfx.tap();openMenu()};$('#b-alb').onclick=()=>{sfx.tap();openAlbum()};
 $('#b-sound').onclick=()=>{S.sound=!S.sound;save();hud();if(ambBus)ambBus.gain.setTargetAtTime(S.sound?1:0,actx.currentTime,.3);sfx.tap();toast(S.sound?'Efeitos de som ligados 🔊':'Efeitos de som desligados',1500)};
 /* the music button goes round: rock, calm, off */
 $('#b-music').onclick=()=>{if(!S.music){S.music=true;S.musStyle='rock'}else if(S.musStyle!=='calma')S.musStyle='calma';else S.music=false;save();hud();ensureAudio();musicOn(S.music);toast(!S.music?'Música desligada':S.musStyle==='calma'?'Música calma 🎹':'Rock ligado 🎸',1600)};
@@ -2899,8 +3089,8 @@ function tick(now){requestAnimationFrame(tick);const raw=(now-last)/1000,dt=Math
   if(autoQual&&QUAL>0&&!document.hidden){if(raw>1){qN=0;qT=0}else{qT+=raw;qN++;if(qT>=2.5){if(T>3&&qN/qT<27)setQuality(QUAL-1);qN=0;qT=0}}}
   if(!paused&&!document.hidden)dayT+=dt;
   updatePlayer(dt);updatePet(dt);updateWorld(dt);update3D(dt);updatePortals(dt);updateFx(dt);updateCam(dt);updateNear();breakCheck(dt);renderer.render(scene,camera)}
-function boot(){if(S.lite)setQuality(0);resize();buildPlayer();hud();STATIONS.forEach(updateSign);updateHall();camera.position.set(P.x,P.y+5,P.z+10);requestAnimationFrame(tick);if(!S.tut)openTut()}
-window.__ilhaDebug={CAT,buyQ,speak,friendTalk,FRIEND_ASK,mission,newMission,missionNote,restNote,resting,openMission,talk,parents,openReport,reportData,reportText,skillState,DAY,noteErr,flushTime,set dayT(v){dayT=v},pickVoice,openVoices,voiceScript,voPlan,voKey,voClip,clauses,cleanSpeech,stopSpeech,introText,genSimon,get saying(){return !!sayNode},get sayingWho(){return sayNode?sayNode.who+': '+sayNode.k:''},get VO(){return VO},set VO(v){VO=v},get ptVoice(){return ptVoice},openSiu,playSiu,get siu(){return siuData},get siuBuf(){return !!siuBuf},camera,SCOPE,CELES,HAIR_SHAPES,VOICES,voiceFor,celeSnd,playAnim,celebrate,openCeles,get PL(){return PL},get amb(){return !!ambSea},get camMode(){return camMode},SM,simonLoad:q=>loadSimonQ(q),buildPlayer,set forceVerb(v){forceVerb=v},set rotY(v){rotY=v},get rotY(){return rotY},set timeScale(v){TS=v},get onGround(){return onGround},scene,input,get QUAL(){return QUAL},setQuality,set autoQual(v){autoQual=v},renderer,PLATS,SHAPES,lastSkill:()=>lastSkill,record,starsFor,finishChallenge,flushFin,breakCheck,get keys(){return keys},get camRot(){return camRot},get pendFin(){return pendFin},get PF(){return PF},get CH(){return CH},get standing(){return standing},get yaw(){return yaw},set yaw(v){yaw=v},get WORLD(){return WORLD},P,L2W,STM,FRIENDS,HALL,PORTALS,
+function boot(){if(S.lite)setQuality(0);resize();buildPlayer();hud();STATIONS.forEach(updateSign);updateHall();camera.position.set(P.x,P.y+5,P.z+10);requestAnimationFrame(tick);if(!S.tut)openTut();else if(S.news)openNews()}
+window.__ilhaDebug={drawKit,ALB,ALB_PAGES,albPull,albHave,albDupes,openAlbum,cupNote,cupRival,CUP_STAGES,golShoot,golMeter,openDuel,duelAnswer,duelAdultQ,get DU(){return DU},openNews,normalize,CAT,buyQ,speak,friendTalk,FRIEND_ASK,mission,newMission,missionNote,restNote,resting,openMission,talk,parents,openReport,reportData,reportText,skillState,DAY,noteErr,flushTime,set dayT(v){dayT=v},pickVoice,openVoices,voiceScript,voPlan,voKey,voClip,clauses,cleanSpeech,stopSpeech,introText,genSimon,get saying(){return !!sayNode},get sayingWho(){return sayNode?sayNode.who+': '+sayNode.k:''},get VO(){return VO},set VO(v){VO=v},get ptVoice(){return ptVoice},openSiu,playSiu,get siu(){return siuData},get siuBuf(){return !!siuBuf},camera,SCOPE,CELES,HAIR_SHAPES,VOICES,voiceFor,celeSnd,playAnim,celebrate,openCeles,get PL(){return PL},get amb(){return !!ambSea},get camMode(){return camMode},SM,simonLoad:q=>loadSimonQ(q),buildPlayer,set forceVerb(v){forceVerb=v},set rotY(v){rotY=v},get rotY(){return rotY},set timeScale(v){TS=v},get onGround(){return onGround},scene,input,get QUAL(){return QUAL},setQuality,set autoQual(v){autoQual=v},renderer,PLATS,SHAPES,lastSkill:()=>lastSkill,record,starsFor,finishChallenge,flushFin,breakCheck,get keys(){return keys},get camRot(){return camRot},get pendFin(){return pendFin},get PF(){return PF},get CH(){return CH},get standing(){return standing},get yaw(){return yaw},set yaw(v){yaw=v},get WORLD(){return WORLD},P,L2W,STM,FRIENDS,HALL,PORTALS,
   aim:()=>CH&&CH.type==='shoot'?aimBalloon():null,set pitch(v){pitch=v},step:dt=>{updatePlayer(dt);update3D(dt);updatePortals(dt);updateCam(dt);updateNear()},startMode,enterWorld,leaveWorld,fire,closeSheet,playAnim,get ANIM(){return ANIM},audio:()=>({state:actx&&actx.state,step:mStep,bpm:song.bpm,parts:PARTS.length}),jump:()=>{input.jump=true},checkTrophies,S:()=>S};
 const fontsReady=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('700 40px Fredoka'),document.fonts.load('400 20px Andika')]):Promise.resolve();
 Promise.race([fontsReady,new Promise(r=>setTimeout(r,1800))]).then(()=>{OBBY.boards.forEach((b,k)=>drawBoard(k,'? + ?',false));boot()}).catch(boot);
