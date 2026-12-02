@@ -2,18 +2,20 @@
 
 Jogo educativo em 3D para praticar a matemática do 1º ano do ensino fundamental (BNCC/MEC), no estilo dos jogos de blocos que as crianças adoram.
 
-A criança controla um boneco de blocos numa **cidade central**. Os **portais** levam a 8 mundos, um para cada capítulo do caderno. Cada mundo tem **jogos só dele**: nenhum jogo se repete em dois portais.
+A criança controla um boneco de blocos numa **cidade central**. Os **portais** levam a 8 mundos. Cada mundo tem **jogos só dele**: nenhum jogo se repete em dois portais. Três portais têm 3 jogos e os outros têm 2.
 
 | Mundo | Capítulo | Jogos |
 |---|---|---|
-| Ilha das Contas | Adição e subtração | **Gol de Placa**, **Ônibus dos Números**, **Pulos na Reta**, Obby das Contas (pular sobre o mar), Kart das Contas |
-| Corrida dos Números | A ordem dos números | Corrida dos Cubos; Chão de Lava (antes, depois, entre, maior, menor, de 2 em 2... até 100) |
+| Ilha das Contas | Adição e subtração | **Ônibus dos Números**, **Pulos na Reta**, Obby das Contas (pular sobre o mar): os jogos que mostram o que é somar e tirar |
+| Arena dos Números (no Estádio) | Esportes: ordem e contas | **Gol de Placa** (a Copa dos Números), Corrida dos Cubos, Kart das Contas: os jogos de esporte, que treinam a ordem e as contas |
 | Vila das Posições | Vocabulário fundamental | **Circula e Pinta** (só circular e pintar: em cima, dentro, perto, entre, direita/esquerda, na frente/atrás); O Mestre Mandou (ordens de 1 a 3 passos, pega-pega, esconde-esconde) |
 | Fazenda do 10 | Números até 10 | **Leve ao Cesto** (tudo se responde levando ao cesto: contar, completar 10, padrões, gráfico de colunas, "certeza, talvez, impossível"); **Cestos Iguais** (dividir igualmente e pôr em cada cesto o que a placa pede) |
 | Parque das Formas | Figuras geométricas | Caça às Formas, Tiro às Formas (o único jogo de tiro) |
 | Mercadinho | Nosso dinheiro | **Caixa do Mercado** (pagar, troco, caixa); Atenda os Clientes (o único jogo de entregar a cada pessoa) |
-| Torre do 100 | Números até 39 e até 100 | **Monte o Número** (barras de 10 e cubinhos na caixa); **Quadro do 100** (dezenas, vizinhos, família, de 10 em 10, contas com dezenas) |
+| Torre do 100 | Números até 39 e até 100 | **Monte o Número** (barras de 10 e cubinhos na caixa); **Quadro do 100** (dezenas, vizinhos, família, de 10 em 10, contas com dezenas); Chão de Lava (antes, depois, entre, maior, menor, de 2 em 2... até 100) |
 | Oficina das Medidas | Grandezas e medidas | **Compare e Meça** (lápis, prédios, copos, balança, calendário); Construa a Escada |
+
+Os jogos de contas ficam em dois portais: os que mostram a operação (ônibus, reta, obby) na Ilha das Contas e os de esporte (gol, kart) na Arena. Cada jogo usa o **nível do portal em que está**; os tipos de pergunta guardam o nome próprio (somar, tirar, antes, depois...) onde quer que o jogo esteja, então o relatório por habilidade não muda. A missão continua pedindo um jogo de contas, que pode estar em qualquer um dos dois portais.
 
 ## Recursos
 
@@ -55,6 +57,7 @@ A criança controla um boneco de blocos numa **cidade central**. Os **portais** 
 - **Presente de moedas** (Área dos pais): botões de +50, +100 e +300 moedas, para premiar ou repor as de um progresso perdido; o presente também libera a troca da Loja.
 - **Área dos pais**, protegida por uma conta: desempenho por estação, **semana a semana** e **por habilidade**, aviso de pausa opcional e **cópia de segurança** do progresso (salvar e restaurar um arquivo). **Recomeçar o jogo** volta níveis, estrelas, medalhas, missão e relatório ao começo e guarda as moedas, o que foi comprado na Loja, o visual do boneco e as comemorações; **Apagar progresso** zera tudo.
 - **Bonecos**: blocos de cantos arredondados, mãos com dedos e polegar, orelhas, pescoço, gola, cinto e tênis; rosto com brilho nos olhos, sobrancelhas e bochechas.
+- **Portais**: anel polido que brilha igual em qualquer aparelho, redemoinho de luz girando por dentro, halo, faíscas em volta e luz no chão. Cada portal tem uma cor só dele (vermelho, laranja, verde, amarelo, roxo, rosa, azul e marrom).
 - **Visual**: céu em degradê com sol, mar com ondas, sombras nítidas, flores, arbustos e pedras, e cabelo no boneco (aba Cabelo da Loja). O jogo mede a velocidade do aparelho e **reduz o visual sozinho** se ficar lento; no Menu ☰ dá para escolher **Visual leve**.
 - **Vários jogadores** no mesmo aparelho (Menu ☰ → Jogadores), cada um com seu progresso.
 - Opção de **LETRAS MAIÚSCULAS** em todo o jogo (Menu ☰), para quem ainda lê em letra bastão.

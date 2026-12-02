@@ -58,7 +58,7 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
   const start = (page, id, mi, level) => page.evaluate(([id, mi, level]) => { const D = __ilhaDebug, st = D.STM[id]; D.closeSheet(); if (D.CH) document.querySelector('#m-quit').click(); if (level) { D.S().st[id] = D.S().st[id] || { level: 1, rounds: 0, first: 0, total: 0, stars: 0 }; D.S().st[id].level = level; } D.startMode(st, st.modes[mi]); return D.CH && D.CH.type; }, [id, mi, level]);
   const STATION_IDS = ['contas', 'ordem', 'vocab', 'n10', 'formas', 'dinheiro', 'n100', 'medidas'];
   /* how many games each station offers (the sums station has five) */
-  const MODES = { contas: [0, 1, 2, 3, 4], ordem: [0, 1], vocab: [0, 1], n10: [0, 1], formas: [0, 1], dinheiro: [0, 1], n100: [0, 1], medidas: [0, 1] };
+  const MODES = { contas: [0, 1, 2], ordem: [0, 1, 2], vocab: [0, 1], n10: [0, 1], formas: [0, 1], dinheiro: [0, 1], n100: [0, 1, 2], medidas: [0, 1] };
 
   console.log('Ilha dos Números: smoke tests');
   const page = await open(1024, 768, { tutorial: false });
@@ -165,9 +165,9 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
   });
 
   await test('floor is lava: the "Já sei!" button ends the wait; touching lava costs no heart', async () => {
-    await enter(page, 'ordem');
+    await enter(page, 'n100');
     const r = await page.evaluate(() => {
-      const D = __ilhaDebug, st = D.STM.ordem; D.closeSheet(); if (D.CH) document.querySelector('#m-quit').click(); D.startMode(st, st.modes[1]);
+      const D = __ilhaDebug, st = D.STM.n100; D.closeSheet(); if (D.CH) document.querySelector('#m-quit').click(); D.startMode(st, st.modes[2]);
       const C = D.CH, lava = D.L2W(st, 4.85, 1.85); C.phase = 'play';
       D.P.set(lava.x, 0, lava.z); for (let i = 0; i < 4; i++) D.step(1 / 60); const heartsAfterLava = C.hearts; D.playAnim('cheer');
       const good = C.tiles.find(t => t.ok); D.P.set(good.p.cx, 1, good.p.cz); C.phase = 'play'; for (let i = 0; i < 40; i++) D.step(1 / 60);
@@ -249,9 +249,9 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
   });
 
   await test('floor is lava: a wrong tile at the end of the time costs exactly one heart and the round goes on', async () => {
-    await enter(page, 'ordem');
+    await enter(page, 'n100');
     const r = await page.evaluate(async () => {
-      const D = __ilhaDebug, st = D.STM.ordem; D.timeScale = .01; D.flushFin(); D.closeSheet(); if (D.CH) document.querySelector('#m-quit').click(); D.startMode(st, st.modes[1]);
+      const D = __ilhaDebug, st = D.STM.n100; D.timeScale = .01; D.flushFin(); D.closeSheet(); if (D.CH) document.querySelector('#m-quit').click(); D.startMode(st, st.modes[2]);
       const C = D.CH, run = n => { for (let i = 0; i < n; i++) D.step(1 / 60); }, bad = C.tiles.find(t => !t.ok), good = C.tiles.find(t => t.ok), q0 = C.q;
       C.phase = 'play'; D.P.set(bad.p.cx, 1, bad.p.cz); run(30); C.time = 0; run(2); const afterTime = [C.hearts, C.locked, C.phase];
       D.P.set(good.p.cx, 1, good.p.cz); run(30); const lava = D.L2W(st, 4.85, 1.85); D.P.set(lava.x, 0, lava.z); run(6); const afterLava = C.hearts;
@@ -360,7 +360,7 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
     const ctx = await browser.newContext({ viewport: { width: 800, height: 600 } }); const p = await ctx.newPage(); p.on('pageerror', e => errors.push(e.message));
     await p.addInitScript(() => { if (!localStorage.getItem('ilha-numeros-3d-v1')) localStorage.setItem('ilha-numeros-3d-v1', JSON.stringify({ name: 'Antigo', coins: 12, stars: 4, sound: true, music: true, voice: false, tut: true, look: { skin: 's1', shirt: 'azul', pants: 'jeans', hat: 'bone', pet: 'nenhum' }, owned: ['hat:bone'], st: { contas: { level: 2, rounds: 3, first: 9, total: 14, stars: 6 } }, trophies: { contas: 2, formas: 3 }, champ: false })); });
     await p.goto(base); await p.waitForFunction(() => window.__ilhaDebug);
-    eq(await p.evaluate(() => { const S = __ilhaDebug.S(); return [S.name, S.coins, S.st.contas.level, S.trophies.contas, S.trophies.formas, typeof S.sk, S.edit, S.celes, S.cele, S.misOn && !S.restOn && S.v === 4 && Array.isArray(S.errs) && typeof S.days === 'object' && Object.keys(S.rest).length === 0 && Object.keys(S.album).length === 0 && S.cup.stage === 0, !!document.querySelector('#nw-ok')]; }), ['Antigo', 12, 2, 2, 4, 'object', true, 2, '', true, true], 'old save (its gold cup, stored as 3, becomes 4; the shop pass starts available; one celebration for each station with a medal; the rest after gold starts off; the news are told once)');
+    eq(await p.evaluate(() => { const S = __ilhaDebug.S(); return [S.name, S.coins, S.st.contas.level, S.trophies.contas, S.trophies.formas, typeof S.sk, S.edit, S.celes, S.cele, S.misOn && !S.restOn && S.v === 5 && Array.isArray(S.errs) && typeof S.days === 'object' && Object.keys(S.rest).length === 0 && Object.keys(S.album).length === 0 && S.cup.stage === 0, !!document.querySelector('#nw-ok')]; }), ['Antigo', 12, 2, 2, 4, 'object', true, 2, '', true, true], 'old save (its gold cup, stored as 3, becomes 4; the shop pass starts available; one celebration for each station with a medal; the rest after gold starts off; the news are told once)');
     await p.click('#nw-ok'); eq(await p.evaluate(() => [__ilhaDebug.S().news, document.querySelector('#ov').hidden]), [false, true], 'the news are told only once');
     await p.click('#b-menu'); await p.click('#mn-par');
     const [a, b] = await p.evaluate(() => document.querySelector('#gate p').textContent.match(/\d+/g).map(Number));
@@ -538,7 +538,7 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
   });
 
   await test('mission panel folds away, keeps the clock visible, and peeks on a new question', async () => {
-    const p = await open(1024, 768); await enter(p, 'ordem'); await start(p, 'ordem', 1, 1); await p.waitForTimeout(150);
+    const p = await open(1024, 768); await enter(p, 'n100'); await start(p, 'n100', 2, 1); await p.waitForTimeout(150);
     const box = () => p.evaluate(() => { const m = document.querySelector('#mission').getBoundingClientRect(); return { w: Math.round(m.width), h: Math.round(m.height), min: document.querySelector('#mission').classList.contains('min') }; });
     const open0 = await box(); await p.click('#m-min'); const folded = await box();
     assert(folded.min && folded.w < open0.w * .7 && folded.h <= 52, `folded panel is ${folded.w}x${folded.h}, open was ${open0.w}x${open0.h}`);
@@ -546,7 +546,7 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
     eq(vis, [true, true, true, true, true], 'tag, clock and hearts, quit, listen, saved preference');
     await p.evaluate(() => { const D = __ilhaDebug; D.CH.phase = 'play'; D.CH.time = 9; }); await p.waitForTimeout(1200);
     assert((await box()).min, 'the clock ticking must not reopen a folded panel');
-    await start(p, 'ordem', 0, 1); await p.waitForTimeout(150);
+    await enter(p, 'ordem'); await start(p, 'ordem', 0, 1); await p.waitForTimeout(150);
     assert(!(await box()).min, 'a new question should open the folded panel for a moment');
     await p.click('#m-text'); assert((await box()).min, 'a tap on the text did not fold the panel');
     await p.click('#m-min'); eq([(await box()).min, await p.evaluate(() => __ilhaDebug.S().misMin)], [false, false], 'after opening again');
@@ -583,15 +583,15 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
   });
 
   await test('kart: wrong and right gates are scored once each, and the race ends back on the island', async () => {
-    await enter(page, 'contas');
+    await enter(page, 'ordem');
     const r = await page.evaluate(() => {
-      const D = __ilhaDebug, S = D.S(), st = D.STM.contas, run = n => { for (let i = 0; i < n; i++) D.step(1 / 60); }; D.timeScale = .01; D.flushFin(); D.closeSheet(); if (D.CH) document.querySelector('#m-quit').click();
-      const t0 = S.st.contas ? S.st.contas.total : 0, c0 = S.coins; D.startMode(st, st.modes.find(m => m.k === 'kart')); const C = D.CH, far = Math.hypot(D.P.x - st.c.x, D.P.z - st.c.z) > 100, stays = (run(30), D.P.x);
+      const D = __ilhaDebug, S = D.S(), st = D.STM.ordem, run = n => { for (let i = 0; i < n; i++) D.step(1 / 60); }; D.timeScale = .01; D.flushFin(); D.closeSheet(); if (D.CH) document.querySelector('#m-quit').click();
+      const t0 = S.st.ordem ? S.st.ordem.total : 0, c0 = S.coins; D.startMode(st, st.modes.find(m => m.k === 'kart')); const C = D.CH, far = Math.hypot(D.P.x - st.c.x, D.P.z - st.c.z) > 100, stays = (run(30), D.P.x);
       document.querySelector('#b-menu').click(); document.querySelector('#mn-x').click(); D.S().name = 'Outro'; const before = C.kart.parent; D.buildPlayer(); const kartKept = !!C.kart.parent && C.kart.parent !== before;
       C.phase = 'go'; const pass = lane => { const g = C.gates[C.idx]; C.v = 8; C.lat = (lane - 1) * 4; D.P.x = g.x - .3; run(6); };
       const q0 = C.qs[0]; pass((q0.ans + 1) % 3); const afterWrong = [C.idx, C.first, S.coins - c0]; pass(C.qs[1].ans); const afterRight = [C.idx, C.first, S.coins - c0];
       for (let k = 2; k < 5; k++) pass(C.qs[k].ans); C.v = 8; D.P.x = C.endX - .3; run(6);
-      return { kartKept, far, waitsForStart: Math.abs(stays - (C.x0 + 8)) < .01, afterWrong, afterRight, records: S.st.contas.total - t0, ended: !D.CH, home: Math.hypot(D.P.x - st.c.x, D.P.z - st.c.z) < 20 };
+      return { kartKept, far, waitsForStart: Math.abs(stays - (C.x0 + 8)) < .01, afterWrong, afterRight, records: S.st.ordem.total - t0, ended: !D.CH, home: Math.hypot(D.P.x - st.c.x, D.P.z - st.c.z) < 20 };
     });
     eq(r, { kartKept: true, far: true, waitsForStart: true, afterWrong: [1, 0, 0], afterRight: [2, 1, 1], records: 5, ended: true, home: true }, 'kart race');
     await page.waitForSelector('.result h2', { timeout: 6000 });
@@ -647,10 +647,10 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
   });
 
   await test('football game: the goals are balls on the scoreboard, a button kicks at a number, the goalkeeper saves a wrong one and the board counts, the balls stay in sight at every level on a board fixed on the screen, and levels 2 and 3 compare and ask what is missing', async () => {
-    await enter(page, 'contas');
+    await enter(page, 'ordem');
     const r = await page.evaluate(() => {
-      const D = __ilhaDebug, S = D.S(), st = D.STM.contas, mi = st.modes.findIndex(m => m.k === 'gol'), run = n => { for (let i = 0; i < n; i++) D.step(1 / 60); }, out = {}, quit = () => { D.flushFin(); D.closeSheet(); if (D.CH) document.querySelector('#m-quit').click(); };
-      const play = (L, want) => { let g = 0; do { quit(); S.st.contas = S.st.contas || { level: 1, rounds: 0, first: 0, total: 0, stars: 0 }; S.st.contas.level = L; D.startMode(st, st.modes[mi]); } while (want && !want(D.CH.q) && ++g < 400); return D.CH; };
+      const D = __ilhaDebug, S = D.S(), st = D.STM.ordem, mi = st.modes.findIndex(m => m.k === 'gol'), run = n => { for (let i = 0; i < n; i++) D.step(1 / 60); }, out = {}, quit = () => { D.flushFin(); D.closeSheet(); if (D.CH) document.querySelector('#m-quit').click(); };
+      const play = (L, want) => { let g = 0; do { quit(); S.st.ordem = S.st.ordem || { level: 1, rounds: 0, first: 0, total: 0, stars: 0 }; S.st.ordem.level = L; D.startMode(st, st.modes[mi]); } while (want && !want(D.CH.q) && ++g < 400); return D.CH; };
       const B = document.querySelector('#board'), onScreen = () => { const r = B.getBoundingClientRect(), m = document.querySelector('#mission').getBoundingClientRect(); return !B.hidden && B.firstChild === D.CH.board.c && r.width > 300 && r.top >= m.bottom && r.bottom < innerHeight * .7 && r.left >= 0 && r.right <= innerWidth; };
       const toAsk = C => { const seen = { board: true, max: 0 }; for (let i = 0; i < 1500 && C.ph !== 'ask'; i++) { D.step(1 / 60); if (C.ph === 'move' && !onScreen()) seen.board = false; seen.max = Math.max(seen.max, C.bd.n1); } run(3); return seen; };
       const btns = () => [...document.querySelectorAll('#picks .pk')], btn = v => btns().find(b => +b.textContent === v), kick = (C, v) => { btn(v).click(); D.golShoot(); for (let i = 0; i < 400 && (C.ph === 'kick' || C.ph === 'back'); i++) D.step(1 / 60); run(3); };
@@ -681,8 +681,8 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
       return out;
     });
     /* turning the screen in the middle of a question: the board and the scene change shape, and the question goes on with what was done */
-    { const p = await open(390, 780); await enter(p, 'contas');
-      const a = await p.evaluate(() => { const D = __ilhaDebug, st = D.STM.contas, B = document.querySelector('#board'); D.startMode(st, st.modes.find(m => m.k === 'gol')); const C = D.CH; for (let i = 0; i < 1500 && C.ph !== 'ask'; i++) D.step(1 / 60);
+    { const p = await open(390, 780); await enter(p, 'ordem');
+      const a = await p.evaluate(() => { const D = __ilhaDebug, st = D.STM.ordem, B = document.querySelector('#board'); D.startMode(st, st.modes.find(m => m.k === 'gol')); const C = D.CH; for (let i = 0; i < 1500 && C.ph !== 'ask'; i++) D.step(1 / 60);
         const q = C.q, wrong = q.opts.find(v => v !== q.ans), btn = v => [...document.querySelectorAll('#picks .pk')].find(b => +b.textContent === v); btn(wrong).click(); D.golShoot(); for (let i = 0; i < 400 && (C.ph === 'kick' || C.ph === 'back'); i++) D.step(1 / 60);
         window.__q = q; return [B.className, C.wide, C.tries, C.bz0, B.getBoundingClientRect().width > 300]; });
       await p.setViewportSize({ width: 780, height: 390 }); await p.waitForTimeout(300);
@@ -1019,7 +1019,7 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
     /* a mission saved before the portals were sorted out: the balloons were the 2nd game of the sums portal, the goal the 6th */
     const old = await p.evaluate(() => { localStorage.setItem('ilha-numeros-3d-v1', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('ilha-numeros-3d-v1')), { v: 2, mis: { n: 3, list: [{ id: 'contas', mi: 5, done: false }, { id: 'n10', mi: -1, done: true }, { id: '', mi: -1, done: false }] } }))); });
     await p.reload(); await p.waitForFunction(() => window.__ilhaDebug, null, { timeout: 30000 });
-    eq(await p.evaluate(() => { const D = __ilhaDebug, L = D.mission(); return [D.STM.contas.modes[L[0].mi].k, L[1].done, D.S().mis.n]; }), ['gol', true, 3], 'old mission: the goal is still the goal, and what was done stays done');
+    eq(await p.evaluate(() => { const D = __ilhaDebug, L = D.mission(); return [L[0].id, D.STM[L[0].id].modes[L[0].mi].k, L[1].done, D.S().mis.n]; }), ['ordem', 'gol', true, 3], 'old mission: the goal is still the goal (now in the arena), and what was done stays done');
     await p.context().close();
   });
 
@@ -1042,7 +1042,7 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
   await test('Gol de Placa: the ball waits on the penalty mark, in front of the middle of the goal, on wide and tall screens, and comes back to it after a save', async () => {
     for (const [w, h] of [[1280, 720], [390, 844]]) {
       const p = await open(w, h);
-      await p.evaluate(() => { const D = __ilhaDebug, st = D.STM.contas; D.closeSheet(); D.startMode(st, st.modes.find(m => m.k === 'gol')); });
+      await p.evaluate(() => { const D = __ilhaDebug, st = D.STM.ordem; D.closeSheet(); D.startMode(st, st.modes.find(m => m.k === 'gol')); });
       await p.waitForFunction(() => __ilhaDebug.CH && __ilhaDebug.CH.ph === 'ask', null, { timeout: 45000 });
       const at = () => p.evaluate(() => { const C = __ilhaDebug.CH, b = C.ball.position; return [+(13.5 - b.x).toFixed(2), +b.z.toFixed(2)]; });
       const start = await at();
@@ -1098,16 +1098,16 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
       fin(other, 0, 0); out.noStar = done();                                                   // a round with no star fills nothing
       fin(other, 0, 3); out.free = [L()[2][2], L()[1][2], S.edit];                              // a game the mission does not name fills the free item
       fin(other, 0, 3); out.again = done();                                                     // and a second one fills nothing more
-      fin('contas', M.contas.modes.findIndex(m => m.k === 'kart'), 3); out.wrongGame = [L()[0][2], done()]; // the sums item wants its own game: the kart is not it
+      fin('contas', M.contas.modes.findIndex(m => m.k === 'obby'), 3); out.wrongGame = [L()[0][2], done()]; // the sums item wants its own game: the obby is not it
       fin(weak, 1, 3); out.weak = [L()[1][2], S.edit, document.querySelector('#h-mis').textContent];
       const coins = S.coins, day = D.DAY().m; fin('contas', l0[0][1], 3); const l1 = L();
-      out.done = [S.edit, S.mis.n, done(), S.coins - coins >= 5, D.DAY().m - day, M.contas.modes[l1[0][1]].k !== M.contas.modes[l0[0][1]].k, l1[1][0] !== weak, document.querySelector('#h-mis').textContent];
+      out.done = [S.edit, S.mis.n, done(), S.coins - coins >= 5, D.DAY().m - day, M[l1[0][0]].modes[l1[0][1]].k !== M.contas.modes[l0[0][1]].k, l1[1][0] !== weak && l1[1][0] !== l1[0][0], [l1[0][0], M[l1[0][0]].modes[l1[0][1]].k].join(), document.querySelector('#h-mis').textContent];
       return out; });
-    eq(r, { first: [3, 'contas', 'bus', true, '', '0/3', false], noStar: 0, free: [true, false, false], again: 1, wrongGame: [false, 1], weak: [true, false, '2/3'], done: [true, 1, 0, true, 1, true, true, '0/3'] }, 'mission');
+    eq(r, { first: [3, 'contas', 'bus', true, '', '0/3', false], noStar: 0, free: [true, false, false], again: 1, wrongGame: [false, 1], weak: [true, false, '2/3'], done: [true, 1, 0, true, 1, true, true, 'ordem,gol', '0/3'] }, 'mission'); /* the second mission asks for the goal, which is in the arena */
     /* the mission sheet: three lines, and "Jogar" travels to the station and starts the game it names */
-    await p.click('#b-mis'); const want = await p.evaluate(() => { const D = __ilhaDebug, i = D.mission()[0]; return [document.querySelectorAll('.mrow').length, document.querySelectorAll('.mrow .btn').length, D.STM.contas.modes[i.mi].k]; });
+    await p.click('#b-mis'); const want = await p.evaluate(() => { const D = __ilhaDebug, i = D.mission()[0]; return [document.querySelectorAll('.mrow').length, document.querySelectorAll('.mrow .btn').length, [D.STM[i.id].modes[i.mi].k, i.id]]; });
     eq(want.slice(0, 2), [3, 2], 'lines and play buttons'); await p.click('.mrow .btn[data-k="0"]');
-    await p.waitForFunction(k => __ilhaDebug.CH && __ilhaDebug.CH.type === k && __ilhaDebug.WORLD && __ilhaDebug.WORLD.id === 'contas', want[2], { timeout: 8000 });
+    await p.waitForFunction(([k, id]) => __ilhaDebug.CH && __ilhaDebug.CH.type === k && __ilhaDebug.WORLD && __ilhaDebug.WORLD.id === id, want[2], { timeout: 8000 });
     eq(await p.evaluate(() => { const D = __ilhaDebug; document.querySelector('#b-mis').click(); const out = [[...document.querySelectorAll('.mrow .btn')].every(b => b.disabled), /Termine a rodada/.test(document.querySelector('#sheet').textContent)]; D.closeSheet(); const ch = D.CH; D.STM && document.querySelector('#b-mis').click(); document.querySelectorAll('.mrow .btn').forEach(b => b.click()); D.closeSheet(); return [...out, D.CH === ch]; }), [true, true, true], 'during a round the mission does not take the player elsewhere');
     eq(await p.evaluate(() => { const D = __ilhaDebug, S = D.S(); S.mis.list[1].mi = 7; const L = D.mission(); return [L[1].mi, L[2].mi, L.length]; }), [-1, -1, 3], 'a damaged mission is replaced');
     /* switched off in the parents area: the old rule is back, and the button goes away */
@@ -1126,7 +1126,7 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
       const rest = ids.filter(id => id !== 'formas' && id !== 'n10'); rest.slice(0, -1).forEach(id => fin(id, 1)); out.almost = [D.resting(M.formas), S.rest.formas.need.join()];
       fin(rest[rest.length - 1], 1); out.back = [D.resting(M.formas), D.resting(M.n10), Object.keys(S.rest).length]; D.talk(M.formas); out.open = kinds(); D.closeSheet();
       /* a resting station that the mission asks for can be played from the mission */
-      const mi = D.mission()[0].mi, otherGame = mi === 2 ? 0 : 2; fin('contas', 5, true, otherGame); D.talk(M.contas); out.misBtn = [D.resting(M.contas), !!document.querySelector('#rs-mis'), document.querySelectorAll('.mode').length]; D.closeSheet();
+      const i0 = D.mission()[0], h = i0.id, otherGame = (i0.mi + 1) % M[h].modes.length; fin(h, 5, true, otherGame); D.talk(M[h]); out.misBtn = [D.resting(M[h]), !!document.querySelector('#rs-mis'), document.querySelectorAll('.mode').length]; D.closeSheet();
       /* the parents can switch it off, or release what is resting */
       S.restOn = false; out.off = D.resting(M.contas); S.restOn = true; S.misOn = false; D.parents(); document.querySelector('#p-rs').click(); document.querySelector('#p-rs').click(); out.wiped = [D.S().misOn, D.S().restOn, D.S().mis.n]; D.S().rest = { contas: { need: ['formas'] } }; D.parents(); const btn = document.querySelector('#p-free'); out.btn = [btn.disabled, /\(1\)/.test(btn.textContent)]; btn.click(); out.released = [Object.keys(D.S().rest).length, D.resting(M.contas)]; D.closeSheet();
       return out; });
@@ -1255,8 +1255,8 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
   });
 
   await test('cup: a round of Gol de Placa is a match - a win goes on to the next stage, a loss plays it again, the final gives a title and a golden sticker; each miss at the first try is a goal of the rival', async () => {
-    const p = await open(1024, 768); await enter(p, 'contas');
-    const r = await p.evaluate(() => { const D = __ilhaDebug, S = D.S(), st = D.STM.contas, m = st.modes.find(x => x.k === 'gol'), out = {};
+    const p = await open(1024, 768); await enter(p, 'ordem');
+    const r = await p.evaluate(() => { const D = __ilhaDebug, S = D.S(), st = D.STM.ordem, m = st.modes.find(x => x.k === 'gol'), out = {};
       const r0 = D.cupRival().n, a = D.cupNote(3, 5); out.win = [a.win, S.cup.stage, a.me, a.them, D.cupRival().n !== r0]; const b = D.cupNote(2, 5); out.loss = [b.win, S.cup.stage];
       S.cup.stage = 3; S.album = {}; const c0 = S.coins; D.finishChallenge(st, 5, 5, 0, 1, m, false, false);
       out.champ = [S.cup.stage, S.cup.titles, S.coins - c0 >= 15, /CAMPEÃO/.test(document.querySelector('.result').textContent), Object.keys(S.album).some(k => k % 8 === 0)]; D.closeSheet();
@@ -1273,8 +1273,8 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
   });
 
   await test('kart: three rivals race along the edges, never far ahead or behind, and the place at the finish is shown with the podium (1st place adds a sticker)', async () => {
-    const p = await open(1024, 768); await enter(p, 'contas');
-    const r = await p.evaluate(() => { const D = __ilhaDebug, S = D.S(), st = D.STM.contas, run = n => { for (let i = 0; i < n; i++) D.step(1 / 60); }, out = {}; D.timeScale = .01;
+    const p = await open(1024, 768); await enter(p, 'ordem');
+    const r = await p.evaluate(() => { const D = __ilhaDebug, S = D.S(), st = D.STM.ordem, run = n => { for (let i = 0; i < n; i++) D.step(1 / 60); }, out = {}; D.timeScale = .01;
       D.startMode(st, st.modes.find(m => m.k === 'kart')); let C = D.CH; const x0 = C.rv.map(v => v.x); run(30);
       out.start = [C.rv.length, C.rv.every((v, i) => v.x === x0[i]), C.rv.every(v => Math.abs(v.lat) > 5)];
       C.phase = 'go'; C.v = 0; D.input.jy = 1; run(480); out.band = [C.rv.every(v => v.x > x0[0] + 5), C.rv.every(v => v.x - D.P.x < 40), C.pl, /4º de 4/.test(document.querySelector('#m-text').textContent)];
@@ -1317,6 +1317,36 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
     const r = await p.evaluate(() => { const D = __ilhaDebug, S = D.S(); S.coins = 7; S.edit = false; D.parents(); const n = document.querySelectorAll('.gift').length; document.querySelector('.gift[data-n="300"]').click(); document.querySelector('.gift[data-n="50"]').click();
       return [n, D.S().coins, D.S().edit, document.querySelector('#h-coins').textContent, JSON.parse(localStorage.getItem('ilha-numeros-3d-v1') || '{}').coins]; });
     eq(r.slice(0, 4), [3, 357, true, '357'], 'gift'); await p.context().close();
+  });
+
+  await test('portals: three have three games and the others two - goal and kart are in the arena, the lava floor in the tower; a mission saved before keeps its game, and every mission starts with a game of sums wherever it is', async () => {
+    const p = await open(1024, 768);
+    const r = await p.evaluate(() => { const D = __ilhaDebug, M = D.STM, S = D.S(), ks = id => M[id].modes.map(m => m.k).join(), copy = o => Object.assign(JSON.parse(JSON.stringify(S)), o);
+      const item = (v, id, mi) => { const i = D.normalize(copy({ v, mis: { n: 0, list: [{ id, mi, done: false }, { id: 'n10', mi: -1, done: true }, { id: '', mi: -1, done: false }] } })).mis.list[0]; return i.id + ':' + (M[i.id].modes[i.mi] || {}).k; };
+      const firsts = [], bad = []; for (let n = 0; n < 12; n++) { S.mis.n = n; S.mis.list = []; const L = D.mission(), k = M[L[0].id].modes[L[0].mi].k; firsts.push(k); if (!['obby', 'bus', 'line', 'gol', 'kart'].includes(k) || L[1].id === L[0].id || L[1].id === 'contas' || L[1].mi !== -1) bad.push([n, L[0].id, k, L[1].id]); } S.mis.n = 0; S.mis.list = [];
+      return { sizes: Object.values(M).map(st => st.modes.length).sort().join(''), contas: ks('contas'), ordem: ks('ordem'), n100: ks('n100'), name: [M.ordem.name, M.ordem.sub, M.ordem.world],
+        old: [item(4, 'contas', 0), item(4, 'contas', 1), item(4, 'contas', 2), item(4, 'contas', 3), item(4, 'contas', 4), item(4, 'ordem', 0), item(4, 'ordem', 1)], now: [item(5, 'contas', 1), item(5, 'ordem', 1)], v: D.normalize({}).v,
+        firsts: [...new Set(firsts)].sort().join(), bad }; });
+    eq(r, { sizes: '22222333', contas: 'obby,bus,line', ordem: 'order,gol,kart', n100: 'act,act,floor', name: ['Arena dos Números', 'Esportes: ordem e contas', 'Estádio'],
+      old: ['contas:obby', 'ordem:kart', 'contas:bus', 'contas:line', 'ordem:gol', 'ordem:order', 'n100:floor'], now: ['contas:bus', 'ordem:gol'], v: 5, firsts: 'bus,gol,kart,line,obby', bad: [] }, 'places of the games');
+    /* the sign of the arena and the way in say the new name */
+    await enter(p, 'ordem'); eq(await p.evaluate(() => document.querySelector('#where').textContent), 'Estádio · Arena dos Números', 'where');
+    await p.context().close();
+  });
+
+  await test('portals look: each one has a colour clearly its own, a polished ring and a vortex of light that turns; the names are clear of the ring; walking into one still enters its world', async () => {
+    const p = await open(1024, 768);
+    const r = await p.evaluate(() => { const D = __ilhaDebug, st = Object.values(D.STM), rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), P = D.PORTALS.slice(0, 8);
+      let near = 999; st.forEach((a, i) => st.forEach((b, j) => { if (i < j) near = Math.min(near, Math.hypot(...rgb(a.color).map((v, k) => v - rgb(b.color)[k]))); }));
+      const a0 = P.map(q => q.disc.rotation.z), c0 = P.map(q => q.core.rotation.z); for (let i = 0; i < 30; i++) D.step(1 / 60);
+      const g = P[0].ring.parent, labels = g.children.filter(c => c.isSprite && c.material.blending !== 2).map(c => c.position.y - c.scale.y / 2), top = P[0].ring.position.y + 1.9 + .25;
+      return { n: [st.length, new Set(st.map(s => s.color)).size, near >= 50 /* the two greens there were before stood 28 apart */], ring: P.every(q => q.ring.material.isMeshMatcapMaterial && !!q.ring.material.matcap), rings: new Set(P.map(q => q.ring.material.uuid)).size,
+        light: P.every(q => q.disc.material.blending === 2 && q.core.material.blending === 2 && q.halo.material.blending === 2 && q.sparks.isPoints && !q.disc.material.depthWrite),
+        turns: P.every((q, i) => q.disc.rotation.z > a0[i] && q.core.rotation.z < c0[i]), clear: labels.length === 2 && labels.every(y => y > top) }; });
+    eq(r, { n: [8, 8, true], ring: true, rings: 8, light: true, turns: true, clear: true }, 'portals');
+    await p.evaluate(() => { const D = __ilhaDebug, q = D.STM.dinheiro.portal; D.P.set(q.x, 0, q.z); });
+    await p.waitForFunction(() => __ilhaDebug.WORLD && __ilhaDebug.WORLD.id === 'dinheiro', null, { timeout: 15000 });
+    await p.context().close();
   });
 
   await test('no script errors during the whole run', async () => { eq(errors, [], 'errors'); });
