@@ -2558,41 +2558,52 @@ function golSave(){const C=CH,q=C.q,d=C.bd,K=C.kick;C.defs++;if(!C.tries)C.rg++;
 function nextGol(){CH.idx++;if(CH.idx>=CH.n)return done3D();loadGolQ()}
 
 /* ---- 🦘 PULOS NA RETA: adding is jumping forward on the number line, taking away is jumping back ----
-   Levels 1 and 2: the player stands on the first number and each press of the jump button is one hop (the stick hops too, either way,
-   so a hop too many can be undone); "Cheguei!" checks where they stopped. Level 1 counts the hops on screen, level 2 leaves the counting
-   to the child. Level 3: no hops - walk straight to the number of the answer. The camera stands still and shows the whole line. */
-const LINE={A:6};
+   Every number is a box, with its number on the front, and the player stands on top of the boxes: each press of the jump button is one
+   hop to the next box (the stick hops too, either way, so a hop too many can be undone), and there is no walking, so the player is always
+   on a number. "Cheguei!" checks where they stopped. Level 1 counts the hops on screen and paints the boxes hopped over; level 2 leaves
+   the counting to the child; level 3 has bigger numbers and only asks for the answer. The camera stays close and runs ahead of the
+   player, in the direction of the hops, so the boxes to come are in sight. */
+const LINE={A:6,w:1.9,h:1.2};
 function genLine(L){const add=pickSkill('contas',['retamais','retamenos'])==='retamais',N=L===1?10:20;let a,b;
   if(L===1){b=rnd(1,3);a=add?rnd(0,N-b):rnd(b,N)}else if(L===2){b=rnd(2,5);a=add?rnd(3,N-b):rnd(b+1,N)}else{b=rnd(3,8);a=add?rnd(4,N-b):rnd(b+2,N)}
   const op=add?'+':'−',ans=add?a+b:a-b;return {a,b,op,add,N,ans,eq:`${a} ${op} ${b} = ${ans}`,ask:`${a} ${op} ${b}`,skill:lastSkill}}
 function startLine(st){CH={type:'line',st,n:5,idx:0,first:0,coins:0};loadLineQ()}
-function loadLineQ(){clearArena();const C=CH,G=beginArena(C.st);G.rotation.y=Math.PI/2;const lvl=stat(C.st.id).level,q=genLine(lvl),w=q.N===10?1.9:1.16,B0=-q.N*w/2;
-  Object.assign(C,{q,lvl,skill:q.skill,tries:0,locked:false,w,B0,pos:q.a,hop:lvl<3?{t:1,from:q.a,to:q.a}:null,stick:0,tiles:[]});
-  for(let i=0;i<=q.N;i++){const B=B0+i*w,m=mesh(BOX(2.2,.12,w-.12),i===q.a?'#FFC83D':i%2?'#BFE8FF':'#FFFFFF',LINE.A,.06,B,false);G.add(m);
-    const s=sprite(texOf(g=>{g.fillStyle=i%5===0?'#2E8BF0':'#1B2232';rr(g,24,44,208,168,40);g.fill();bigText(g,String(i),128,134,180,120,'#fff')}),Math.min(1.5,w*1.02),Math.min(1.5,w*1.02));s.position.set(LINE.A-1.95,.8,B);G.add(s);C.tiles.push({m,B})}
-  C.fixCam={x:LINE.A,z:0,ly:1.2,len:q.N*w+3,min:12,up:.3};
-  const p=FW(C.st,LINE.A,B0+q.a*w),f=FW(C.st,LINE.A+6,B0+q.a*w);teleport(p.x,p.z,f.x,f.z);rotY=q.add?Math.PI/2:-Math.PI/2;lineMission();
-  sayQ(lineText(),C.idx===0?(C.hop?'Cada toque no botão de pular é um pulo.':'Ande até o número da resposta.'):'')}
-const lineText=()=>{const q=CH.q;return CH.hop?`${q.ask}: você está no ${q.a}. Dê ${q.b} ${q.b>1?'pulos':'pulo'} para ${q.add?'a frente':'trás'} e toque em Cheguei!`:`${q.ask}: você está no ${q.a}. Ande até o número da resposta e toque em Cheguei!`};
+const lineCol=(i,q)=>i===q.a?'#FFC83D':i%5===0?'#8CCBFF':i%2?'#DFF3FF':'#FFFFFF';
+function loadLineQ(){clearArena();const C=CH,G=beginArena(C.st);G.rotation.y=Math.PI/2;const lvl=stat(C.st.id).level,q=genLine(lvl),w=LINE.w,B0=-q.N*w/2,dir=q.add?1:-1;
+  Object.assign(C,{q,lvl,skill:q.skill,tries:0,locked:false,w,B0,pos:q.a,hop:{t:1,from:q.a,to:q.a},free:lvl===3,stick:0,tiles:[]});
+  for(let i=0;i<=q.N;i++){const B=B0+i*w,side=new THREE.MeshLambertMaterial({color:lineCol(i,q)}),face=new THREE.MeshLambertMaterial({color:lineCol(i,q),map:texOf(g=>{g.fillStyle='#FFFFFF';g.fillRect(0,0,256,176);g.lineWidth=10;g.strokeStyle='rgba(27,34,50,.3)';rr(g,10,10,236,156,30);g.stroke();bigText(g,String(i),128,96,200,138,INK)},256,176)});
+    const m=mesh(RBOX(2.1,LINE.h,w-.16,.12),[side,face,side,side,side,side],LINE.A,LINE.h/2,B);G.add(m);C.tiles.push({m,B})}
+  /* the arrow over the next box to hop to (levels 1 and 2) */
+  C.arrow=sprite(texOf(g=>{g.fillStyle='#22B35E';g.strokeStyle=INK;g.lineWidth=12;g.lineJoin='round';g.beginPath();g.moveTo(96,30);g.lineTo(160,30);g.lineTo(160,130);g.lineTo(212,130);g.lineTo(128,230);g.lineTo(44,130);g.lineTo(96,130);g.closePath();g.fill();g.stroke()}),1.1,1.1);C.arrow.visible=false;G.add(C.arrow);
+  /* a close view: about eight boxes on a wide screen and five on a tall one, centred a little ahead of the player */
+  const span=(innerWidth>innerHeight?8:5)*w;C.fixCam={x:LINE.A,z:B0+(q.a+dir*1.5)*w,ly:1.6,len:span,min:9,up:.2};
+  const p=FW(C.st,LINE.A,B0+q.a*w),f=FW(C.st,LINE.A+6,B0+q.a*w);teleport(p.x,p.z,f.x,f.z);rotY=q.add?Math.PI/2:-Math.PI/2;P.y=LINE.h;lineMission();
+  sayQ(lineText(),C.idx===0?'Cada toque no botão de pular é um pulo para a caixa do lado.':'')}
+const lineText=()=>{const q=CH.q;return CH.free?`${q.ask}: você está no ${q.a}. Pule até o número da resposta e toque em Cheguei!`:`${q.ask}: você está no ${q.a}. Dê ${q.b} ${q.b>1?'pulos':'pulo'} para ${q.add?'a frente':'trás'} e toque em Cheguei!`};
 function lineMission(){const C=CH,q=C.q,n=Math.abs(C.pos-q.a);
-  setMission(`<span class="vt">🦘 PULAR</span>${C.idx+1}/${C.n} · <b>${q.ask}</b>: você está no <b>${q.a}</b>. ${C.hop?`Dê <b>${q.b}</b> ${q.b>1?'pulos':'pulo'} para ${q.add?'a frente ➡':'trás ⬅'}`:'Ande até o número da resposta'} e toque em <b>Cheguei!</b>${C.hop&&C.lvl===1?`<small>Pulos: ${n}</small>`:''}`)}
-/* hop mode: called every frame in place of walking */
+  setMission(`<span class="vt">🦘 PULAR</span>${C.idx+1}/${C.n} · <b>${q.ask}</b>: você está no <b>${q.a}</b>. ${C.free?'Pule até o número da resposta':`Dê <b>${q.b}</b> ${q.b>1?'pulos':'pulo'} para ${q.add?'a frente ➡':'trás ⬅'}`} e toque em <b>Cheguei!</b>${C.lvl===1?`<small>Pulos: ${n}</small>`:''}`)}
+/* level 1: the boxes hopped over are painted green, so the hops can be counted on the line itself */
+function linePaint(){const C=CH,q=C.q,lo=Math.min(q.a,C.pos),hi=Math.max(q.a,C.pos);C.tiles.forEach((t,i)=>{const c=C.lvl===1&&i!==q.a&&i>=lo&&i<=hi?'#9BE8B4':lineCol(i,q);t.m.material.forEach(x=>x.color.set(c))})}
+/* called every frame in place of walking: the player is always on a box, or in the air between two */
 function lineMove(dt,jx){const C=CH,q=C.q,h=C.hop,xOf=i=>C.st.c.x+C.B0+i*C.w,dir=q.add?1:-1;
   const flick=Math.abs(jx)>.6?Math.sign(jx):0,go=input.jump?dir:flick&&flick!==C.stick?flick:0;C.stick=flick;input.jump=false;
-  if(go&&h.t>=1&&!C.locked&&!paused){const to=C.pos+go;if(to>=0&&to<=q.N){h.from=C.pos;h.to=to;h.t=0;C.pos=to;rotY=go>0?Math.PI/2:-Math.PI/2;sfx.jump();const n=Math.abs(to-q.a);if(C.lvl===1&&n)toast(`<b>${n}</b>`,800);lineMission()}else sfx.bad()}
+  if(go&&h.t>=1&&!C.locked&&!paused){const to=C.pos+go;if(to>=0&&to<=q.N){h.from=C.pos;h.to=to;h.t=0;C.pos=to;rotY=go>0?Math.PI/2:-Math.PI/2;sfx.jump();const n=Math.abs(to-q.a);if(C.lvl===1&&n)toast(`<b>${n}</b>`,800);linePaint();lineMission()}else sfx.bad()}
   if(h.t<1)h.t=Math.min(1,h.t+dt/.3);
-  P.set(xOf(h.from)+(xOf(h.to)-xOf(h.from))*h.t,Math.sin(h.t*Math.PI)*1.15,C.st.c.z-LINE.A);vy=0;onGround=h.t>=1;
-  PL.g.position.copy(P);PL.g.rotation.y=rotY;const air=h.t<1;PL.legL.rotation.x=air?.4:0;PL.legR.rotation.x=air?-.4:0;PL.armL.rotation.x=PL.armR.rotation.x=air?Math.PI*.85:0;applyAnim(dt)}
+  P.set(xOf(h.from)+(xOf(h.to)-xOf(h.from))*h.t,LINE.h+Math.sin(h.t*Math.PI)*1.15,C.st.c.z-LINE.A);vy=0;onGround=h.t>=1;
+  PL.g.position.copy(P);PL.g.rotation.y=rotY;const air=h.t<1;PL.legL.rotation.x=air?.4:0;PL.legR.rotation.x=air?-.4:0;PL.armL.rotation.x=PL.armR.rotation.x=air?Math.PI*.85:0;applyAnim(dt);
+  /* the view runs ahead of the player, towards where the hops go */
+  const f=C.fixCam,want=C.B0+clamp(C.pos+dir*1.5,1.5,q.N-1.5)*C.w;f.z+=(want-f.z)*Math.min(1,dt*4);
+  /* the arrow only shows the way of the first hop: after it, counting is up to the child */
+  const nx=C.pos+dir,show=!C.free&&!C.locked&&C.pos===q.a&&h.t>=1&&nx>=0&&nx<=q.N;C.arrow.visible=show;if(show)C.arrow.position.set(LINE.A,LINE.h+3.1+Math.sin(T*5)*.18,C.B0+nx*C.w)}
 function updateLine(){const C=CH,q=C.q;if(C.locked)return hideSure();
-  if(!C.hop){const a=C.st.c.z-P.z,b=P.x-C.st.c.x;C.pos=Math.abs(a-LINE.A)<1.6?clamp(Math.round((b-C.B0)/C.w),0,q.N):-1}
-  if(C.pos>=0&&C.pos!==q.a&&(!C.hop||C.hop.t>=1))showSure('✓ Cheguei!',lineCheck);else hideSure()}
-function lineCheck(){const C=CH,q=C.q,at=C.pos,tile=i=>C.tiles[i].m.material=mat(i===q.ans?'#7CE3A0':'#FF8A80');hideSure();
+  if(C.pos!==q.a&&C.hop.t>=1)showSure('✓ Cheguei!',lineCheck);else hideSure()}
+function lineCheck(){const C=CH,q=C.q,at=C.pos,tile=i=>C.tiles[i].m.material.forEach(x=>x.color.set(i===q.ans?'#7CE3A0':'#FF8A80'));hideSure();
   if(at===q.ans){tile(at);return okRound(null,`<b>${q.eq}</b>`,3400,nextLine)}
   C.tries++;noteErr(C.skill,q.ask,q.ans,at);
   if(C.tries>=2){tile(q.ans);return failRound(`${q.eq}. Do ${q.a}, ${q.b} ${q.b>1?'pulos':'pulo'} para ${q.add?'a frente':'trás'} chegam no <b>${q.ans}</b>.`,5600,nextLine)}
-  hintBad(C.hop?`Você parou no ${at}. Volte ao ${q.a} e conte ${q.b} ${q.b>1?'pulos':'pulo'} para ${q.add?'a frente':'trás'}.`:`O ${at} não é a resposta. Comece no ${q.a} e conte ${q.b} para ${q.add?'a frente':'trás'}.`);
+  hintBad(`Você parou no ${at}. Volte ao ${q.a} e conte ${q.b} ${q.b>1?'pulos':'pulo'} para ${q.add?'a frente':'trás'}.`);
   /* back to the first number for another try */
-  C.pos=q.a;if(C.hop){C.hop.from=C.hop.to=q.a;C.hop.t=1;rotY=q.add?Math.PI/2:-Math.PI/2}else{const p=FW(C.st,LINE.A,C.B0+q.a*C.w);P.set(p.x,0,p.z);vy=0}lineMission()}
+  C.pos=q.a;C.hop.from=C.hop.to=q.a;C.hop.t=1;rotY=q.add?Math.PI/2:-Math.PI/2;linePaint();lineMission()}
 function nextLine(){CH.idx++;if(CH.idx>=CH.n)return done3D();loadLineQ()}
 
 /* ---- 🗣️ O MESTRE MANDOU ----
