@@ -92,6 +92,16 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
         for (const g of ['genFloorOrder']) { const q = G[g](L); if (q.labels.length !== 9 || !q.ok.some(Boolean) || q.ok.every(Boolean) || new Set(q.labels).size !== 9 || q.labels.some(l => +l < 0)) note(`${g} L${L}`, 'tiles', q); }
         for (const g of ['genShareN10', 'genShareMoney']) { const q = G[g](L); if (!q.check(q.sol.map(ix => ix.map(j => q.items[j].v))) || q.items.length > 17) note(`${g} L${L}`, 'solution or item count ' + q.items.length, q); }
         { const q = G.genBuild(L); if (!q.check(q.sol) || q.sol < 1 || q.sol > 12 || q.supply < q.sol) note('genBuild L' + L, 'stairs', q); }
+        { const q = G.genMoney(L), k = 'genMoney L' + L, P = q.goods.map(g => g.p);
+          if (/undefined|NaN|null/.test(q.text + q.hint + q.explain) || q.goods.length !== 6 || P.some(p => !(p >= 1))) note(k, 'text or shelf', q);
+          if (q.kind === 'pick') { if (!q.check(q.sol) || q.sol.length !== q.need) note(k, 'stored solution is rejected', q);
+            /* costing exactly what is in the wallet can be bought */
+            const ex = P.indexOf(q.have); if (q.need === 1 && ex >= 0 && !q.check([ex])) note(k, 'the exact amount is refused', q);
+            if (q.need === 1 && P.some((p, i) => p > q.have && q.check([i]))) note(k, 'something too dear is accepted', q); }
+          else if (q.kind === 'pay') { if (!q.check(q.sol) || new Set(q.sol).size !== q.sol.length || q.wallet.length > 8 || q.T !== q.basket.reduce((a, i) => a + q.goods[i].p, 0)) note(k, 'payment', q); }
+          else if (q.kind === 'num') { if (q.opts.length !== 3 || new Set(q.opts).size !== 3 || !q.opts.includes(q.ans) || q.opts.some(v => v < 0)) note(k, 'options', q); }
+          else if (q.kind === 'cmp') { if (q.groups.length !== 3 || !(q.ans >= 0 && q.ans < 3)) note(k, 'wallets', q); }
+          else note(k, 'kind ' + q.kind, q); }
         { const q = G.genShapeQ(L, null); if (/undefined/.test(q.text) || !q.skill) note('genShapeQ L' + L, 'text', q); }
       }
       return out;
@@ -374,11 +384,57 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
     const r = await page.evaluate(() => {
       const D = __ilhaDebug, st = D.STM.dinheiro; D.closeSheet(); if (D.CH) document.querySelector('#m-quit').click(); D.startMode(st, st.modes[1]);
       const pad = D.CH.pads.pronto, away = D.L2W(st, -4.8, 0), walk = p => { D.P.set(p.x, 0, p.z); for (let i = 0; i < 5; i++) D.step(1 / 60); };
-      walk(away); walk(pad); const ignored = D.CH.tries === 0; walk(D.CH.items[0]); walk(D.CH.friends[0]); walk(away); walk(pad); walk(away); walk(pad);
+      const press = () => { document.querySelector('#b-sure').click(); for (let i = 0; i < 2; i++) D.step(1 / 60); };
+      walk(away); walk(pad); const ignored = D.CH.tries === 0; walk(D.CH.items[0]); press(); walk(D.CH.friends[0]); press(); walk(away); walk(pad); walk(away); walk(pad);
       return { ignored, tries: D.CH.tries, locked: D.CH.locked, ok: D.CH.q.check(D.CH.friends.map(f => f.items.map(o => o.v))) };
     });
     eq(r, { ignored: true, tries: 2, locked: true, ok: true }, 'PRONTO with nothing delivered is ignored; then state after two wrong checks');
     await page.evaluate(() => document.querySelector('#m-quit').click());
+  });
+
+  await test('market clients: money is picked up and put down with buttons, and a client gives back a wrong amount', async () => {
+    await enter(page, 'dinheiro');
+    const r = await page.evaluate(() => {
+      const D = __ilhaDebug, st = D.STM.dinheiro, run = n => { for (let i = 0; i < n; i++) D.step(1 / 60); }; D.closeSheet(); if (D.CH) document.querySelector('#m-quit').click(); D.startMode(st, st.modes[1]);
+      const C = D.CH, b1 = document.querySelector('#b-sure'), b2 = document.querySelector('#b-sure2'), walk = p => { D.P.set(p.x, 0, p.z); run(5); }, o = C.items[0], f = C.friends[0], away = D.L2W(st, -4.8, 6);
+      /* the button that offers something, whichever of the two it is on */
+      const btn = re => [b1, b2].find(b => !b.hidden && re.test(b.textContent)), tap = re => { const b = btn(re); if (b) { b.click(); run(2); } return !!b; };
+      walk(away); const idle = b1.hidden && b2.hidden;
+      walk(o); const walkedOver = C.held.length, offer = tap(/Pegar R\$/), held = C.held.length;
+      const drop = tap(/Soltar/), dropped = [C.held.length, o.state]; walk(o); tap(/Pegar R\$/);
+      walk(f); const give = tap(/Entregar/), given = [C.held.length, f.items.length];
+      const back = tap(/de volta/), tookBack = [C.held.length, f.items.length], live = document.querySelector('#m-text').textContent;
+      return { idle, walkedOver, offer, held, drop, dropped, give, given, back, tookBack, live: live.includes('Na mão: R$ ' + o.v), tries: C.tries };
+    });
+    eq(r, { idle: true, walkedOver: 0, offer: true, held: 1, drop: true, dropped: [0, 'ground'], give: true, given: [0, 1], back: true, tookBack: [1, 0], live: true, tries: 0 }, 'buttons of the market clients');
+    await page.evaluate(() => document.querySelector('#m-quit').click());
+  });
+
+  await test('quitanda: a tap on a crate picks it, the exact amount can be bought, and money on the counter can be taken back', async () => {
+    await enter(page, 'dinheiro');
+    const r = await page.evaluate(() => {
+      const D = __ilhaDebug, st = D.STM.dinheiro, run = n => { for (let i = 0; i < n; i++) D.step(1 / 60); }, S = D.S(); D.timeScale = .01;
+      const begin = (lv, want) => { let g = 0; S.st.dinheiro = S.st.dinheiro || { level: 1, rounds: 0, first: 0, total: 0, stars: 0 }; S.st.dinheiro.level = lv;
+        do { D.flushFin(); D.closeSheet(); if (D.CH) document.querySelector('#m-quit').click(); D.startMode(st, st.modes[0]); } while (!want(D.CH.q) && ++g < 400); run(30); return D.CH; };
+      /* a real tap on the screen, where the crate is drawn */
+      const tapCrate = k => { const c = D.CH.crates[k], v = c.sp.getWorldPosition(new D.camera.position.constructor()).project(D.camera), x = (v.x + 1) / 2 * innerWidth, y = (1 - v.y) / 2 * innerHeight, t = document.querySelector('#touch');
+        t.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 7, clientX: x, clientY: y, bubbles: true, pointerType: 'touch', isPrimary: true })); t.dispatchEvent(new PointerEvent('pointerup', { pointerId: 7, clientX: x, clientY: y, bubbles: true, pointerType: 'touch', isPrimary: true })); };
+      const out = {};
+      let C = begin(1, q => q.kind === 'pick' && q.goods.some(g => g.p === q.have) && q.goods.some(g => g.p > q.have));
+      const q = C.q, dear = q.goods.findIndex(g => g.p > q.have), exact = q.goods.findIndex(g => g.p === q.have);
+      out.body = document.body.classList.contains('shop'); out.hidden = !D.PL.g.visible;
+      tapCrate(dear); out.picked = C.sel.slice(); tapCrate(dear); out.unpicked = C.sel.length;
+      tapCrate(dear); document.querySelector('#sh-ok').click(); out.wrong = [C.tries, C.locked];
+      tapCrate(exact); out.swapped = C.sel.slice(); document.querySelector('#sh-ok').click(); out.exact = [C.tries, C.locked];
+      C = begin(2, q => q.kind === 'pay'); const p = C.q, extra = p.wallet.findIndex((v, i) => !p.sol.includes(i));
+      document.querySelector(`#shopP .mn.w[data-i="${extra}"]`).click(); const onDesk = C.desk.slice(); document.querySelector(`#shopP .mn.d[data-i="${extra}"]`).click(); out.desk = [onDesk.length, C.desk.length];
+      p.sol.forEach(i => document.querySelector(`#shopP .mn.w[data-i="${i}"]`).click()); document.querySelector('#sh-ok').click(); out.paid = [C.tries, C.locked];
+      C = begin(3, q => q.kind === 'num' && q.show === 'troco'); const n = C.q; [...document.querySelectorAll('#shopP .pk')].find(b => +b.dataset.o !== n.opts.indexOf(n.ans)).click(); out.troco = [C.tries, C.locked];
+      document.querySelectorAll('#shopP .pk')[n.opts.indexOf(n.ans)].click(); out.troco.push(C.locked);
+      document.querySelector('#m-quit').click(); out.after = [document.body.classList.contains('shop'), document.querySelector('#shopP').hidden, D.PL.g.visible]; D.timeScale = 1;
+      return out;
+    });
+    eq(r, { body: true, hidden: true, picked: r.picked.length === 1 ? r.picked : ['one crate'], unpicked: 0, wrong: [1, false], swapped: r.swapped.length === 1 ? r.swapped : ['one crate'], exact: [1, true], desk: [1, 0], paid: [0, true], troco: [1, false, true], after: [false, true, true] }, 'quitanda flow');
   });
 
   await test('a round with nothing right at the first try gives no star, no bonus and no medal', async () => {
@@ -488,7 +544,12 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
           else if (s.k === 'hide') { const h = D.SM.hides.find(h => h.w === s.w), o = L(h.A, h.B), dx = o.x - C.master.x, dz = o.z - C.master.z, d = Math.hypot(dx, dz); go(o.x + dx / d * (h.r + 1.3), o.z + dz / d * (h.r + 1.3)); for (let i = 0; i < 60 * 8 && live(); i++) D.step(1 / 60); }
           else if (s.k === 'flee') { for (let i = 0; i < 60 * 9 && live(); i++) { const f = C.kids.find(f => f.chase); if (f && i % 20 === 0) { const w = L(f.x > st.c.x + 5 ? -3 : 13, f.z > st.c.z ? -10 : 10); D.P.set(w.x, 0, w.z); } D.step(1 / 60); } }
           else if (s.k === 'statue') { for (let i = 0; i < 60 * 5 && live(); i++) D.step(1 / 60); } }
-        else if (C.type === 'share') { C.q.sol.forEach((ix, i) => { ix.forEach(j => { const o = C.items[j]; go(o.x, o.z); }); const f = C.friends[i]; go(f.x, f.z); }); const a = L(-6, 0); go(a.x, a.z); go(C.pads.pronto.x, C.pads.pronto.z); }
+        else if (C.type === 'share') { const press = () => { document.querySelector('#b-sure').click(); run(2); }; C.q.sol.forEach((ix, i) => { ix.forEach(j => { const o = C.items[j]; go(o.x, o.z); if (C.manual) press(); }); const f = C.friends[i]; go(f.x, f.z); if (C.manual) press(); }); const a = L(-6, 0); go(a.x, a.z); go(C.pads.pronto.x, C.pads.pronto.z); }
+        else if (C.type === 'shop') { const q = C.q, P = document.querySelector('#shopP');
+          if (q.kind === 'pick') { q.sol.forEach(k => D.shopPick(k)); P.querySelector('#sh-ok').click(); }
+          else if (q.kind === 'pay') { q.sol.forEach(i => P.querySelector(`.mn.w[data-i="${i}"]`).click()); P.querySelector('#sh-ok').click(); }
+          else if (q.kind === 'num') P.querySelectorAll('.pk')[q.opts.indexOf(q.ans)].click();
+          else P.querySelectorAll('.wal')[q.ans].click(); run(2); }
         else if (C.type === 'build') { let need = C.q.sol - C.steps.length; for (const o of C.items) { if (need <= 0) break; if (o.state === 'ground') { go(o.x, o.z); need--; } } const a = L(-6, 6); go(a.x, a.z); go(C.pads.put.x, C.pads.put.z); go(a.x, a.z); go(C.pads.pronto.x, C.pads.pronto.z); }
         else if (C.type === 'act') { const q = C.q, off = L(-6, -6);
           if (q.verb === 'jump') { const t = C.targets[q.ans]; D.P.set(t.x, 1.4, t.z); for (let i = 0; i < 60 && !C.locked; i++) D.step(1 / 60); }
@@ -562,11 +623,11 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
   });
 
   await test('hammer, football and basket: a wrong pick gives a hint, the right one ends the question', async () => {
-    await enter(page, 'dinheiro');
+    await enter(page, 'n100');
     for (const verb of ['smash', 'kick', 'throw']) {
       const r = await page.evaluate(async verb => {
-        const D = __ilhaDebug, st = D.STM.dinheiro, run = n => { for (let i = 0; i < n; i++) D.step(1 / 60); }, press = () => document.querySelector('#b-sure').click(); let g = 0; D.forceVerb = verb; D.timeScale = .01; D.S().st.dinheiro.level = 2;
-        do { D.flushFin(); D.closeSheet(); if (D.CH) document.querySelector('#m-quit').click(); D.startMode(st, st.modes[0]); } while (D.CH.q.verb !== verb && ++g < 300);
+        const D = __ilhaDebug, st = D.STM.n100, run = n => { for (let i = 0; i < n; i++) D.step(1 / 60); }, press = () => document.querySelector('#b-sure').click(); let g = 0; D.forceVerb = verb; D.timeScale = .01; D.S().st.n100 = D.S().st.n100 || { level: 1, rounds: 0, first: 0, total: 0, stars: 0 }; D.S().st.n100.level = 2;
+        do { D.flushFin(); D.closeSheet(); if (D.CH) document.querySelector('#m-quit').click(); D.startMode(st, st.modes[1]); } while (D.CH.q.verb !== verb && ++g < 300);
         const C = D.CH, q = C.q, wait = ms => new Promise(r => setTimeout(r, ms)), label = () => document.querySelector('#b-sure').textContent;
         const tryOn = async t => {
           if (verb === 'smash') { D.P.set(t.x - 2, 0, t.z); run(6); const l = label(); press(); await wait(260); run(2); return l; }
