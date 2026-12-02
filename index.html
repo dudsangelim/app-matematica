@@ -3033,6 +3033,9 @@ function parents(){const nm=esc(S.name||'Jogador'),pc=(f,n)=>n?`${f}/${n} (${Mat
     <label class="ck"><input type="checkbox" id="p-mis"${S.misOn?' checked':''}><span><b>Missão 🎯</b>: o jogo escolhe 3 rodadas (uma de contas, uma na área mais fraca, uma livre). Só a missão completa libera a troca da Loja. Desligada, qualquer rodada com estrela libera.</span></label>
     <label class="ck"><input type="checkbox" id="p-rest"${S.restOn?' checked':''}><span><b>Descanso do ouro 💤</b>: a estação em que a criança ganha ouro numa rodada fica em espera até ela ganhar uma medalha em cada uma das outras. Os jogos da missão continuam liberados.</span></label>
     <div class="btns" style="justify-content:flex-start"><button class="btn" id="p-free"${Object.keys(S.rest).length?'':' disabled'}>Liberar os jogos em descanso (${Object.keys(S.rest).length})</button></div>
+    <div class="sec">Presente</div>
+    <div class="small" style="margin-bottom:8px">Dê moedas de presente (por exemplo, para repor as de um progresso perdido). ${nm} tem agora <b>🪙 ${S.coins}</b>.</div>
+    <div class="btns" style="justify-content:flex-start">${[50,100,300].map(n=>`<button class="btn gift" data-n="${n}">🎁 +${n} moedas</button>`).join('')}</div>
     <div class="sec">Por estação</div>
     <div class="tbl"><table><thead><tr><th>Capítulo</th><th>Estação</th><th>Nível</th><th>Rodadas</th><th>De primeira</th><th>Troféu</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.s.sub}</td><td>${r.s.name}</td><td>${r.t.level}/3</td><td>${r.t.rounds}</td><td>${pc(r.t.first,r.t.total)}</td><td>${(MEDAL[S.trophies[r.s.id]||0]||'—')}</td></tr>`).join('')}</tbody></table></div>
     <div class="sec">Semana a semana (acertos de primeira)</div>
@@ -3053,6 +3056,7 @@ function parents(){const nm=esc(S.name||'Jogador'),pc=(f,n)=>n?`${f}/${n} (${Mat
   $('#p-x').onclick=()=>closeSheet();$('#p-rep').onclick=()=>{sfx.tap();openReport()};
   $('#p-mis').onchange=e=>{S.misOn=e.target.checked;save();hud();toast(S.misOn?'Missão ligada: só ela libera a troca da Loja.':'Missão desligada: qualquer rodada com estrela libera a troca.',3200)};
   $('#p-rest').onchange=e=>{S.restOn=e.target.checked;save();STATIONS.forEach(updateSign);toast(S.restOn?'Descanso do ouro ligado.':'Descanso do ouro desligado: todos os jogos ficam abertos.',3200)};
+  $$('.gift').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;S.coins+=n;S.edit=true;save();hud();sfx.coin();parents();toast(`Presente entregue: +${n} 🪙. A troca da Loja também está liberada.`,3200)});
   $('#p-free').onclick=()=>{S.rest={};save();STATIONS.forEach(updateSign);parents();toast('Todos os jogos estão liberados.',2600)};
   $('#nm').onsubmit=e=>{e.preventDefault();const v=$('#nm-in').value.trim();if(v){S.name=v.slice(0,14);save();hud();buildPlayer();toast('Nome salvo!')}};
   $('#p-br').onchange=e=>{S.breakMin=+e.target.value;playT=0;save();toast(S.breakMin?`Aviso de pausa a cada ${S.breakMin} minutos.`:'Aviso de pausa desligado.')};

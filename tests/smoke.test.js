@@ -1311,6 +1311,13 @@ const eq = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg
     await p.context().close();
   });
 
+  await test('parents: a gift of coins is added to the ones the child has, and frees the change in the shop', async () => {
+    const p = await open(1024, 768);
+    const r = await p.evaluate(() => { const D = __ilhaDebug, S = D.S(); S.coins = 7; S.edit = false; D.parents(); const n = document.querySelectorAll('.gift').length; document.querySelector('.gift[data-n="300"]').click(); document.querySelector('.gift[data-n="50"]').click();
+      return [n, D.S().coins, D.S().edit, document.querySelector('#h-coins').textContent, JSON.parse(localStorage.getItem('ilha-numeros-3d-v1') || '{}').coins]; });
+    eq(r.slice(0, 4), [3, 357, true, '357'], 'gift'); await p.context().close();
+  });
+
   await test('no script errors during the whole run', async () => { eq(errors, [], 'errors'); });
 
   await browser.close(); server.close();
