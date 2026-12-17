@@ -586,6 +586,7 @@ let agendada = null;
 function agendar(seg) {
   desbloquear(); fecharPais();
   clearTimeout(agendada); tela('espera');
+  try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {}
   $('esperaInfo').textContent = '';
   agendada = setTimeout(receber, seg * 1000);
 }
