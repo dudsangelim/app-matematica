@@ -111,6 +111,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .grupo button.perigo{color:#ff3b30}
 .rot{color:#6d6d72;font-size:15px;text-align:right}
 .nota{font-size:13px;color:#6d6d72;margin:6px 16px 0;line-height:1.4}
+#painel .campo{display:block}#painel .campo input{width:100%;font-size:16px;padding:8px 0;border:0;background:transparent;color:inherit;-webkit-user-select:text;user-select:text}
 .conversa{display:block!important;font-size:15px;line-height:1.45}
 .conversa p{margin:4px 0}
 .conversa .n{color:#b3202b}
@@ -219,7 +220,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div><span>Voz do Papai Noel</span><span class="rot" id="stVoz">carregando...</span></div>
     <div><span>Personalizado para</span><span class="rot" id="stNome">-</span></div>
     <div><span>Ouvir a criança</span><span class="rot" id="stMic">-</span></div>
+    <div><span>Conversa</span><span class="rot" id="stVivo">gravada</span></div>
   </div>
+  <h2>Papai Noel ao vivo (ElevenLabs)</h2>
+  <div class="grupo">
+    <label class="campo"><input id="agenteId" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cole aqui o código do agente (agent_...)"></label>
+    <button id="salvaAgente">Salvar e usar ao vivo</button>
+    <button id="usaGravada">Usar a versão gravada</button>
+  </div>
+  <p class="nota">Ao vivo, o Papai Noel ouve e responde sozinho, sem tocar para falar. O código fica só neste aparelho. Se a ligação ao vivo não conectar, toca a versão gravada.</p>
   <h2>Testar</h2>
   <div class="grupo">
     <button id="testeVoz">Ouvir a voz do Papai Noel</button>
@@ -230,7 +239,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <h2>Ligações</h2>
   <div class="grupo" id="historico"></div>
   <div class="grupo" style="margin-top:12px"><button class="perigo" id="apagar">Apagar histórico</button></div>
-  <p class="nota">O histórico fica só neste aparelho. Nada do que a criança fala é enviado para nenhum servidor: o reconhecimento de fala é o do próprio iPhone.</p>
+  <p class="nota">O histórico fica só neste aparelho. Na versão gravada, nada do que a criança fala sai do iPhone. Ao vivo, a voz vai para o ElevenLabs, que responde como Papai Noel.</p>
   <h2>Se o Papai Noel não ouvir</h2>
   <p class="nota">Abra no Safari. Na primeira ligação, toque em Permitir para o microfone e o reconhecimento de fala. Se não aparecer o pedido, confira em Ajustes &gt; Apps &gt; Safari &gt; Microfone, e se o Ditado está ligado em Ajustes &gt; Geral &gt; Teclado. Se ainda assim não ouvir, aparece um botão "Toque aqui e fale" ou uma caixa de texto.</p>
 </div>
@@ -321,11 +330,16 @@ async function carregar() {
   } catch (e) { $('stVoz').textContent = 'sem internet: usando a voz do aparelho'; }
   try { await carregarPessoal(); } catch (e) { estado.pessoal = null; }
   $('stNome').textContent = estado.nomePessoal || 'não configurado';
+  mostrarVivo(); if (aoVivo()) carregarLib().catch(() => {});
 }
 function b64url(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
 async function carregarPessoal() {
-  const m = location.hash.match(/^#k=([A-Za-z0-9_-]{20,})$/);
-  if (m) { try { localStorage.setItem(CHAVE, m[1]); } catch (e) {} history.replaceState(null, '', location.pathname); }
+  const hp = new URLSearchParams(location.hash.slice(1));
+  const ag = hp.get('a');
+  if (ag && /^agent_[A-Za-z0-9]{8,}$/.test(ag)) { try { localStorage.setItem(AGENTE, ag); localStorage.removeItem(AO_VIVO); } catch (e) {} }
+  const m = (hp.get('k') || '').match(/^([A-Za-z0-9_-]{20,})$/);
+  if (m) { try { localStorage.setItem(CHAVE, m[1]); } catch (e) {} }
+  if (location.hash.length > 1) history.replaceState(null, '', location.pathname);
   let chave = m ? m[1] : null;
   if (!chave) try { chave = localStorage.getItem(CHAVE); } catch (e) {}
   if (!chave || !crypto.subtle) return;
@@ -542,6 +556,68 @@ async function conversa() {
   }
 }
 
+/* ---------- Papai Noel ao vivo (ElevenLabs Agents) ---------- */
+const AGENTE = 'pn_agente', AO_VIVO = 'pn_aovivo', LIB = 'vendor/elevenlabs-client-1.44.0.js';
+function agente() { try { return localStorage.getItem(AGENTE) || ''; } catch (e) { return ''; } }
+function aoVivo() { try { return !!agente() && localStorage.getItem(AO_VIVO) !== '0'; } catch (e) { return false; } }
+function mostrarVivo() { $('stVivo').textContent = aoVivo() ? 'ao vivo' : 'gravada'; $('agenteId').value = agente(); }
+let libEL = null;
+function carregarLib() {
+  if (window.ElevenLabsClient) return Promise.resolve(window.ElevenLabsClient);
+  if (!libEL) libEL = new Promise((ok, falha) => {
+    const s = document.createElement('script'); s.src = LIB;
+    s.onload = () => window.ElevenLabsClient ? ok(window.ElevenLabsClient) : falha(new Error('lib'));
+    s.onerror = () => { libEL = null; falha(new Error('lib')); };
+    document.head.appendChild(s);
+  });
+  return libEL;
+}
+async function pedirMicrofone() {   /* dentro do toque: o pedido de permissão aparece já ao ligar */
+  try { const m = await navigator.mediaDevices.getUserMedia({ audio: true }); m.getTracks().forEach(t => t.stop()); return true; } catch (e) { return false; }
+}
+async function conectarAoVivo(c) {   /* true quando o Papai Noel atendeu ao vivo */
+  try {
+    const { Conversation } = await carregarLib();
+    if (ligacao !== c) return false;
+    let pronto, falhou;
+    const conectou = new Promise((a, b) => { pronto = a; falhou = b; });
+    const tempo = setTimeout(() => falhou(new Error('demorou')), 15000);
+    const sessao = await Conversation.startSession({
+      agentId: agente(),
+      connectionType: 'webrtc',
+      onConnect: () => { clearTimeout(tempo); pronto(); },
+      onDisconnect: () => { if (!c.inicio) falhou(new Error('caiu')); else if (ligacao === c) encerrar(); },
+      onError: (msg) => { if (!c.inicio) falhou(new Error(String(msg))); },
+      onModeChange: ({ mode }) => {
+        if (ligacao !== c) return;
+        const fala = mode === 'speaking';
+        $('palco').className = 'palco ' + (fala ? 'falando' : 'ouvindo');
+        dica(fala ? '<b>Papai Noel</b> está falando...' : 'Pode falar! O <b>Papai Noel</b> está ouvindo');
+      },
+      onMessage: (m) => { const t = (m.message || '').trim(); if (t) c.falas.push({ q: (m.role === 'user' || m.source === 'user') ? 'l' : 'n', t }); },
+    });
+    c.sessao = sessao;
+    await conectou;
+    if (ligacao !== c) { sessao.endSession().catch(() => {}); return false; }
+    try { sessao.setVolume({ volume: 1 }); } catch (e) {}
+    if (mudo) try { sessao.setMicMuted(true); } catch (e) {}
+    c.vivo = true;
+    c.limite = setTimeout(() => { if (ligacao === c) encerrar(); }, 10 * 60 * 1000);
+    return true;
+  } catch (e) {
+    console.warn('ao vivo falhou', e);
+    if (c.sessao) { c.sessao.endSession().catch(() => {}); c.sessao = null; }
+    return false;
+  }
+}
+async function atenderAoVivo(c, temMic) {
+  dica('Conectando com o Polo Norte...');
+  const ok = temMic && await conectarAoVivo(c);
+  if (ligacao !== c) return;
+  atender(c);
+  if (!ok) { dica(''); conversa(); }   /* sem conexão: a versão gravada assume */
+}
+
 function comecarChamada() {
   const c = { id: Date.now(), inicio: null, falas: [], cancelaEscuta: null };
   ligacao = c; mudo = false;
@@ -560,6 +636,16 @@ async function ligar() {
   desbloquear();
   const c = comecarChamada();
   $('estado').textContent = 'chamando...'; dica('');
+  if (aoVivo()) {
+    const mic = pedirMicrofone();
+    carregarLib().catch(() => {});
+    tocarTom('chamando', true);
+    const temMic = await mic;
+    await new Promise(r => setTimeout(r, 4500));
+    if (ligacao !== c) return;
+    pararTom(); tocarTom('guizos');
+    return atenderAoVivo(c, temMic);
+  }
   tocarTom('chamando', true);
   const espera = Date.now();
   while (Date.now() - espera < 6500 || (!estado.carregado && Date.now() - espera < 25000)) { await new Promise(r => setTimeout(r, 250)); if (ligacao !== c) return; }
@@ -570,12 +656,13 @@ async function ligar() {
 function encerrar() {
   const c = ligacao; if (!c) return;
   ligacao = null;
-  clearInterval(c.timer); pararTom(); vozEl.pause(); try { speechSynthesis.cancel(); } catch (e) {}
+  clearInterval(c.timer); clearTimeout(c.limite); pararTom(); vozEl.pause();
+  if (c.sessao) { const s = c.sessao; c.sessao = null; s.endSession().catch(() => {}); } try { speechSynthesis.cancel(); } catch (e) {}
   if (c.cancelaEscuta) c.cancelaEscuta();
   try { c.trava && c.trava.release(); } catch (e) {}
   tocarTom('fim');
   const dur = c.inicio ? Math.floor((Date.now() - c.inicio) / 1000) : 0;
-  if (c.inicio) salvarLog({ quando: c.inicio, dur, falas: c.falas });
+  if (c.inicio) salvarLog({ quando: c.inicio, dur, falas: c.falas, vivo: !!c.vivo });
   $('fimInfo').textContent = 'Chamada encerrada' + (dur ? ' · ' + Math.floor(dur / 60) + ':' + String(dur % 60).padStart(2, '0') : '');
   tela('fim');
   setTimeout(() => { if (!ligacao && $('fim').classList.contains('ativa')) tela('contato'); }, 3000);
@@ -597,13 +684,17 @@ function relogio() {
 }
 relogio(); setInterval(relogio, 10000);
 function receber() { agendada = null; tela('recebendo'); tocarTom('toque', true); }
-$('aceitar').onclick = () => { desbloquear(); pararTom(); const c = comecarChamada(); atender(c); conversa(); };
+$('aceitar').onclick = async () => {
+  desbloquear(); pararTom(); const c = comecarChamada();
+  if (aoVivo()) { $('estado').textContent = 'conectando...'; const temMic = await pedirMicrofone(); if (ligacao === c) atenderAoVivo(c, temMic); return; }
+  atender(c); conversa();
+};
 $('recusar').onclick = () => { pararTom(); tela('contato'); };
 
 /* botões */
 $('ligar').onclick = $('ligarPequeno').onclick = () => { if (!ligacao) ligar(); };
 $('desligar').onclick = () => encerrar();
-$('btMudo').onclick = () => { mudo = !mudo; $('btMudo').classList.toggle('ligado', mudo); };
+$('btMudo').onclick = () => { mudo = !mudo; $('btMudo').classList.toggle('ligado', mudo); if (ligacao && ligacao.sessao) try { ligacao.sessao.setMicMuted(mudo); } catch (e) {} };
 for (const b of ['btSom', 'btTeclado', 'btVideo', 'btMais']) $(b).onclick = () => $(b).classList.toggle('ligado');
 
 /* histórico */
@@ -616,7 +707,7 @@ function mostrarLog() {
   for (const l of a) {
     const b = document.createElement('button'); const d = new Date(l.quando);
     const t1 = document.createElement('span'); t1.textContent = d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-    const t2 = document.createElement('span'); t2.className = 'rot'; t2.textContent = Math.floor(l.dur / 60) + ' min ' + (l.dur % 60) + ' s';
+    const t2 = document.createElement('span'); t2.className = 'rot'; t2.textContent = (l.vivo ? 'ao vivo · ' : '') + Math.floor(l.dur / 60) + ' min ' + (l.dur % 60) + ' s';
     b.append(t1, t2); h.appendChild(b);
     const conv = document.createElement('div'); conv.className = 'conversa'; conv.style.display = 'none';
     for (const f of l.falas) { const p = document.createElement('p'); p.className = f.q; p.textContent = (f.q === 'n' ? 'Papai Noel: ' : 'Criança: ') + f.t; conv.appendChild(p); }
@@ -636,6 +727,13 @@ function abrirPais() { mostrarLog(); $('painel').classList.add('ativa'); }
 function fecharPais() { $('painel').classList.remove('ativa'); }
 $('fechaPais').onclick = fecharPais;
 $('testeVoz').onclick = () => { desbloquear(); const u = urlDa('teste'); if (u) { vozEl.src = u; vozEl.play().catch(() => {}); } else vozDoAparelho(textoDa('teste') || 'Ho, ho, ho! Feliz Natal!'); };
+$('salvaAgente').onclick = () => {
+  const v = $('agenteId').value.trim();
+  if (v && !/^agent_[A-Za-z0-9]{8,}$/.test(v)) { alert('O código do agente começa com agent_ (copie do site do ElevenLabs).'); return; }
+  try { if (v) { localStorage.setItem(AGENTE, v); localStorage.removeItem(AO_VIVO); carregarLib().catch(() => {}); } else localStorage.removeItem(AGENTE); } catch (e) {}
+  mostrarVivo();
+};
+$('usaGravada').onclick = () => { try { localStorage.setItem(AO_VIVO, '0'); } catch (e) {} mostrarVivo(); };
 $('liga10').onclick = () => agendar(10);
 $('liga60').onclick = () => agendar(60);
 
