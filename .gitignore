@@ -7,3 +7,6 @@ tools/vozes/.modelos/
 tools/vozes/.cache/
 tools/vozes/falas.json
 __pycache__/
+
+# the Christmas call: recorded pieces kept between runs
+tools/papai-noel/.cache/
